@@ -64,7 +64,7 @@
     <section class="work section shell" id="projects" aria-labelledby="work-title">
       <div class="section-heading reveal"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">From “what if”<br>to <span class="muted">here it is.</span></h2></div><p class="section-note">Real projects. Real learning.<br>A few things I’ve built along the way.</p></div>
       <div class="work-toolbar reveal"><div class="filters" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All work <span>07</span></button><button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full stack</button><button type="button" class="filter" data-filter="security" aria-pressed="false">Security</button><button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button><button type="button" class="filter" data-filter="frontend" aria-pressed="false">Frontend</button></div><span class="mono project-count" role="status" aria-live="polite">SHOWING 07 PROJECTS</span></div>
-      <p class="preview-disclaimer">Project visuals below are interface studies, not screenshots of the live apps.</p>
+      <p class="preview-disclaimer">Little Hours features actual app screenshots. Other project visuals are illustrative interface studies.</p>
       <div class="project-grid">
         <article class="project-card project-wide reveal" data-category="fullstack" data-tilt>
           <div class="project-art art-dental" aria-hidden="true"><span class="art-index">01 / CLINIC MANAGEMENT</span><div class="mini-browser dental-ui"><div class="browser-bar"><i></i><i></i><i></i><span>clinic / overview</span></div><div class="dental-layout"><div class="mini-sidebar"><b>✳</b><em></em><em></em><em></em><em></em></div><div class="dental-main"><div class="mini-heading">A healthier way<br>to manage care. <span>↗</span></div><div class="mini-stats"><div><span>Patients</span><b>—</b><small>Patient records</small></div><div><span>Schedule</span><b>↗</b><small>Appointments</small></div><div><span>Clinic</span><b>✓</b><small>Daily overview</small></div></div><div class="mini-table"><div><b>Patient overview</b><span>+ New record</span></div><p><i></i><em></em><em></em><small>View record ↗</small></p><p><i></i><em></em><em></em><small>View record ↗</small></p><p><i></i><em></em><em></em><small>View record ↗</small></p></div></div></div></div><span class="art-label">REACT × FIREBASE</span></div>
@@ -84,8 +84,24 @@
         </article>
         <article class="project-card compact-project reveal" data-category="fullstack"><div class="compact-icon" aria-hidden="true">⌘<span>05</span></div><div class="project-info"><div class="project-meta"><span>ACADEMIC / WEB APPLICATION</span></div><h3>Library Web System</h3><p>Managing books, borrowing, and student records through an ASP.NET Web Forms application.</p><div class="tags"><span>C#</span><span>ASP.NET</span><span>CRUD</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/library-web-system" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Library Web System</span></a></div></div></article>
         <article class="project-card compact-project reveal" data-category="frontend"><div class="compact-icon" aria-hidden="true">&lt;/&gt;<span>06</span></div><div class="project-info"><div class="project-meta"><span>DESIGN / PERSONAL WEBSITE</span></div><h3>This little corner<br>of the internet.</h3><p>A custom portfolio with interactive visuals, playful motion, and a responsive project showcase. You’re here.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/jrsnzrn.github.io" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Portfolio Website</span></a></div></div></article>
-        <article class="project-card compact-project reveal" data-category="mobile frontend">
-          <div class="compact-icon" aria-hidden="true">◷<span>07</span></div>
+        <article class="project-card little-hours-project reveal" data-category="mobile frontend">
+          <div class="hours-gallery" role="region" aria-roledescription="carousel" aria-label="Little Hours app screenshots">
+            <div class="hours-gallery-header"><span>INSIDE LITTLE HOURS</span><span>Actual app screenshots</span></div>
+            <div class="hours-slides">
+              <figure class="hours-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3: Daily care" data-caption="Daily care"><img src="images/little-hours-today.png" alt="Little Hours Today screen with a sleep timer, last feeding, last diaper change, and a shared care timeline." width="1919" height="919" loading="lazy"></figure>
+              <figure class="hours-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Sleep and feeding patterns" aria-hidden="true" data-caption="Sleep &amp; feeding patterns"><img src="images/little-hours-patterns.png" alt="Little Hours dashboard showing daily sleep and milk totals, weekly sleep patterns, and feeding trends." width="1919" height="919" loading="lazy"></figure>
+              <figure class="hours-slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Shared caregiving" aria-hidden="true" data-caption="Shared caregiving"><img src="images/little-hours-caregivers.png" alt="Little Hours group screen showing family caregivers, a shared sleep timer and feeding history, and feeding reminders." width="1919" height="919" loading="lazy"></figure>
+            </div>
+            <div class="hours-gallery-controls" hidden>
+              <div class="hours-slide-tabs" role="group" aria-label="Choose a screenshot">
+                <button type="button" data-hours-slide="0" aria-pressed="true">Daily care</button>
+                <button type="button" data-hours-slide="1" aria-pressed="false">Patterns</button>
+                <button type="button" data-hours-slide="2" aria-pressed="false">Caregivers</button>
+              </div>
+              <button class="hours-playback" type="button" aria-pressed="false">Pause slideshow</button>
+            </div>
+            <p class="sr-only hours-gallery-status" role="status" aria-live="polite"></p>
+          </div>
           <div class="project-info">
             <div class="project-meta"><span>PERSONAL PROJECT / APP</span></div>
             <h3>Little Hours</h3>

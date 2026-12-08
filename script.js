@@ -88,7 +88,52 @@
     document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
   }
 
-  // Filter the six real projects; native buttons provide keyboard behavior.
+  // Screenshot slideshow follows the site's motion preference and pauses offscreen.
+  const hoursGallery = document.querySelector('.hours-gallery');
+  if (hoursGallery) {
+    const slides = [...hoursGallery.querySelectorAll('.hours-slide')];
+    const tabs = [...hoursGallery.querySelectorAll('[data-hours-slide]')];
+    const playback = hoursGallery.querySelector('.hours-playback');
+    const status = hoursGallery.querySelector('.hours-gallery-status');
+    let current = 0, paused = false, visible = false, hovering = false, timer;
+    function showSlide(index, announce = false) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+        tabs[i].setAttribute('aria-pressed', String(i === current));
+      });
+      if (announce) status.textContent = `${slides[current].dataset.caption}, screenshot ${current + 1} of ${slides.length}`;
+    }
+    function updateSlideshow() {
+      clearInterval(timer);
+      const motionAllowed = root.dataset.motion === 'on';
+      playback.disabled = !motionAllowed;
+      playback.textContent = !motionAllowed ? 'Automatic playback off' : paused ? 'Play slideshow' : 'Pause slideshow';
+      playback.setAttribute('aria-pressed', String(paused || !motionAllowed));
+      if (motionAllowed && !paused && visible && !hovering && !document.hidden && !hoursGallery.contains(document.activeElement)) {
+        timer = setInterval(() => showSlide(current + 1), 5000);
+      }
+    }
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+      showSlide(index, true);
+      updateSlideshow();
+    }));
+    playback.addEventListener('click', () => { paused = !paused; updateSlideshow(); });
+    hoursGallery.addEventListener('pointerenter', () => { hovering = true; updateSlideshow(); });
+    hoursGallery.addEventListener('pointerleave', () => { hovering = false; updateSlideshow(); });
+    hoursGallery.addEventListener('focusin', updateSlideshow);
+    hoursGallery.addEventListener('focusout', () => queueMicrotask(updateSlideshow));
+    document.addEventListener('visibilitychange', updateSlideshow);
+    new MutationObserver(updateSlideshow).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; updateSlideshow(); }, { threshold: .15 }).observe(hoursGallery);
+    }
+    hoursGallery.querySelector('.hours-gallery-controls').hidden = false;
+    updateSlideshow();
+  }
+
+  // Filter projects; native buttons provide keyboard behavior.
   const projectGrid = document.querySelector('.project-grid');
   const projectCards = [...projectGrid.querySelectorAll('.project-card')];
   document.querySelectorAll('.filter').forEach(button => {
