@@ -132,7 +132,7 @@
   });
   // Unified magnetic follow & cursor-sheen across all interactive buttons & links.
   const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .project-links > a, .drawer-links > a, .credential-link, .text-link, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
-  const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .if-tab, .if-btn, .if-tax-btn, .if-swatch, .lh-tab, .lh-btn, .lh-invite-btn, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
+  const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .if-tab, .if-btn, .if-tax-btn, .if-swatch, .lh-tab, .lh-btn, .lh-invite-btn, .wed-tab, .wed-seal, .wed-btn, .wed-pill, .wed-music, .wed-sw, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
   const anyMagneticSelector = `${strongMagneticSelector}, ${subtleMagneticSelector}`;
   let activeMagneticEl = null;
 
@@ -208,6 +208,7 @@
   initPillTrack(document.querySelector('.td-seg'), '.td-seg-btn');
   initPillTrack(document.querySelector('.if-tabs'), '.if-tab');
   initPillTrack(document.querySelector('.lh-tabs'), '.lh-tab');
+  initPillTrack(document.querySelector('.wed-tabs'), '.wed-tab');
   initPillTrack(document.querySelector('.cs-modes'), '.cs-mode');
   initPillTrack(document.querySelector('.serin-view-tabs'), '.serin-view');
   initPillTrack(document.querySelector('.shop-tabs'), '.shop-tab');
@@ -866,7 +867,86 @@
     renderLhTimeline();
   }
 
-  // --- 03 / CyberSafe PH Interactive Risk Checker ---
+  // --- 04 / Jairus & Serin Wedding RSVP Interactive Demo ---
+  const wedDemo = document.querySelector('#wed-demo');
+  if (wedDemo) {
+    const wedEnvelope = document.querySelector('#wed-envelope');
+    const wedLetter = document.querySelector('#wed-letter');
+    const wedSealBtn = document.querySelector('#wed-seal-btn');
+    const wedResealBtn = document.querySelector('#wed-reseal-btn');
+    const wedGoRsvp = document.querySelector('#wed-go-rsvp');
+    const wedMusicBtn = document.querySelector('#wed-music-btn');
+    const wedSwatchName = document.querySelector('#wed-swatch-name');
+    const wedRsvpForm = document.querySelector('#wed-rsvp-form');
+    const wedRsvpDone = document.querySelector('#wed-rsvp-done');
+    const wedDoneTitle = document.querySelector('#wed-done-title');
+    const wedDoneMeta = document.querySelector('#wed-done-meta');
+    const wedSubmitBtn = document.querySelector('#wed-submit-btn');
+    const wedResetRsvp = document.querySelector('#wed-reset-rsvp');
+
+    let wedAttend = 'accept';
+    let wedGuests = '2';
+
+    function setWedTab(tab) {
+      wedDemo.querySelectorAll('.wed-tab').forEach(b => {
+        const active = b.dataset.wedTab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      wedDemo.querySelectorAll('.wed-panel').forEach(p => { p.hidden = p.dataset.wedPanel !== tab; });
+    }
+
+    wedDemo.querySelectorAll('.wed-tab').forEach(btn => btn.addEventListener('click', () => setWedTab(btn.dataset.wedTab)));
+    wedSealBtn.addEventListener('click', () => { wedEnvelope.hidden = true; wedLetter.hidden = false; });
+    wedResealBtn.addEventListener('click', () => { wedLetter.hidden = true; wedEnvelope.hidden = false; });
+    wedGoRsvp.addEventListener('click', () => setWedTab('rsvp'));
+
+    wedMusicBtn.addEventListener('click', () => {
+      const playing = wedMusicBtn.classList.toggle('is-playing');
+      wedMusicBtn.setAttribute('aria-pressed', String(playing));
+      wedMusicBtn.textContent = playing ? '⏸ Playing' : '♪ Song';
+    });
+
+    wedDemo.querySelectorAll('.wed-sw').forEach(sw => {
+      sw.addEventListener('click', () => {
+        wedDemo.querySelectorAll('.wed-sw').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        wedSwatchName.textContent = sw.dataset.wedColor;
+      });
+    });
+
+    wedDemo.querySelectorAll('[data-wed-attend]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wedDemo.querySelectorAll('[data-wed-attend]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        wedAttend = btn.dataset.wedAttend;
+      });
+    });
+
+    wedDemo.querySelectorAll('[data-wed-guests]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wedDemo.querySelectorAll('[data-wed-guests]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        wedGuests = btn.dataset.wedGuests;
+      });
+    });
+
+    wedSubmitBtn.addEventListener('click', () => {
+      wedDoneTitle.textContent = wedAttend === 'accept' ? 'We can’t wait to celebrate with you!' : 'We’ll miss you on our special day.';
+      wedDoneMeta.textContent = wedAttend === 'accept'
+        ? `Joyfully accepts · ${wedGuests} guest${wedGuests === '1' ? '' : 's'} reserved`
+        : 'Regretfully declines · Warm wishes logged';
+      wedRsvpForm.hidden = true;
+      wedRsvpDone.hidden = false;
+    });
+
+    wedResetRsvp.addEventListener('click', () => {
+      wedRsvpDone.hidden = true;
+      wedRsvpForm.hidden = false;
+    });
+  }
+
+  // --- 05 / CyberSafe PH Interactive Risk Checker ---
   const csDemo = document.querySelector('#cs-demo');
   if (csDemo) {
     const csSamples = {
@@ -1194,8 +1274,32 @@
         { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/invoiceflow' }
       ]
     },
+    wedding: {
+      eyebrow: '04 / FIGMA SITES · INTERACTIVE WEDDING RSVP',
+      title: 'Jairus & Serin — Wedding RSVP',
+      lead: 'Our personal wedding invitation and RSVP website designed and published with Figma. Crafted around a warm editorial cream-and-espresso aesthetic with an interactive wax-seal envelope intro, ambient music toggle, event guide, and live guest RSVP flow.',
+      meta: [
+        ['BUILT WITH', 'Figma Sites'],
+        ['LIVE SITE', 'figma.site'],
+        ['EXPERIENCE', 'Invite + RSVP Flow']
+      ],
+      features: [
+        ['01', 'Interactive Wax-Seal Envelope', 'Two-stage opening animation with a clickable wax seal, confetti reveal, and personal letter from the couple.'],
+        ['02', 'Guest RSVP Form & Admin Login', 'Collects guest attendance (Joyfully accepts / Regretfully declines), guest count, and messages for the couple.'],
+        ['03', 'Ceremony, Reception & Maps', 'Dedicated schedule cards for ceremony and reception timing with direct Google Maps directions.'],
+        ['04', 'Dress Code Palette & Gallery', 'Official 5-color semi-formal palette guide, entourage directory, gift guide, 12-photo gallery, and background music toggle.']
+      ],
+      arch: [
+        'Designed end-to-end in Figma with cohesive serif editorial typography, responsive mobile cards, and smooth interactive transitions.',
+        'Published directly to jairus-serin-wedding.figma.site for guests to view details and RSVP from any phone or desktop browser.'
+      ],
+      tags: ['Figma', 'Interactive RSVP', 'Editorial UI', 'Responsive Design', 'Motion'],
+      links: [
+        { label: 'Visit Wedding Site ↗', href: 'https://jairus-serin-wedding.figma.site' }
+      ]
+    },
     cybersafe: {
-      eyebrow: '04 / CYBERSECURITY · SCAM AWARENESS MVP',
+      eyebrow: '05 / CYBERSECURITY · SCAM AWARENESS MVP',
       title: 'CyberSafe PH',
       lead: 'A scam and phishing defense web app tailored for Filipino internet users — combining explainable message/link risk checks with localized awareness lessons, interactive quizzes, community scam reporting, and admin moderation tools.',
       meta: [
@@ -1222,7 +1326,7 @@
       ]
     },
     serin: {
-      eyebrow: '05 / WEB + ANDROID · PERSONAL BUILD',
+      eyebrow: '06 / WEB + ANDROID · PERSONAL BUILD',
       title: 'Serin Calendar',
       lead: 'A thoughtful personal scheduling app I built for my wife — designed to feel calm and reliable across web and Android, with recurring events, custom category colors, snoozable reminders, and private on-device storage.',
       meta: [
@@ -1244,7 +1348,7 @@
       links: []
     },
     ecommerce: {
-      eyebrow: '06 / FULL STACK · ASP.NET CORE + VANILLA JS',
+      eyebrow: '07 / FULL STACK · ASP.NET CORE + VANILLA JS',
       title: 'E-Commerce Shop',
       lead: 'A full-stack e-commerce application pairing a responsive Vanilla JavaScript storefront with a structured ASP.NET Core Web API, Entity Framework Core, SQLite persistence, and JWT role-based security.',
       meta: [
@@ -1268,7 +1372,7 @@
       ]
     },
     library: {
-      eyebrow: '07 / ACADEMIC · FULL STACK WEB FORMS',
+      eyebrow: '08 / ACADEMIC · FULL STACK WEB FORMS',
       title: 'Library Web System',
       lead: 'An academic ASP.NET Web Forms library management system built with C# to digitize book cataloging, borrowing workflows, and student member records.',
       meta: [
@@ -1291,7 +1395,7 @@
       ]
     },
     portfolio: {
-      eyebrow: '08 / DESIGN & ENGINEERING · PERSONAL SITE',
+      eyebrow: '09 / DESIGN & ENGINEERING · PERSONAL SITE',
       title: 'This little corner of the internet.',
       lead: 'My custom portfolio crafted with pure HTML, CSS, and vanilla JavaScript — zero frameworks, zero build steps, fast load times, and tactile interactive previews for every project.',
       meta: [
@@ -1339,7 +1443,7 @@
     }
   };
 
-  const drawerOrder = ['topdent', 'invoiceflow', 'littlehours', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio'];
+  const drawerOrder = ['topdent', 'invoiceflow', 'littlehours', 'wedding', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio'];
   const drawerEl = document.querySelector('#project-drawer');
   const drawerClose = document.querySelector('#drawer-close');
   const drawerEyebrow = document.querySelector('#drawer-eyebrow');
