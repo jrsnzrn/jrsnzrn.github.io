@@ -88,51 +88,6 @@
     document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
   }
 
-  // Screenshot slideshow follows the site's motion preference and pauses offscreen.
-  const hoursGallery = document.querySelector('.hours-gallery');
-  if (hoursGallery) {
-    const slides = [...hoursGallery.querySelectorAll('.hours-slide')];
-    const tabs = [...hoursGallery.querySelectorAll('[data-hours-slide]')];
-    const playback = hoursGallery.querySelector('.hours-playback');
-    const status = hoursGallery.querySelector('.hours-gallery-status');
-    let current = 0, paused = false, visible = false, hovering = false, timer;
-    function showSlide(index, announce = false) {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === current);
-        slide.setAttribute('aria-hidden', String(i !== current));
-        tabs[i].setAttribute('aria-pressed', String(i === current));
-      });
-      if (announce) status.textContent = `${slides[current].dataset.caption}, screenshot ${current + 1} of ${slides.length}`;
-    }
-    function updateSlideshow() {
-      clearInterval(timer);
-      const motionAllowed = root.dataset.motion === 'on';
-      playback.disabled = !motionAllowed;
-      playback.textContent = !motionAllowed ? 'Automatic playback off' : paused ? 'Play slideshow' : 'Pause slideshow';
-      playback.setAttribute('aria-pressed', String(paused || !motionAllowed));
-      if (motionAllowed && !paused && visible && !hovering && !document.hidden && !hoursGallery.contains(document.activeElement)) {
-        timer = setInterval(() => showSlide(current + 1), 5000);
-      }
-    }
-    tabs.forEach((tab, index) => tab.addEventListener('click', () => {
-      showSlide(index, true);
-      updateSlideshow();
-    }));
-    playback.addEventListener('click', () => { paused = !paused; updateSlideshow(); });
-    hoursGallery.addEventListener('pointerenter', () => { hovering = true; updateSlideshow(); });
-    hoursGallery.addEventListener('pointerleave', () => { hovering = false; updateSlideshow(); });
-    hoursGallery.addEventListener('focusin', updateSlideshow);
-    hoursGallery.addEventListener('focusout', () => queueMicrotask(updateSlideshow));
-    document.addEventListener('visibilitychange', updateSlideshow);
-    new MutationObserver(updateSlideshow).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; updateSlideshow(); }, { threshold: .15 }).observe(hoursGallery);
-    }
-    hoursGallery.querySelector('.hours-gallery-controls').hidden = false;
-    updateSlideshow();
-  }
-
   // Filter projects; native buttons provide keyboard behavior.
   const projectGrid = document.querySelector('.project-grid');
   const projectCards = [...projectGrid.querySelectorAll('.project-card')];
@@ -572,7 +527,112 @@
     renderTopDentView();
   }
 
-  // --- 02 / CyberSafe PH Interactive Risk Checker ---
+  // --- 02 / Little Hours Interactive Baby Care Demo ---
+  const lhDemo = document.querySelector('#lh-demo');
+  if (lhDemo) {
+    const lhTimerEl = document.querySelector('#lh-timer');
+    const lhSleepBtn = document.querySelector('#lh-sleep-btn');
+    const lhMilkBtn = document.querySelector('#lh-milk-btn');
+    const lhDiaperBtn = document.querySelector('#lh-diaper-btn');
+    const lhLastMilkEl = document.querySelector('#lh-last-milk');
+    const lhLastDiaperEl = document.querySelector('#lh-last-diaper');
+    const lhTimelineEl = document.querySelector('#lh-timeline');
+    const lhMilkTotalEl = document.querySelector('#lh-milk-total');
+    const lhFeedCountEl = document.querySelector('#lh-feed-count');
+    const lhSessionsEl = document.querySelector('#lh-sleep-sessions');
+    const lhInviteBtn = document.querySelector('#lh-invite-btn');
+
+    let sleepInterval = null;
+    let sleepSeconds = 0;
+    let milkTotal = 21;
+    let feedCount = 7;
+    let sleepSessions = 5;
+    let diaperToggle = false;
+    const lhEntries = [
+      { kind: 'sleep', title: 'Sleep ended · 2h 46m', meta: 'Mommy · 6:55 PM' },
+      { kind: 'feed', title: 'Milk · 1 oz', meta: 'Mommy · 3:50 PM' },
+      { kind: 'diaper', title: 'Wet diaper', meta: 'Daddy · 3:04 PM' }
+    ];
+
+    function fmtTimer(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderLhTimeline() {
+      lhTimelineEl.innerHTML = lhEntries.slice(0, 3).map(e => `
+        <div class="lh-tl-row ${e.kind}">
+          <b>${e.title}</b>
+          <small>${e.meta}</small>
+        </div>`).join('');
+    }
+
+    lhDemo.querySelectorAll('.lh-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.lhTab;
+        lhDemo.querySelectorAll('.lh-tab').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        lhDemo.querySelectorAll('.lh-panel').forEach(p => { p.hidden = p.dataset.lhPanel !== tab; });
+      });
+    });
+
+    lhSleepBtn.addEventListener('click', () => {
+      if (!sleepInterval) {
+        sleepSeconds = 0;
+        lhTimerEl.textContent = '00:00:01';
+        sleepSeconds = 1;
+        lhSleepBtn.textContent = '■ End sleep';
+        lhSleepBtn.classList.add('is-running');
+        sleepInterval = setInterval(() => {
+          sleepSeconds++;
+          lhTimerEl.textContent = fmtTimer(sleepSeconds);
+        }, 1000);
+      } else {
+        clearInterval(sleepInterval);
+        sleepInterval = null;
+        sleepSessions++;
+        lhSessionsEl.textContent = `${sleepSessions} sleep sessions`;
+        const dur = sleepSeconds >= 60 ? `${Math.floor(sleepSeconds / 60)}m ${sleepSeconds % 60}s` : `${sleepSeconds}s`;
+        lhEntries.unshift({ kind: 'sleep', title: `Sleep ended · ${dur}`, meta: 'Daddy · Just now' });
+        lhTimerEl.textContent = '00:00:00';
+        lhSleepBtn.textContent = '▶ Start sleep';
+        lhSleepBtn.classList.remove('is-running');
+        renderLhTimeline();
+      }
+    });
+
+    lhMilkBtn.addEventListener('click', () => {
+      milkTotal += 2;
+      feedCount++;
+      lhLastMilkEl.textContent = '2 oz';
+      lhMilkTotalEl.textContent = `${milkTotal} oz`;
+      lhFeedCountEl.textContent = `${feedCount} feedings`;
+      lhEntries.unshift({ kind: 'feed', title: 'Milk · 2 oz', meta: 'Daddy · Just now' });
+      renderLhTimeline();
+    });
+
+    lhDiaperBtn.addEventListener('click', () => {
+      diaperToggle = !diaperToggle;
+      const type = diaperToggle ? 'Mixed' : 'Wet';
+      lhLastDiaperEl.textContent = type;
+      lhEntries.unshift({ kind: 'diaper', title: `${type} diaper`, meta: 'Daddy · Just now' });
+      renderLhTimeline();
+    });
+
+    lhInviteBtn.addEventListener('click', () => {
+      lhInviteBtn.textContent = 'Copied ✓';
+      setTimeout(() => { lhInviteBtn.textContent = 'Invite'; }, 1200);
+    });
+
+    renderLhTimeline();
+  }
+
+  // --- 03 / CyberSafe PH Interactive Risk Checker ---
   const csDemo = document.querySelector('#cs-demo');
   if (csDemo) {
     const csSamples = {
@@ -871,7 +931,7 @@
       ]
     },
     cybersafe: {
-      eyebrow: '02 / CYBERSECURITY · SCAM AWARENESS MVP',
+      eyebrow: '03 / CYBERSECURITY · SCAM AWARENESS MVP',
       title: 'CyberSafe PH',
       lead: 'A scam and phishing defense web app tailored for Filipino internet users — combining explainable message/link risk checks with localized awareness lessons, interactive quizzes, community scam reporting, and admin moderation tools.',
       meta: [
@@ -898,7 +958,7 @@
       ]
     },
     serin: {
-      eyebrow: '03 / WEB + ANDROID · PERSONAL BUILD',
+      eyebrow: '04 / WEB + ANDROID · PERSONAL BUILD',
       title: 'Serin Calendar',
       lead: 'A thoughtful personal scheduling app I built for my wife — designed to feel calm and reliable across web and Android, with recurring events, custom category colors, snoozable reminders, and private on-device storage.',
       meta: [
@@ -920,7 +980,7 @@
       links: []
     },
     ecommerce: {
-      eyebrow: '04 / FULL STACK · ASP.NET CORE + VANILLA JS',
+      eyebrow: '05 / FULL STACK · ASP.NET CORE + VANILLA JS',
       title: 'E-Commerce Shop',
       lead: 'A full-stack e-commerce application pairing a responsive Vanilla JavaScript storefront with a structured ASP.NET Core Web API, Entity Framework Core, SQLite persistence, and JWT role-based security.',
       meta: [
@@ -944,7 +1004,7 @@
       ]
     },
     library: {
-      eyebrow: '05 / ACADEMIC · FULL STACK WEB FORMS',
+      eyebrow: '06 / ACADEMIC · FULL STACK WEB FORMS',
       title: 'Library Web System',
       lead: 'An academic ASP.NET Web Forms library management system built with C# to digitize book cataloging, borrowing workflows, and student member records.',
       meta: [
@@ -967,7 +1027,7 @@
       ]
     },
     portfolio: {
-      eyebrow: '06 / DESIGN & ENGINEERING · PERSONAL SITE',
+      eyebrow: '07 / DESIGN & ENGINEERING · PERSONAL SITE',
       title: 'This little corner of the internet.',
       lead: 'My custom portfolio crafted with pure HTML, CSS, and vanilla JavaScript — zero frameworks, zero build steps, fast load times, and tactile interactive previews for every project.',
       meta: [
@@ -991,7 +1051,7 @@
       ]
     },
     littlehours: {
-      eyebrow: '07 / PERSONAL PROJECT · LIVE APP',
+      eyebrow: '02 / PERSONAL PROJECT · LIVE APP',
       title: 'Little Hours',
       lead: 'Built after becoming a father to make everyday baby care calmer and clearer — helping parents log feedings, diaper changes, and sleep while spotting patterns and staying aligned across family caregivers.',
       meta: [
@@ -1008,14 +1068,14 @@
       arch: [
         'Designed for tired parents with fast one-handed logging, calm warm visual hierarchy, and installable web app access at littlehours.jrsnzrn.tech.'
       ],
-      tags: ['App', 'Sleep & Feeding Logs', 'Patterns Dashboard', 'Shared Caregivers'],
+      tags: ['Installable App', 'Sleep & Feeding Logs', 'Patterns Dashboard', 'Shared Caregivers'],
       links: [
         { label: 'Install Little Hours ↗', href: 'https://littlehours.jrsnzrn.tech/' }
       ]
     }
   };
 
-  const drawerOrder = ['topdent', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio', 'littlehours'];
+  const drawerOrder = ['topdent', 'littlehours', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio'];
   const drawerEl = document.querySelector('#project-drawer');
   const drawerClose = document.querySelector('#drawer-close');
   const drawerEyebrow = document.querySelector('#drawer-eyebrow');

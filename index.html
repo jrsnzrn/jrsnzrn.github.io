@@ -81,7 +81,7 @@
         <span class="mono project-count" role="status" aria-live="polite">SHOWING 07 PROJECTS</span>
       </div>
 
-      <p class="preview-disclaimer"><span class="status-dot" aria-hidden="true"></span> Little Hours features actual app screenshots. Other projects include interactive feature simulations — click inside to explore or inspect all features.</p>
+      <p class="preview-disclaimer"><span class="status-dot" aria-hidden="true"></span> Interactive feature previews — click timers, tabs, scanners, and controls inside each project, or open any full feature breakdown.</p>
 
       <div class="project-grid">
         <!-- 01 / FLAGSHIP: TOPDENT -->
@@ -285,10 +285,96 @@
           </div>
         </article>
 
-        <!-- 02 / CYBERSAFE PH -->
+        <!-- 02 / LITTLE HOURS -->
+        <article class="project-card project-half reveal" data-category="mobile frontend" data-project="littlehours">
+          <div class="project-art art-littlehours art-interactive">
+            <span class="art-index">02 / LIVE BABY CARE DEMO</span>
+            <div class="lh-app" id="lh-demo">
+              <div class="lh-top">
+                <div class="lh-brand"><span class="lh-moon" aria-hidden="true">☾</span><b>Little Hours</b><span class="lh-sync"><i aria-hidden="true"></i>Live sync</span></div>
+                <div class="lh-tabs" role="tablist" aria-label="Little Hours views">
+                  <button type="button" class="lh-tab active" role="tab" aria-selected="true" data-lh-tab="today">Today</button>
+                  <button type="button" class="lh-tab" role="tab" aria-selected="false" data-lh-tab="patterns">Patterns</button>
+                  <button type="button" class="lh-tab" role="tab" aria-selected="false" data-lh-tab="group">Group</button>
+                </div>
+              </div>
+
+              <!-- Today -->
+              <div class="lh-panel" data-lh-panel="today">
+                <div class="lh-cards">
+                  <div class="lh-card lh-sleep">
+                    <span class="lh-card-label">Sleep timer</span>
+                    <strong class="lh-timer" id="lh-timer">00:00:00</strong>
+                    <button type="button" class="lh-btn lh-btn-sleep" id="lh-sleep-btn">▶ Start sleep</button>
+                  </div>
+                  <div class="lh-card lh-feed">
+                    <span class="lh-card-label">Last feeding</span>
+                    <strong id="lh-last-milk">1 oz</strong>
+                    <button type="button" class="lh-btn lh-btn-feed" id="lh-milk-btn">+ Log 2 oz</button>
+                  </div>
+                  <div class="lh-card lh-diaper">
+                    <span class="lh-card-label">Last diaper</span>
+                    <strong id="lh-last-diaper">Wet</strong>
+                    <button type="button" class="lh-btn lh-btn-diaper" id="lh-diaper-btn">+ Log diaper</button>
+                  </div>
+                </div>
+                <div class="lh-timeline-wrap">
+                  <div class="lh-tl-head"><span>SHARED TIMELINE</span><span id="lh-rem-pill">🔔 Next feed 7:50 PM</span></div>
+                  <div class="lh-timeline" id="lh-timeline"></div>
+                </div>
+              </div>
+
+              <!-- Patterns -->
+              <div class="lh-panel" data-lh-panel="patterns" hidden>
+                <div class="lh-pattern-kpis">
+                  <div class="lh-kpi-box lh-sleep"><span>Sleep today</span><strong id="lh-sleep-total">13h 13m</strong><small id="lh-sleep-sessions">5 sleep sessions</small></div>
+                  <div class="lh-kpi-box lh-feed"><span>Milk today</span><strong id="lh-milk-total">21 oz</strong><small id="lh-feed-count">7 feedings</small></div>
+                </div>
+                <div class="lh-chart-box">
+                  <div class="lh-tl-head"><span>WEEKLY SLEEP STARTS</span><span>Peak: 12 AM–2 AM</span></div>
+                  <div class="lh-bars" aria-label="Weekly sleep start pattern">
+                    <div><i class="peak" style="height:88%"></i><small>12a</small></div>
+                    <div><i style="height:74%"></i><small>2a</small></div>
+                    <div><i style="height:40%"></i><small>4a</small></div>
+                    <div><i style="height:68%"></i><small>8a</small></div>
+                    <div><i style="height:72%"></i><small>2p</small></div>
+                    <div><i style="height:70%"></i><small>6p</small></div>
+                    <div><i style="height:78%"></i><small>10p</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group -->
+              <div class="lh-panel" data-lh-panel="group" hidden>
+                <div class="lh-group-banner">
+                  <div><b>Baby Sevi · Family Group</b><small>Shared sleep timer &amp; feeding history</small></div>
+                  <button type="button" class="lh-invite-btn" id="lh-invite-btn">Invite</button>
+                </div>
+                <div class="lh-members">
+                  <div><span class="lh-av">D</span><div><b>Daddy</b><small>Active now · Caregiver</small></div><span class="lh-role-tag">You</span></div>
+                  <div><span class="lh-av lh-av-peach">M</span><div><b>Mommy</b><small>Logged milk · 3:50 PM</small></div><span class="lh-role-tag">Synced</span></div>
+                  <div><span class="lh-av lh-av-mint">F</span><div><b>Family Caregivers</b><small>5 members connected</small></div><span class="lh-role-tag">Live</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="art-label">LIVE ON LITTLEHOURS.JRSNZRN.TECH</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>PERSONAL PROJECT / LIVE APP</span><span>02</span></div>
+            <h3>Little Hours</h3>
+            <p>Built after becoming a father to make baby routines calmer and clearer — track sleep timers, feedings, diaper changes, weekly patterns, and shared family caregiving in real time.</p>
+            <div class="tags"><span>Installable App</span><span>Sleep &amp; Feeding</span><span>Live Family Sync</span></div>
+            <div class="project-links">
+              <a href="https://littlehours.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer">Install Little Hours <span aria-hidden="true">↗</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="littlehours">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 / CYBERSAFE PH -->
         <article class="project-card project-half reveal" data-category="security frontend" data-project="cybersafe">
           <div class="project-art art-cyber art-interactive">
-            <span class="art-index">02 / LIVE RISK CHECKER</span>
+            <span class="art-index">03 / LIVE RISK CHECKER</span>
             <div class="radar radar-bg" aria-hidden="true"><i></i><i></i><i></i><div class="radar-sweep"></div></div>
             <div class="cs-app" id="cs-demo">
               <div class="cs-top">
@@ -347,7 +433,7 @@
             <span class="art-label">EXPLAINABLE SCAM SCORING · REACT × VITE</span>
           </div>
           <div class="project-info">
-            <div class="project-meta"><span>CYBERSECURITY / PHISHING MVP</span><span>02</span></div>
+            <div class="project-meta"><span>CYBERSECURITY / PHISHING MVP</span><span>03</span></div>
             <h3>CyberSafe PH</h3>
             <p>A scam and phishing awareness platform for Filipino users featuring explainable message and link risk scoring, interactive lessons, quizzes, reporting flows, and admin pattern tools.</p>
             <div class="tags"><span>React</span><span>Vite</span><span>Risk Scoring</span><span>Recharts</span></div>
@@ -358,10 +444,10 @@
           </div>
         </article>
 
-        <!-- 03 / SERIN CALENDAR -->
+        <!-- 04 / SERIN CALENDAR -->
         <article class="project-card project-half reveal" data-category="mobile frontend" data-project="serin">
           <div class="project-art art-calendar art-interactive">
-            <span class="art-index">03 / INTERACTIVE PHONE PREVIEW</span>
+            <span class="art-index">04 / INTERACTIVE PHONE PREVIEW</span>
             <div class="calendar-orbit" aria-hidden="true"></div>
             <div class="calendar-phone serin-interactive" id="serin-demo">
               <div class="phone-camera" aria-hidden="true"></div>
@@ -394,7 +480,7 @@
             <span class="art-label">WEB + ANDROID · CAPACITOR</span>
           </div>
           <div class="project-info">
-            <div class="project-meta"><span>MADE FOR MY WIFE / PERSONAL APP</span><span>03</span></div>
+            <div class="project-meta"><span>MADE FOR MY WIFE / PERSONAL APP</span><span>04</span></div>
             <h3>Serin Calendar</h3>
             <p>A personal calendar built for my wife with day, week, and month views, recurring color-coded events, and snoozable reminders — packaged for web and Android with private on-device storage.</p>
             <div class="tags"><span>JavaScript</span><span>Capacitor</span><span>Android</span><span>Offline Local</span></div>
@@ -405,77 +491,69 @@
           </div>
         </article>
 
-        <!-- 04 / E-COMMERCE SHOP -->
-        <article class="project-card project-showcase-wide reveal" data-category="fullstack" data-project="ecommerce">
-          <div class="showcase-split">
-            <div class="project-art art-shop art-interactive">
-              <span class="art-index">04 / INTERACTIVE STOREFRONT</span>
-              <div class="shop-window shop-interactive" id="shop-demo">
-                <div class="shop-nav">
-                  <b>the edit<span>✳</span></b>
-                  <div class="shop-tabs" role="tablist" aria-label="Storefront views">
-                    <button type="button" class="shop-tab active" role="tab" aria-selected="true" data-shop-tab="catalog">Catalog</button>
-                    <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="cart">Bag (<span id="shop-bag-count">1</span>)</button>
-                    <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="admin">Admin</button>
-                  </div>
-                  <span class="shop-jwt">JWT · USER</span>
+        <!-- 05 / E-COMMERCE SHOP -->
+        <article class="project-card project-half reveal" data-category="fullstack" data-project="ecommerce">
+          <div class="project-art art-shop art-interactive">
+            <span class="art-index">05 / INTERACTIVE STOREFRONT</span>
+            <div class="shop-window shop-interactive" id="shop-demo">
+              <div class="shop-nav">
+                <b>the edit<span>✳</span></b>
+                <div class="shop-tabs" role="tablist" aria-label="Storefront views">
+                  <button type="button" class="shop-tab active" role="tab" aria-selected="true" data-shop-tab="catalog">Catalog</button>
+                  <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="cart">Bag (<span id="shop-bag-count">1</span>)</button>
+                  <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="admin">Admin</button>
                 </div>
+                <span class="shop-jwt">JWT · USER</span>
+              </div>
 
-                <!-- Catalog -->
-                <div class="shop-panel" data-shop-panel="catalog">
-                  <div class="shop-search-row">
-                    <span class="shop-crumb">CURATED COLLECTION · ASP.NET API</span>
-                    <div class="shop-cat-pills">
-                      <button type="button" class="shop-cat active" data-shop-cat="all">All</button>
-                      <button type="button" class="shop-cat" data-shop-cat="audio">Audio</button>
-                      <button type="button" class="shop-cat" data-shop-cat="desk">Desk</button>
-                    </div>
-                  </div>
-                  <div class="shop-grid" id="shop-catalog-grid"></div>
-                </div>
-
-                <!-- Cart & Checkout -->
-                <div class="shop-panel" data-shop-panel="cart" hidden>
-                  <div class="shop-cart-list" id="shop-cart-list"></div>
-                  <div class="shop-checkout-bar">
-                    <div><small>ORDER TOTAL</small><b id="shop-total">₱3,490</b></div>
-                    <button type="button" class="shop-buy-btn" id="shop-checkout-btn">Place order →</button>
+              <!-- Catalog -->
+              <div class="shop-panel" data-shop-panel="catalog">
+                <div class="shop-search-row">
+                  <span class="shop-crumb">CURATED · ASP.NET API</span>
+                  <div class="shop-cat-pills">
+                    <button type="button" class="shop-cat active" data-shop-cat="all">All</button>
+                    <button type="button" class="shop-cat" data-shop-cat="audio">Audio</button>
+                    <button type="button" class="shop-cat" data-shop-cat="desk">Desk</button>
                   </div>
                 </div>
+                <div class="shop-grid" id="shop-catalog-grid"></div>
+              </div>
 
-                <!-- Admin Orders -->
-                <div class="shop-panel" data-shop-panel="admin" hidden>
-                  <div class="shop-search-row">
-                    <span class="shop-crumb">ADMIN FULFILLMENT · ROLE-GUARDED</span>
-                    <span class="shop-crumb" id="shop-order-count">2 orders</span>
-                  </div>
-                  <div class="shop-order-list" id="shop-order-list"></div>
+              <!-- Cart & Checkout -->
+              <div class="shop-panel" data-shop-panel="cart" hidden>
+                <div class="shop-cart-list" id="shop-cart-list"></div>
+                <div class="shop-checkout-bar">
+                  <div><small>ORDER TOTAL</small><b id="shop-total">₱3,490</b></div>
+                  <button type="button" class="shop-buy-btn" id="shop-checkout-btn">Place order →</button>
                 </div>
               </div>
-              <span class="art-label">ASP.NET CORE API × SQLITE × JWT</span>
+
+              <!-- Admin Orders -->
+              <div class="shop-panel" data-shop-panel="admin" hidden>
+                <div class="shop-search-row">
+                  <span class="shop-crumb">ADMIN FULFILLMENT</span>
+                  <span class="shop-crumb" id="shop-order-count">2 orders</span>
+                </div>
+                <div class="shop-order-list" id="shop-order-list"></div>
+              </div>
             </div>
-
-            <div class="project-info showcase-info">
-              <div class="project-meta"><span>FULL STACK / E-COMMERCE</span><span>04</span></div>
-              <h3>E-Commerce Shop</h3>
-              <p>A JavaScript storefront backed by an ASP.NET Core Web API with Entity Framework and SQLite. Try adding products to the bag, completing checkout, and tracking fulfillment in the admin view.</p>
-              <ul class="compact-highlights">
-                <li>JWT authentication &amp; role-based authorization</li>
-                <li>Category search, persistent cart &amp; checkout flow</li>
-                <li>Order tracking &amp; admin fulfillment dashboard</li>
-              </ul>
-              <div class="tags"><span>ASP.NET Core</span><span>Entity Framework</span><span>SQLite</span><span>JWT</span></div>
-              <div class="project-links">
-                <a href="https://github.com/jrsnzrn/ecomerce_fullstack_v1" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for E-Commerce Shop</span></a>
-                <button type="button" class="inspect-btn" data-open-drawer="ecommerce">Inspect features <span aria-hidden="true">+</span></button>
-              </div>
+            <span class="art-label">ASP.NET CORE API × SQLITE × JWT</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>FULL STACK / E-COMMERCE</span><span>05</span></div>
+            <h3>E-Commerce Shop</h3>
+            <p>A JavaScript storefront backed by an ASP.NET Core Web API with Entity Framework and SQLite. Add items to the bag, complete checkout, and advance fulfillment in the admin view.</p>
+            <div class="tags"><span>ASP.NET Core</span><span>Entity Framework</span><span>SQLite</span><span>JWT</span></div>
+            <div class="project-links">
+              <a href="https://github.com/jrsnzrn/ecomerce_fullstack_v1" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for E-Commerce Shop</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="ecommerce">Inspect features <span aria-hidden="true">+</span></button>
             </div>
           </div>
         </article>
 
-        <!-- 05 / LIBRARY WEB SYSTEM -->
+        <!-- 06 / LIBRARY WEB SYSTEM -->
         <article class="project-card compact-project reveal" data-category="fullstack" data-project="library">
-          <div class="compact-icon" aria-hidden="true">⌘<span>05 / ACADEMIC FULL STACK</span></div>
+          <div class="compact-icon" aria-hidden="true">⌘<span>06 / ACADEMIC FULL STACK</span></div>
           <div class="project-info">
             <h3>Library Web System</h3>
             <p>An ASP.NET Web Forms application organizing book catalogs, borrowing logs, and student accounts through structured CRUD workflows and authenticated login.</p>
@@ -493,9 +571,9 @@
           </div>
         </article>
 
-        <!-- 06 / PORTFOLIO -->
+        <!-- 07 / PORTFOLIO -->
         <article class="project-card compact-project reveal" data-category="frontend" data-project="portfolio">
-          <div class="compact-icon" aria-hidden="true">&lt;/&gt;<span>06 / PERSONAL WEBSITE</span></div>
+          <div class="compact-icon" aria-hidden="true">&lt;/&gt;<span>07 / PERSONAL WEBSITE</span></div>
           <div class="project-info">
             <h3>This little corner of the internet.</h3>
             <p>A zero-dependency portfolio featuring interactive project simulations, a viewport-aware canvas constellation, persistent motion controls, and keyboard-first accessibility.</p>
@@ -509,37 +587,6 @@
             <div class="project-links">
               <a href="https://github.com/jrsnzrn/jrsnzrn.github.io" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Portfolio Website</span></a>
               <button type="button" class="inspect-btn" data-open-drawer="portfolio">Inspect features <span aria-hidden="true">+</span></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 07 / LITTLE HOURS -->
-        <article class="project-card little-hours-project reveal" data-category="mobile frontend" data-project="littlehours">
-          <div class="hours-gallery" role="region" aria-roledescription="carousel" aria-label="Little Hours app screenshots">
-            <div class="hours-gallery-header"><span>07 / INSIDE LITTLE HOURS</span><span>Actual app screenshots</span></div>
-            <div class="hours-slides">
-              <figure class="hours-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3: Daily care" data-caption="Daily care"><img src="images/little-hours-today.png" alt="Little Hours Today screen with a sleep timer, last feeding, last diaper change, and a shared care timeline." width="1919" height="919" loading="lazy"></figure>
-              <figure class="hours-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Sleep and feeding patterns" aria-hidden="true" data-caption="Sleep &amp; feeding patterns"><img src="images/little-hours-patterns.png" alt="Little Hours dashboard showing daily sleep and milk totals, weekly sleep patterns, and feeding trends." width="1919" height="919" loading="lazy"></figure>
-              <figure class="hours-slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Shared caregiving" aria-hidden="true" data-caption="Shared caregiving"><img src="images/little-hours-caregivers.png" alt="Little Hours group screen showing family caregivers, a shared sleep timer and feeding history, and feeding reminders." width="1919" height="919" loading="lazy"></figure>
-            </div>
-            <div class="hours-gallery-controls" hidden>
-              <div class="hours-slide-tabs" role="group" aria-label="Choose a screenshot">
-                <button type="button" data-hours-slide="0" aria-pressed="true">Daily care</button>
-                <button type="button" data-hours-slide="1" aria-pressed="false">Patterns</button>
-                <button type="button" data-hours-slide="2" aria-pressed="false">Caregivers</button>
-              </div>
-              <button class="hours-playback" type="button" aria-pressed="false">Pause slideshow</button>
-            </div>
-            <p class="sr-only hours-gallery-status" role="status" aria-live="polite"></p>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>PERSONAL PROJECT / APP</span><span>07</span></div>
-            <h3>Little Hours</h3>
-            <p>I built Little Hours after becoming a father and experiencing how challenging it can be to keep track of a baby’s daily routine. The app helps parents log feedings, diaper changes, and sleep, making it easier to track time between feeds, monitor sleep duration, and understand sleep patterns.</p>
-            <div class="tags"><span>App</span><span>Sleep &amp; Feeding Logs</span><span>Shared Caregivers</span></div>
-            <div class="project-links">
-              <a href="https://littlehours.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer" aria-label="Install Little Hours">Install Little Hours <span aria-hidden="true">↗</span></a>
-              <button type="button" class="inspect-btn" data-open-drawer="littlehours">Inspect features <span aria-hidden="true">+</span></button>
             </div>
           </div>
         </article>

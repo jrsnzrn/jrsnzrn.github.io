@@ -334,37 +334,69 @@ html{overflow-x:clip}
 .drawer-links a:hover{border-color:var(--lime)}
 body.drawer-open{overflow:hidden}
 
-/* --- 07 / Little Hours Screenshot Gallery --- */
-.project-grid .little-hours-project,.is-filtered .little-hours-project{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:28px}
-.hours-gallery{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#191b15}
-.hours-gallery-header{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
-.hours-gallery-header>span:first-child{color:var(--lime)}
-.hours-slides{position:relative;aspect-ratio:1919/919;overflow:hidden;background:#fcf6f0}
-.hours-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .7s ease,transform 1s ease,visibility .7s;pointer-events:none}
-.hours-slide.is-active{opacity:1;visibility:visible;transform:scale(1)}
-.hours-slide img{display:block;width:100%;height:100%;object-fit:contain}
-.hours-gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;flex-wrap:wrap}
-.hours-gallery-controls[hidden]{display:none}
-.hours-slide-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.hours-slide-tabs button,.hours-playback{font:inherit;font-size:12px;min-height:40px;padding:8px 15px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
-.hours-slide-tabs button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#11120f;font-weight:600}
-.hours-slide-tabs button:hover,.hours-playback:hover{border-color:var(--lime)}
-.hours-playback{color:var(--muted)}
-.little-hours-project .project-info{display:grid;grid-template-columns:1fr auto;column-gap:40px;padding-top:24px}
-.little-hours-project .project-meta,.little-hours-project h3,.little-hours-project .project-info>p,.little-hours-project .tags{grid-column:1}
-.little-hours-project .project-info>p{font-size:14px;max-width:72ch}
-.little-hours-project .project-links{grid-column:2;grid-row:2/5;align-self:center;margin:0;flex-direction:column;align-items:flex-end;gap:12px}
-.little-hours-project .project-links>a{padding:13px 22px;background:var(--lime);color:#11120f;border:0;border-radius:30px;font-size:14px;font-weight:600;gap:10px}
-.little-hours-project .project-links>a>span[aria-hidden]{color:#11120f;font-size:16px}
-.little-hours-project .project-links .inspect-btn{margin-left:0}
-@media(max-width:760px){
-  .hours-gallery-header{padding:14px;flex-direction:column;gap:5px}
-  .hours-gallery-controls{padding:12px;gap:10px}
-  .hours-slide-tabs{gap:4px}
-  .hours-slide-tabs button{padding:8px 11px}
-  .hours-playback{width:100%}
-  .little-hours-project .project-info{display:block}
-  .little-hours-project .project-links{margin-top:22px;flex-direction:row;align-items:center}
+/* --- 02 / Little Hours Interactive Baby Care Demo --- */
+.art-littlehours{background:radial-gradient(circle at 15% 12%,#f8ece2 0%,#ebd8c8 62%,#e2cbb9 100%);color:#3b2533}
+.art-littlehours .art-index,.art-littlehours .art-label{color:#5e4251}
+.lh-app{position:relative;z-index:2;width:min(100%,480px);background:#fcf7f2;border:1px solid #ffffffc4;border-radius:11px;padding:13px 14px;box-shadow:0 18px 36px rgba(74,47,36,.16);color:#331c2e;display:flex;flex-direction:column;gap:10px}
+.lh-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid #efe4d9;flex-wrap:wrap}
+.lh-brand{display:flex;align-items:center;gap:6px;font-family:var(--heading);font-size:13px}
+.lh-moon{color:#d88959;font-size:14px}
+.lh-sync{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:999px;background:#e6f2e4;color:#2f6841}
+.lh-sync i{width:5px;height:5px;border-radius:50%;background:#399357;display:inline-block}
+.lh-tabs{display:flex;gap:3px;background:#f3e9df;padding:2px;border-radius:999px}
+.lh-tab{background:transparent;color:#6c5360;font-family:var(--mono);font-size:8.5px;padding:4px 9px;border-radius:999px;transition:all .16s}
+.lh-tab:hover{color:#331c2e}
+.lh-tab.active{background:#f5c5a6;color:#331c2e;font-weight:700}
+.lh-panel{display:flex;flex-direction:column;gap:9px;min-height:218px}
+.lh-panel[hidden]{display:none}
+.lh-cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px}
+.lh-card{border-radius:9px;padding:9px 8px;display:flex;flex-direction:column;gap:5px;border:1px solid rgba(51,28,46,.06)}
+.lh-sleep{background:linear-gradient(145deg,#efe7fb,#e4d5f7)}
+.lh-feed{background:linear-gradient(145deg,#fdece0,#fadbc7)}
+.lh-diaper{background:linear-gradient(145deg,#e7f3e4,#d8ebd4)}
+.lh-card-label{font-size:9px;font-weight:600;color:#5a4152}
+.lh-card strong{font-family:var(--heading);font-size:16px;line-height:1.1;color:#2f192b;letter-spacing:-.03em}
+.lh-timer{font-variant-numeric:tabular-nums}
+.lh-btn{margin-top:auto;border-radius:6px;padding:5px 7px;font-size:9.5px;font-weight:600;text-align:center;transition:filter .15s,transform .12s;white-space:nowrap}
+.lh-btn:hover{filter:brightness(.95)}
+.lh-btn-sleep{background:#f39f6b;color:#2b151e}
+.lh-btn-sleep.is-running{background:#6b438e;color:#fff}
+.lh-btn-feed{background:#f1a77d;color:#2b151e}
+.lh-btn-diaper{background:#bddbb8;color:#1f442a}
+.lh-timeline-wrap{background:#fff;border:1px solid #efe4d9;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lh-tl-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#7a606f}
+.lh-timeline{display:flex;flex-direction:column;gap:5px}
+.lh-tl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;font-size:10px;background:#f4ecfa;color:#331c2e}
+.lh-tl-row.feed{background:#fdf0e6}
+.lh-tl-row.diaper{background:#ebf5e9}
+.lh-tl-row b{font-weight:600}
+.lh-tl-row small{font-family:var(--mono);font-size:8px;color:#6e5564;white-space:nowrap}
+.lh-pattern-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lh-kpi-box{border-radius:9px;padding:10px 11px;display:flex;flex-direction:column;gap:2px}
+.lh-kpi-box span{font-size:9.5px;color:#5a4152;font-weight:500}
+.lh-kpi-box strong{font-family:var(--heading);font-size:21px;color:#2f192b;line-height:1.15}
+.lh-kpi-box small{font-size:9px;color:#6e5466}
+.lh-chart-box{background:#fff;border:1px solid #efe4d9;border-radius:8px;padding:9px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lh-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:78px;padding-top:4px}
+.lh-bars>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.lh-bars i{display:block;width:100%;max-width:22px;border-radius:4px 4px 2px 2px;background:#b992db}
+.lh-bars i.peak{background:#6d3a91}
+.lh-bars small{font-family:var(--mono);font-size:8px;color:#745a69}
+.lh-group-banner{background:#efe7fb;border-radius:8px;padding:10px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lh-group-banner b{display:block;font-size:11.5px;color:#2f192b}
+.lh-group-banner small{font-size:9.5px;color:#664c5f}
+.lh-invite-btn{background:#fff;border:1px solid #d9c8ea;color:#4a2b61;border-radius:6px;padding:5px 10px;font-family:var(--mono);font-size:9px;font-weight:600;white-space:nowrap}
+.lh-invite-btn:hover{background:#6d3a91;color:#fff;border-color:#6d3a91}
+.lh-members{display:flex;flex-direction:column;gap:6px}
+.lh-members>div{background:#fff;border:1px solid #efe4d9;border-radius:7px;padding:7px 9px;display:flex;align-items:center;gap:9px}
+.lh-av{width:24px;height:24px;border-radius:50%;background:#e4d5f7;color:#4a2b61;font-family:var(--heading);font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.lh-av-peach{background:#fadbc7;color:#803c1f}
+.lh-av-mint{background:#d8ebd4;color:#235432}
+.lh-members b{display:block;font-size:10.5px;line-height:1.2}
+.lh-members small{font-size:9px;color:#745a69}
+.lh-role-tag{margin-left:auto;font-family:var(--mono);font-size:8px;padding:3px 7px;border-radius:999px;background:#f5ede5;color:#674e5d}
+@media(max-width:480px){
+  .lh-cards{grid-template-columns:1fr}
 }
 
 /* --- Credentials Extras --- */
