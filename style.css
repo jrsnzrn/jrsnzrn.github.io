@@ -53,13 +53,22 @@ html{overflow-x:clip}
 /* --- 01 / TopDent Flagship --- */
 .flagship-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .flagship-id{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.flagship-badge{display:inline-flex;align-items:center;gap:9px;padding:5px 11px;border-radius:999px;background:#202719;border:1px solid #d2fa6942;color:var(--lime);font-size:9px;letter-spacing:.09em}
+.flagship-badge{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border-radius:999px;background:#202719;border:1px solid #d2fa6942;color:var(--lime);font-size:9px;letter-spacing:.09em;transition:background .2s,border-color .2s,box-shadow .2s,translate .18s ease}
+.flagship-badge .badge-arrow{font-size:12px;line-height:1;transition:transform .2s ease}
+.flagship-badge:hover{background:#29331f;border-color:var(--lime);box-shadow:0 0 22px #d2fa6928}
+.flagship-badge:hover .badge-arrow{transform:translate(2px,-2px)}
 .flagship-sub{color:var(--muted);font-size:9px}
-.td-role-bar{display:flex;align-items:center;gap:6px;background:#11130e;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
-.td-role-label{font-size:9px;color:var(--muted);margin-right:4px}
-.td-role-btn{background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;transition:background .2s,color .2s}
-.td-role-btn:hover{color:var(--ink)}
-.td-role-btn.active{background:var(--lime);color:var(--bg);font-weight:600}
+.td-role-bar{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:6px;background:#11130e;border:1px solid #3c4333;border-radius:999px;padding:4px 6px 4px 13px;transition:border-color .22s,box-shadow .22s}
+.td-role-bar::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(96px circle at var(--mx,50%) var(--my,50%),#d2fa6930,transparent 72%);transition:opacity .2s ease}
+.td-role-bar:hover,.td-role-bar:focus-within{border-color:#d2fa6978;box-shadow:0 0 26px #d2fa691f}
+.td-role-bar:hover::before{opacity:1}
+.td-role-slider{position:absolute;top:4px;bottom:4px;left:0;z-index:0;width:0;border-radius:999px;background:#d2fa6924;border:1px solid #d2fa6966;box-shadow:0 0 14px #d2fa6920;opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),width .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.td-role-slider.is-visible{opacity:1}
+.td-role-label{position:relative;z-index:1;font-size:9px;color:#b8c1a7;margin-right:4px}
+.td-role-btn{position:relative;z-index:1;background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;transition:background .2s,color .2s,box-shadow .2s,translate .18s ease}
+.td-role-btn:hover{color:var(--lime)}
+.td-role-btn.active{background:var(--lime);color:var(--bg);font-weight:600;box-shadow:0 0 18px #d2fa6938}
+.td-role-btn.active:hover{color:var(--bg)}
 
 .flagship-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.95fr);gap:30px;align-items:stretch}
 .project-flagship .art-dental{min-height:430px;padding:22px 22px 42px;border-radius:10px;background:radial-gradient(circle at 90% 10%,#d3e4cf 0%,#b4ccb0 55%,#9fbba0 100%)}

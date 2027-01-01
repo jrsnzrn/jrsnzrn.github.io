@@ -331,6 +331,33 @@
     roleBtns.forEach(btn => btn.addEventListener('click', () => { tdRole = btn.dataset.tdRole; renderTopDentView(); }));
     guardSwitchBtn.addEventListener('click', () => { tdRole = 'admin'; renderTopDentView(); });
 
+    // Mouse-following glow & sliding hover highlight on the VIEW AS role bar
+    const roleBar = document.querySelector('.td-role-bar');
+    const roleSlider = roleBar ? roleBar.querySelector('.td-role-slider') : null;
+    if (roleBar && roleSlider) {
+      const moveSliderTo = btn => {
+        roleSlider.style.width = `${btn.offsetWidth}px`;
+        roleSlider.style.transform = `translateX(${btn.offsetLeft}px)`;
+        roleSlider.classList.add('is-visible');
+      };
+      roleBar.addEventListener('pointermove', e => {
+        if (!finePointer.matches) return;
+        const rect = roleBar.getBoundingClientRect();
+        roleBar.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        roleBar.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+      roleBtns.forEach(btn => {
+        btn.addEventListener('pointerenter', () => moveSliderTo(btn));
+        btn.addEventListener('focus', () => moveSliderTo(btn));
+      });
+      roleBar.addEventListener('pointerleave', () => {
+        roleSlider.classList.remove('is-visible');
+      });
+      roleBar.addEventListener('focusout', () => {
+        queueMicrotask(() => { if (!roleBar.contains(document.activeElement)) roleSlider.classList.remove('is-visible'); });
+      });
+    }
+
     // TopDent Tab 1: Booking
     let selectedService = 'Oral Prophylaxis';
     let selectedTime = '10:30 AM';
