@@ -489,10 +489,10 @@
           </div>
         </article>
 
-        <!-- 04 / WEDDING RSVP (FIGMA) -->
-        <article class="project-card project-half reveal" data-category="frontend" data-project="wedding">
+        <!-- 04 / WEDDING RSVP (FIGMA MAKE + SUPABASE) -->
+        <article class="project-card project-half reveal" data-category="fullstack frontend" data-project="wedding">
           <div class="project-art art-wedding art-interactive">
-            <span class="art-index">04 / INTERACTIVE WEDDING INVITE</span>
+            <span class="art-index">04 / INTERACTIVE WEDDING PLATFORM</span>
             <div class="wed-app" id="wed-demo">
               <div class="wed-top">
                 <div class="wed-brand"><span class="wed-heart" aria-hidden="true">♡</span><b>Jairus &amp; Serin</b></div>
@@ -500,8 +500,9 @@
                   <button type="button" class="wed-tab active" role="tab" aria-selected="true" data-wed-tab="invite">Invite</button>
                   <button type="button" class="wed-tab" role="tab" aria-selected="false" data-wed-tab="details">Details</button>
                   <button type="button" class="wed-tab" role="tab" aria-selected="false" data-wed-tab="rsvp">RSVP</button>
+                  <button type="button" class="wed-tab" role="tab" aria-selected="false" data-wed-tab="admin">Admin</button>
                 </div>
-                <button type="button" class="wed-music" id="wed-music-btn" aria-pressed="false" title="Toggle wedding song preview">♪ Song</button>
+                <button type="button" class="wed-music" id="wed-music-btn" aria-pressed="false" title="Toggle YouTube music preview">♪ Song</button>
               </div>
 
               <!-- Invite / Wax Seal Envelope -->
@@ -561,20 +562,37 @@
                   <button type="button" class="wed-btn wed-btn-primary wed-submit" id="wed-submit-btn">Preview RSVP Confirmation →</button>
                 </div>
                 <div class="wed-rsvp-done" id="wed-rsvp-done" hidden>
-                  <span class="wed-done-badge">✓ RSVP CONFIRMED</span>
+                  <span class="wed-done-badge">✓ SAVED TO SUPABASE · EMAIL SENT</span>
                   <h4 id="wed-done-title">We can’t wait to celebrate with you!</h4>
-                  <p id="wed-done-meta">Joyfully accepts · 2 guests reserved</p>
+                  <p id="wed-done-meta">Joyfully accepts · 2 guests · Gmail SMTP confirmation sent</p>
                   <button type="button" class="wed-btn wed-btn-ghost" id="wed-reset-rsvp">Edit response</button>
                 </div>
               </div>
+
+              <!-- Admin Dashboard (Supabase Auth + Hono Edge + QR/PDF) -->
+              <div class="wed-panel" data-wed-panel="admin" hidden>
+                <div class="wed-admin-kpis">
+                  <div><span>CONFIRMED</span><strong id="wed-ad-yes">84</strong></div>
+                  <div><span>PENDING</span><strong>12</strong></div>
+                  <div><span>AUTH</span><strong>Supabase</strong></div>
+                </div>
+                <div class="wed-admin-box">
+                  <div class="wed-admin-head"><span>EDGE FUNCTIONS · DENO + HONO</span><span id="wed-admin-status">Ready</span></div>
+                  <div class="wed-admin-actions">
+                    <button type="button" class="wed-btn wed-btn-primary" id="wed-bulk-btn">✉ Send bulk reminders</button>
+                    <button type="button" class="wed-btn wed-btn-ghost" id="wed-export-btn">⊞ QR &amp; PDF export</button>
+                  </div>
+                  <p class="wed-admin-log" id="wed-admin-log">Gmail SMTP confirmations, admin alerts, QR codes (qrcode.react), and jsPDF exports.</p>
+                </div>
+              </div>
             </div>
-            <span class="art-label">DESIGNED &amp; PUBLISHED WITH FIGMA</span>
+            <span class="art-label">FIGMA MAKE · REACT × SUPABASE × HONO</span>
           </div>
           <div class="project-info">
-            <div class="project-meta"><span>DESIGN / PERSONAL WEDDING SITE</span><span>04</span></div>
+            <div class="project-meta"><span>FULL STACK / PERSONAL WEDDING SITE</span><span>04</span></div>
             <h3>Jairus &amp; Serin <span class="muted">/ Wedding RSVP</span></h3>
-            <p>Our personal wedding invitation and RSVP website built with Figma — featuring an interactive wax-seal envelope reveal, background music toggle, ceremony &amp; dress code guide, photo gallery, and guest RSVP flow.</p>
-            <div class="tags"><span>Figma</span><span>Interactive RSVP</span><span>Editorial UI</span><span>Motion</span></div>
+            <p>Our full-stack wedding invitation, RSVP, and admin platform built in Figma Make with React, TypeScript, Supabase (Auth, PostgreSQL, Deno/Hono Edge Functions), Gmail SMTP emails, YouTube audio, and QR/PDF exports.</p>
+            <div class="tags"><span>React + TS</span><span>Supabase</span><span>Hono / Deno</span><span>Gmail SMTP</span><span>Figma Make</span></div>
             <div class="project-links">
               <button type="button" class="demo-trigger-btn" data-open-demo="wedding"><span aria-hidden="true">▶</span> Look at demo</button>
               <a href="https://jairus-serin-wedding.figma.site" target="_blank" rel="noopener noreferrer">Visit Wedding Site <span aria-hidden="true">↗</span></a>
@@ -826,7 +844,7 @@
           <div class="cap-top"><span class="cap-symbol" aria-hidden="true">⚡</span><span class="mono">01 / AUTOMATION</span></div>
           <h3>Workflow Automation</h3>
           <p>Automating routine tasks and notifications — including instant appointment confirmations, scheduled reminders, and clinic follow-ups.</p>
-          <div class="tags"><span>Automated Emails</span><span>Reminders</span><span>Event Triggers</span></div>
+          <div class="tags"><span>Automated Emails</span><span>Gmail SMTP</span><span>Edge Functions</span></div>
         </article>
 
         <article class="capability-card cap-third reveal">
@@ -840,7 +858,7 @@
           <div class="cap-top"><span class="cap-symbol" aria-hidden="true">❖</span><span class="mono">03 / REAL-TIME DATA</span></div>
           <h3>Data Management</h3>
           <p>Working with patient records and real-time Firestore data, alongside structured relational schemas, integer-cent ledgers, and CRUD workflows.</p>
-          <div class="tags"><span>Cloud Firestore</span><span>Prisma</span><span>SQLite</span><span>Entity Framework</span></div>
+          <div class="tags"><span>Cloud Firestore</span><span>Supabase / Postgres</span><span>Prisma</span><span>SQLite</span></div>
         </article>
 
         <article class="capability-card cap-half reveal">
@@ -861,7 +879,7 @@
       <div class="stack-strip reveal">
         <span class="mono stack-label">CORE STACK &amp; TOOLS</span>
         <div class="tags">
-          <span>HTML &amp; CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Figma</span><span>ASP.NET Core</span><span>C# / Java</span><span>Prisma</span><span>Firebase</span><span>SQLite</span><span>AWS Cloud</span><span>Cybersecurity</span><span>Networking</span><span>Git</span>
+          <span>HTML &amp; CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Figma Make</span><span>Supabase</span><span>PostgreSQL</span><span>ASP.NET Core</span><span>C# / Java</span><span>Prisma</span><span>Firebase</span><span>SQLite</span><span>AWS Cloud</span><span>Cybersecurity</span><span>Git</span>
         </div>
       </div>
     </section>

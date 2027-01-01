@@ -934,8 +934,8 @@
     wedSubmitBtn.addEventListener('click', () => {
       wedDoneTitle.textContent = wedAttend === 'accept' ? 'We can’t wait to celebrate with you!' : 'We’ll miss you on our special day.';
       wedDoneMeta.textContent = wedAttend === 'accept'
-        ? `Joyfully accepts · ${wedGuests} guest${wedGuests === '1' ? '' : 's'} reserved`
-        : 'Regretfully declines · Warm wishes logged';
+        ? `Joyfully accepts · ${wedGuests} guest${wedGuests === '1' ? '' : 's'} · Gmail SMTP confirmation sent`
+        : 'Regretfully declines · Logged in PostgreSQL & admin notified';
       wedRsvpForm.hidden = true;
       wedRsvpDone.hidden = false;
     });
@@ -944,6 +944,21 @@
       wedRsvpDone.hidden = true;
       wedRsvpForm.hidden = false;
     });
+
+    const wedBulkBtn = document.querySelector('#wed-bulk-btn');
+    const wedExportBtn = document.querySelector('#wed-export-btn');
+    const wedAdminStatus = document.querySelector('#wed-admin-status');
+    const wedAdminLog = document.querySelector('#wed-admin-log');
+    if (wedBulkBtn && wedExportBtn) {
+      wedBulkBtn.addEventListener('click', () => {
+        wedAdminStatus.textContent = '12 sent ✓';
+        wedAdminLog.textContent = '✓ Hono Edge Function dispatched 12 guest reminders via Nodemailer + Gmail SMTP.';
+      });
+      wedExportBtn.addEventListener('click', () => {
+        wedAdminStatus.textContent = 'Exported ✓';
+        wedAdminLog.textContent = '✓ Generated check-in QR codes (qrcode.react) and printable guest-list PDF (jsPDF).';
+      });
+    }
   }
 
   // --- 05 / CyberSafe PH Interactive Risk Checker ---
@@ -1275,25 +1290,28 @@
       ]
     },
     wedding: {
-      eyebrow: '04 / FIGMA SITES · INTERACTIVE WEDDING RSVP',
+      eyebrow: '04 / FULL STACK · FIGMA MAKE + SUPABASE + GMAIL SMTP',
       title: 'Jairus & Serin — Wedding RSVP',
-      lead: 'Our personal wedding invitation and RSVP website designed and published with Figma. Crafted around a warm editorial cream-and-espresso aesthetic with an interactive wax-seal envelope intro, ambient music toggle, event guide, and live guest RSVP flow.',
+      lead: 'Built in Figma Make with React and TypeScript on the frontend, Supabase (Auth, PostgreSQL, Deno + Hono Edge Functions) on the backend, and Nodemailer + Gmail SMTP for automated guest confirmations, admin alerts, and bulk reminders.',
       meta: [
-        ['BUILT WITH', 'Figma Sites'],
-        ['LIVE SITE', 'figma.site'],
-        ['EXPERIENCE', 'Invite + RSVP Flow']
+        ['FRONTEND', 'React + TypeScript'],
+        ['BACKEND', 'Supabase + Hono'],
+        ['EMAIL & EXPORT', 'Gmail SMTP + PDF/QR']
       ],
       features: [
-        ['01', 'Interactive Wax-Seal Envelope', 'Two-stage opening animation with a clickable wax seal, confetti reveal, and personal letter from the couple.'],
-        ['02', 'Guest RSVP Form & Admin Login', 'Collects guest attendance (Joyfully accepts / Regretfully declines), guest count, and messages for the couple.'],
-        ['03', 'Ceremony, Reception & Maps', 'Dedicated schedule cards for ceremony and reception timing with direct Google Maps directions.'],
-        ['04', 'Dress Code Palette & Gallery', 'Official 5-color semi-formal palette guide, entourage directory, gift guide, 12-photo gallery, and background music toggle.']
+        ['01', 'Interactive Envelope & Motion', 'Wax-seal opening reveal, smooth page transitions, and scroll-triggered animations built with Motion for React (Framer Motion).'],
+        ['02', 'Multi-Page Wedding Experience', 'React Router navigation across Home, Details, Gallery, Entourage, RSVP, and Contact with Tailwind CSS + Lucide icons.'],
+        ['03', 'YouTube IFrame Music Controls', 'Persistent background music player powered by the YouTube IFrame API with play/pause controls.'],
+        ['04', 'Supabase Auth & PostgreSQL', 'Admin sign-in via Supabase Auth protecting guest records stored persistently in PostgreSQL.'],
+        ['05', 'Edge Functions & Gmail SMTP', 'Supabase Edge Functions (Deno + Hono) handle server-side RSVP processing and send Nodemailer + Gmail SMTP confirmations, admin alerts, and bulk reminders.'],
+        ['06', 'Admin QR Codes & PDF Exports', 'Protected admin dashboard generating QR codes (qrcode.react) and printable guest-list PDFs (jsPDF).']
       ],
       arch: [
-        'Designed end-to-end in Figma with cohesive serif editorial typography, responsive mobile cards, and smooth interactive transitions.',
-        'Published directly to jairus-serin-wedding.figma.site for guests to view details and RSVP from any phone or desktop browser.'
+        'Frontend engineered in Figma Make with React, TypeScript, React Router, Tailwind CSS, Lucide React, and Framer Motion, bundled via Vite and pnpm.',
+        'Server-side RSVP validation and bulk reminder workflows execute inside Supabase Edge Functions powered by Deno and Hono.',
+        'Automated Nodemailer + Gmail SMTP pipeline delivers instant guest confirmations, admin alerts, and scheduled reminders while keeping RSVP records in PostgreSQL.'
       ],
-      tags: ['Figma', 'Interactive RSVP', 'Editorial UI', 'Responsive Design', 'Motion'],
+      tags: ['Figma Make', 'React', 'TypeScript', 'React Router', 'Tailwind CSS', 'Framer Motion', 'YouTube API', 'Supabase', 'PostgreSQL', 'Deno + Hono', 'Gmail SMTP', 'qrcode.react', 'jsPDF', 'Vite'],
       links: [
         { label: 'Visit Wedding Site ↗', href: 'https://jairus-serin-wedding.figma.site' }
       ]

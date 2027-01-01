@@ -537,6 +537,15 @@ body.drawer-open{overflow:hidden}
 .wed-done-badge{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:#e6f2e4;color:#275936;font-weight:700}
 .wed-rsvp-done h4{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:400;color:#5c3b2e}
 .wed-rsvp-done p{font-size:10.5px;color:#7a5a48}
+.wed-admin-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.wed-admin-kpis>div{background:#fff;border:1px solid #ebd9c3;border-radius:8px;padding:8px 9px}
+.wed-admin-kpis span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.07em;color:#9e6238}
+.wed-admin-kpis strong{display:block;font-family:var(--heading);font-size:15px;color:#5c3b2e;margin-top:2px}
+.wed-admin-box{background:#fff;border:1px solid #ebd9c3;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:9px;flex:1}
+.wed-admin-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8px;color:#7c5b49}
+.wed-admin-head span:last-child{color:#275936;font-weight:700}
+.wed-admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.wed-admin-log{font-size:10px;line-height:1.45;color:#745443;margin-top:auto;padding-top:6px;border-top:1px dashed #ebd9c3}
 
 /* --- Skills & Capabilities Section --- */
 .capabilities-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
