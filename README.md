@@ -49,7 +49,7 @@ images/
   jairus-portrait.png
   jairus-about.png
 assests/
-  Jairus-Nazareno-CV.pdf.pdf
+  Jairus-Nazareno-CV.pdf
 ```
 
 ## Publishing
