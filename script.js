@@ -21,7 +21,7 @@
     motionButton.querySelector('.motion-icon').textContent = motionEnabled ? 'Ⅱ' : '▷';
     if (!motionEnabled) {
       document.querySelectorAll('.will-reveal').forEach(el => el.classList.add('is-visible'));
-      document.querySelectorAll('.magnetic, button, .flagship-badge, .project-links>a, .drawer-links>a, .text-link').forEach(el => el.style.removeProperty('translate'));
+      document.querySelectorAll('.magnetic, button, .flagship-badge, .project-links>a, .drawer-links>a, .text-link, .credential-link').forEach(el => el.style.removeProperty('translate'));
       document.querySelectorAll('[data-tilt]').forEach(el => {
         el.style.removeProperty('--rx');
         el.style.removeProperty('--ry');
@@ -131,7 +131,7 @@
     });
   });
   // Unified magnetic follow & cursor-sheen across all interactive buttons & links.
-  const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .project-links > a, .drawer-links > a, .text-link, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
+  const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .project-links > a, .drawer-links > a, .credential-link, .text-link, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
   const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .if-tab, .if-btn, .if-tax-btn, .if-swatch, .lh-tab, .lh-btn, .lh-invite-btn, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
   const anyMagneticSelector = `${strongMagneticSelector}, ${subtleMagneticSelector}`;
   let activeMagneticEl = null;
@@ -294,14 +294,14 @@
   if (tdDemo) {
     const tdModules = {
       booking: {
-        num: '01 / 06',
+        num: '01 / 07',
         title: 'Appointment Booking & Scheduling',
-        desc: 'Patients pick services and available time slots online while staff manage confirmations, chair assignments, and daily schedules in real time.',
+        desc: 'Patients pick services and available time slots online while TopDent confirms slots, triggers automated emails, and updates daily schedules in real time.',
         route: role => `topdent.website/${role}/appointments`,
         roles: ['admin', 'staff', 'patient']
       },
       queue: {
-        num: '02 / 06',
+        num: '02 / 07',
         title: 'Live Clinic Queue Management',
         desc: 'Tracks walk-ins and confirmed arrivals from Waiting to In Chair to Completed so the front desk and dentists stay in sync.',
         route: role => `topdent.website/${role}/queue`,
@@ -310,14 +310,14 @@
         guardMsg: 'Queue dispatch controls are restricted to clinic staff and administrators via protected routes.'
       },
       records: {
-        num: '03 / 06',
+        num: '03 / 07',
         title: 'Patient Dental Records & History',
         desc: 'Stores structured Cloud Firestore patient profiles, tooth notes, allergies, treatment timelines, and upcoming recall schedules.',
         route: role => role === 'patient' ? 'topdent.website/patient/my-records' : `topdent.website/${role}/patients/records`,
         roles: ['admin', 'staff', 'patient']
       },
       billing: {
-        num: '04 / 06',
+        num: '04 / 07',
         title: 'Payments & Billing Tracking',
         desc: 'Links completed procedures to invoices, logs partial or full payments, and surfaces outstanding balances at a glance.',
         route: role => `topdent.website/${role}/billing`,
@@ -326,7 +326,7 @@
         guardMsg: 'Clinic billing ledgers and payment recording tools are protected behind Staff and Admin roles.'
       },
       analytics: {
-        num: '05 / 06',
+        num: '05 / 07',
         title: 'Reports & Analytics Dashboard',
         desc: 'Summarizes clinic visit volume, collected revenue, and appointment completion trends across weekly and monthly views.',
         route: () => 'topdent.website/admin/analytics',
@@ -334,8 +334,17 @@
         guardRoles: 'Admin only',
         guardMsg: 'Financial reports and clinic-wide analytics require Administrator permissions in Firebase Auth.'
       },
+      emails: {
+        num: '06 / 07',
+        title: 'Automated Email Notifications',
+        desc: 'Automatically sends booking confirmations, 24-hour appointment reminders, and follow-up recall emails without manual front-desk chasing.',
+        route: role => `topdent.website/${role}/automations/emails`,
+        roles: ['admin', 'staff'],
+        guardRoles: 'Staff / Admin',
+        guardMsg: 'Automated clinic notification logs and email triggers are restricted to Staff and Admin roles.'
+      },
       roles: {
-        num: '06 / 06',
+        num: '07 / 07',
         title: 'Role-Based Portals & Protected Routes',
         desc: 'Separates Patient, Staff, and Admin workspaces with authenticated route guards and account management controls.',
         route: role => `topdent.website/${role}/access-control`,
@@ -427,6 +436,41 @@
         bookBtn.textContent = bookedTimes.has(selectedTime) ? 'Slot booked ✓' : '+ Confirm slot';
       });
     });
+    // TopDent Tab 6: Automated Email Workflows
+    const emailLog = [
+      { subject: 'Booking Confirmation · Oral Prophylaxis', recipient: 'elena.s@mail.com', status: 'Sent ✓', kind: 'done' },
+      { subject: '24h Appointment Reminder · Consultation', recipient: 'hannah.v@mail.com', status: 'Queued', kind: 'wait' },
+      { subject: '6-Month Dental Recall Notice', recipient: 'paolo.m@mail.com', status: 'Auto-scheduled', kind: 'wait' }
+    ];
+    const emailListEl = document.querySelector('#td-email-list');
+    const emailCountEl = document.querySelector('#td-email-count');
+    const bookingMailToast = document.querySelector('#td-booking-mail-toast');
+    function renderEmailLog() {
+      if (!emailListEl) return;
+      const sentCount = emailLog.filter(e => e.kind === 'done').length;
+      emailCountEl.textContent = `${sentCount} sent · Auto active`;
+      emailListEl.innerHTML = emailLog.slice(0, 4).map(item => `
+        <div class="td-row">
+          <div><b>${item.subject}</b><small>To: ${item.recipient} · Automated mailer</small></div>
+          <span class="td-tag ${item.kind}">${item.status}</span>
+        </div>`).join('');
+    }
+    const sendConfirmBtn = document.querySelector('#td-send-confirm');
+    if (sendConfirmBtn) {
+      sendConfirmBtn.addEventListener('click', () => {
+        emailLog.unshift({ subject: `Booking Confirmation · ${selectedService}`, recipient: 'patient@topdent.demo', status: 'Sent just now ✓', kind: 'done' });
+        renderEmailLog();
+      });
+    }
+    const sendRemBtn = document.querySelector('#td-send-reminder');
+    if (sendRemBtn) {
+      sendRemBtn.addEventListener('click', () => {
+        emailLog.unshift({ subject: '24h Appointment Reminder · Tomorrow', recipient: 'hannah.v@mail.com', status: 'Sent just now ✓', kind: 'done' });
+        renderEmailLog();
+      });
+    }
+    renderEmailLog();
+
     bookBtn.addEventListener('click', () => {
       if (bookedTimes.has(selectedTime)) return;
       bookedTimes.add(selectedTime);
@@ -436,6 +480,12 @@
       bookingList.prepend(row);
       slotCountEl.textContent = `${3 + bookedTimes.size} booked today`;
       bookBtn.textContent = 'Slot booked ✓';
+      if (bookingMailToast) {
+        bookingMailToast.textContent = `✉ Automated confirmation email sent for ${selectedTime} · 24h reminder queued`;
+        bookingMailToast.hidden = false;
+      }
+      emailLog.unshift({ subject: `Booking Confirmation · ${selectedService} (${selectedTime})`, recipient: 'new.patient@topdent.demo', status: 'Sent ✓', kind: 'done' });
+      renderEmailLog();
     });
 
     // TopDent Tab 2: Live Queue
@@ -1101,14 +1151,16 @@
         ['03', 'Live Clinic Queue Management', 'Real-time waiting room flow moving patients cleanly across Checked In, In Chair, and Completed states.'],
         ['04', 'Payments & Billing Tracking', 'Procedure-linked invoicing with collection tracking and quick visibility into paid vs. pending balances.'],
         ['05', 'Reports & Analytics Dashboard', 'Clinic-wide summaries of visit volume, collected revenue, and appointment completion trends.'],
-        ['06', 'Role-Based Portals & Route Guards', 'Firebase Auth account management enforcing protected routes across Patient, Staff, and Admin views.']
+        ['06', 'Automated Email Notifications', 'Automatically sends booking confirmations, 24-hour appointment reminders, and recall notices without manual clinic follow-up.'],
+        ['07', 'Role-Based Portals & Route Guards', 'Firebase Auth account management enforcing protected routes across Patient, Staff, and Admin views.']
       ],
       arch: [
         'Cloud Firestore real-time collections keep appointments, queue states, and patient records synced across clinic terminals.',
-        'Protected route wrappers isolate internal operational tools (queue, billing, analytics) from patient-facing pages.',
+        'Automated email workflows notify patients upon booking confirmation and queue scheduled reminders to reduce no-shows.',
+        'Protected route wrappers isolate internal operational tools (queue, billing, analytics, automations) from patient-facing pages.',
         'Custom domain deployment on topdent.website designed for real day-to-day dental clinic workflows.'
       ],
-      tags: ['React', 'Firebase Auth', 'Cloud Firestore', 'Protected Routes', 'Clinic Operations'],
+      tags: ['React', 'Firebase Auth', 'Cloud Firestore', 'Automated Emails', 'Protected Routes', 'Clinic Operations'],
       links: [
         { label: 'Visit TopDent ↗', href: 'https://topdent.website/' },
         { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/dental-clinic-system-group' }
