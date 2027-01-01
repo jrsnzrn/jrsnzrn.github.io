@@ -62,31 +62,461 @@
     <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>CREATIVE MIND</span><b>✳</b><span class="outline-text">DEVELOPER AT HEART</span><b>✳</b><span>ALWAYS EXPLORING</span><b>✳</b><span>CREATIVE MIND</span><b>✳</b><span class="outline-text">DEVELOPER AT HEART</span><b>✳</b><span>ALWAYS EXPLORING</span><b>✳</b></div></div>
 
     <section class="work section shell" id="projects" aria-labelledby="work-title">
-      <div class="section-heading reveal"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">From “what if”<br>to <span class="muted">here it is.</span></h2></div><p class="section-note">Real projects. Real learning.<br>A few things I’ve built along the way.</p></div>
-      <div class="work-toolbar reveal"><div class="filters" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All work <span>07</span></button><button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full stack</button><button type="button" class="filter" data-filter="security" aria-pressed="false">Security</button><button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button><button type="button" class="filter" data-filter="frontend" aria-pressed="false">Frontend</button></div><span class="mono project-count" role="status" aria-live="polite">SHOWING 07 PROJECTS</span></div>
-      <p class="preview-disclaimer">Little Hours features actual app screenshots. Other project visuals are illustrative interface studies.</p>
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">01 / SELECTED WORK</p>
+          <h2 id="work-title">From “what if”<br>to <span class="muted">here it is.</span></h2>
+        </div>
+        <p class="section-note">Real projects. Real learning.<br>Try the interactive previews below to explore how each one works.</p>
+      </div>
+
+      <div class="work-toolbar reveal">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All work <span>07</span></button>
+          <button type="button" class="filter" data-filter="fullstack" aria-pressed="false">Full stack</button>
+          <button type="button" class="filter" data-filter="security" aria-pressed="false">Security</button>
+          <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+        </div>
+        <span class="mono project-count" role="status" aria-live="polite">SHOWING 07 PROJECTS</span>
+      </div>
+
+      <p class="preview-disclaimer"><span class="status-dot" aria-hidden="true"></span> Little Hours features actual app screenshots. Other projects include interactive feature simulations — click inside to explore or inspect all features.</p>
+
       <div class="project-grid">
-        <article class="project-card project-wide reveal" data-category="fullstack" data-tilt>
-          <div class="project-art art-dental" aria-hidden="true"><span class="art-index">01 / CLINIC MANAGEMENT</span><div class="mini-browser dental-ui"><div class="browser-bar"><i></i><i></i><i></i><span>clinic / overview</span></div><div class="dental-layout"><div class="mini-sidebar"><b>✳</b><em></em><em></em><em></em><em></em></div><div class="dental-main"><div class="mini-heading">A healthier way<br>to manage care. <span>↗</span></div><div class="mini-stats"><div><span>Patients</span><b>—</b><small>Patient records</small></div><div><span>Schedule</span><b>↗</b><small>Appointments</small></div><div><span>Clinic</span><b>✓</b><small>Daily overview</small></div></div><div class="mini-table"><div><b>Patient overview</b><span>+ New record</span></div><p><i></i><em></em><em></em><small>View record ↗</small></p><p><i></i><em></em><em></em><small>View record ↗</small></p><p><i></i><em></em><em></em><small>View record ↗</small></p></div></div></div></div><span class="art-label">REACT × FIREBASE</span></div>
-          <div class="project-info"><div class="project-meta"><span>FULL STACK / CLINIC MANAGEMENT</span><span>01</span></div><h3>TopDent <span class="muted">/ Dental Clinic System</span></h3><p>A dental clinic management application bringing patient records, appointment booking, and day-to-day clinic operations together. Live on topdent.website.</p><div class="tags"><span>React</span><span>Firebase</span><span>Firestore</span></div><div class="project-links"><a href="https://topdent.website/" target="_blank" rel="noopener noreferrer">Visit TopDent <span aria-hidden="true">↗</span><span class="sr-only"> live dental clinic website</span></a><a href="https://github.com/jrsnzrn/dental-clinic-system-group" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for TopDent Dental Clinic System</span></a></div></div>
+        <!-- 01 / FLAGSHIP: TOPDENT -->
+        <article class="project-card project-flagship reveal" data-category="fullstack" data-project="topdent">
+          <div class="flagship-topbar">
+            <div class="flagship-id">
+              <span class="mono flagship-badge"><span class="status-dot" aria-hidden="true"></span> 01 / FLAGSHIP · LIVE ON TOPDENT.WEBSITE</span>
+              <span class="mono flagship-sub">FULL STACK / CLINIC MANAGEMENT SYSTEM</span>
+            </div>
+            <div class="td-role-bar" role="group" aria-label="Preview TopDent as role">
+              <span class="mono td-role-label">VIEW AS</span>
+              <button type="button" class="td-role-btn active" data-td-role="admin" aria-pressed="true">Admin</button>
+              <button type="button" class="td-role-btn" data-td-role="staff" aria-pressed="false">Staff</button>
+              <button type="button" class="td-role-btn" data-td-role="patient" aria-pressed="false">Patient</button>
+            </div>
+          </div>
+
+          <div class="flagship-body">
+            <div class="project-art art-dental art-interactive">
+              <div class="td-browser" id="td-demo">
+                <div class="td-chrome">
+                  <div class="td-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <div class="td-url"><span class="td-lock" aria-hidden="true">🔒</span><span id="td-route-text">topdent.website/admin/appointments</span></div>
+                  <span class="td-role-pill" id="td-role-pill">ADMIN PORTAL</span>
+                </div>
+
+                <div class="td-shell">
+                  <div class="td-sidebar" role="tablist" aria-label="TopDent modules">
+                    <button type="button" class="td-nav active" role="tab" aria-selected="true" data-td-tab="booking" data-roles="admin staff patient"><span class="td-nav-ico" aria-hidden="true">◷</span><span>Booking</span></button>
+                    <button type="button" class="td-nav" role="tab" aria-selected="false" data-td-tab="queue" data-roles="admin staff"><span class="td-nav-ico" aria-hidden="true">☰</span><span>Queue</span></button>
+                    <button type="button" class="td-nav" role="tab" aria-selected="false" data-td-tab="records" data-roles="admin staff patient"><span class="td-nav-ico" aria-hidden="true">❖</span><span>Records</span></button>
+                    <button type="button" class="td-nav" role="tab" aria-selected="false" data-td-tab="billing" data-roles="admin staff"><span class="td-nav-ico" aria-hidden="true">₱</span><span>Billing</span></button>
+                    <button type="button" class="td-nav" role="tab" aria-selected="false" data-td-tab="analytics" data-roles="admin"><span class="td-nav-ico" aria-hidden="true">▤</span><span>Analytics</span></button>
+                    <button type="button" class="td-nav" role="tab" aria-selected="false" data-td-tab="roles" data-roles="admin staff patient"><span class="td-nav-ico" aria-hidden="true">⛨</span><span>Access</span></button>
+                  </div>
+
+                  <div class="td-stage">
+                    <!-- Restricted route notice (shown when current role tries a restricted module) -->
+                    <div class="td-guard" id="td-guard" hidden>
+                      <span class="td-guard-badge">PROTECTED ROUTE · GUARDED</span>
+                      <h4>Restricted to <span id="td-guard-roles">Staff / Admin</span></h4>
+                      <p id="td-guard-msg">Patient accounts are redirected away from internal clinic operations via Firebase Auth role guards.</p>
+                      <button type="button" class="td-action-btn" id="td-guard-switch">Switch to Admin view ↗</button>
+                    </div>
+
+                    <!-- TAB 1: BOOKING -->
+                    <div class="td-panel" data-td-panel="booking">
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">APPOINTMENTS &amp; SCHEDULING</span>
+                          <h4>Book &amp; manage clinic slots</h4>
+                        </div>
+                        <span class="td-pill-ok" id="td-slot-count">3 booked today</span>
+                      </div>
+                      <div class="td-booking-controls">
+                        <div class="td-service-pills" role="group" aria-label="Select dental service">
+                          <button type="button" class="td-chip active" data-td-service="Oral Prophylaxis" data-td-price="₱1,200">Cleaning · ₱1,200</button>
+                          <button type="button" class="td-chip" data-td-service="Tooth Restoration" data-td-price="₱1,800">Filling · ₱1,800</button>
+                          <button type="button" class="td-chip" data-td-service="Ortho Adjustment" data-td-price="₱2,500">Braces · ₱2,500</button>
+                        </div>
+                        <div class="td-slots-row">
+                          <button type="button" class="td-slot active" data-td-time="10:30 AM">10:30 AM</button>
+                          <button type="button" class="td-slot" data-td-time="01:00 PM">01:00 PM</button>
+                          <button type="button" class="td-slot" data-td-time="03:30 PM">03:30 PM</button>
+                          <button type="button" class="td-action-btn" id="td-book-btn">+ Confirm slot</button>
+                        </div>
+                      </div>
+                      <div class="td-list" id="td-booking-list">
+                        <div class="td-row"><div><b>Elena Santos</b><small>Oral Prophylaxis · Dr. Cruz</small></div><span class="td-tag done">09:00 AM · Confirmed</span></div>
+                        <div class="td-row"><div><b>Marco Reyes</b><small>Ortho Adjustment · Dr. Lim</small></div><span class="td-tag active">10:00 AM · In Chair</span></div>
+                        <div class="td-row"><div><b>Hannah Villanueva</b><small>Consultation · Dr. Cruz</small></div><span class="td-tag wait">11:30 AM · Upcoming</span></div>
+                      </div>
+                    </div>
+
+                    <!-- TAB 2: QUEUE -->
+                    <div class="td-panel" data-td-panel="queue" hidden>
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">LIVE CLINIC QUEUE</span>
+                          <h4>Real-time chair &amp; waiting flow</h4>
+                        </div>
+                        <div class="td-head-actions">
+                          <button type="button" class="td-action-btn" id="td-next-queue">Call next patient →</button>
+                          <button type="button" class="td-ghost-btn" id="td-reset-queue" title="Reset demo queue">Reset</button>
+                        </div>
+                      </div>
+                      <div class="td-kpi-strip">
+                        <div><span>NOW SERVING</span><strong id="td-q-serving">Q-04</strong></div>
+                        <div><span>WAITING</span><strong id="td-q-waiting">2</strong></div>
+                        <div><span>COMPLETED</span><strong id="td-q-done">6</strong></div>
+                      </div>
+                      <div class="td-list" id="td-queue-list"></div>
+                    </div>
+
+                    <!-- TAB 3: RECORDS -->
+                    <div class="td-panel" data-td-panel="records" hidden>
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">PATIENT DENTAL RECORDS</span>
+                          <h4>Chart notes &amp; treatment history</h4>
+                        </div>
+                        <span class="td-pill-ok">Firestore Synced</span>
+                      </div>
+                      <div class="td-records-grid">
+                        <div class="td-patient-picker" role="listbox" aria-label="Select sample patient">
+                          <button type="button" class="td-patient-btn active" data-td-patient="0"><b>Elena Santos</b><small>ID #TD-204 · 4 visits</small></button>
+                          <button type="button" class="td-patient-btn" data-td-patient="1"><b>Marco Reyes</b><small>ID #TD-189 · Ortho</small></button>
+                          <button type="button" class="td-patient-btn" data-td-patient="2"><b>Paolo Mendoza</b><small>ID #TD-217 · Recall</small></button>
+                        </div>
+                        <div class="td-record-detail" id="td-record-detail">
+                          <div class="td-record-top"><b id="td-rec-name">Elena Santos</b><span class="td-tag done" id="td-rec-recall">Next recall: Jun 2026</span></div>
+                          <div class="td-tooth-strip" id="td-rec-teeth"><span>Tooth #14 · Composite</span><span>Allergy: None</span></div>
+                          <ul class="td-history" id="td-rec-history"></ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- TAB 4: BILLING -->
+                    <div class="td-panel" data-td-panel="billing" hidden>
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">PAYMENTS &amp; BILLING</span>
+                          <h4>Invoices &amp; collection status</h4>
+                        </div>
+                        <span class="td-pill-ok" id="td-collected-total">Collected: ₱4,300</span>
+                      </div>
+                      <div class="td-list" id="td-billing-list"></div>
+                      <p class="td-hint">Tip: click any Pending invoice to record payment and update clinic totals.</p>
+                    </div>
+
+                    <!-- TAB 5: ANALYTICS -->
+                    <div class="td-panel" data-td-panel="analytics" hidden>
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">REPORTS &amp; ANALYTICS</span>
+                          <h4>Clinic performance overview</h4>
+                        </div>
+                        <div class="td-seg" role="group" aria-label="Analytics timeframe">
+                          <button type="button" class="td-seg-btn active" data-td-range="week">Week</button>
+                          <button type="button" class="td-seg-btn" data-td-range="month">Month</button>
+                        </div>
+                      </div>
+                      <div class="td-kpi-strip">
+                        <div><span>VISITS</span><strong id="td-an-visits">48</strong></div>
+                        <div><span>REVENUE</span><strong id="td-an-rev">₱64.8k</strong></div>
+                        <div><span>SHOW RATE</span><strong id="td-an-rate">94%</strong></div>
+                      </div>
+                      <div class="td-bars" id="td-an-bars" aria-label="Clinic volume chart"></div>
+                    </div>
+
+                    <!-- TAB 6: ROLES & ACCESS -->
+                    <div class="td-panel" data-td-panel="roles" hidden>
+                      <div class="td-panel-head">
+                        <div>
+                          <span class="td-kicker">ROLE-BASED ACCESS CONTROL</span>
+                          <h4>Protected routes per account role</h4>
+                        </div>
+                        <span class="td-pill-ok">Firebase Auth</span>
+                      </div>
+                      <div class="td-matrix">
+                        <div class="td-matrix-row td-matrix-head"><span>Module / Route</span><span>Patient</span><span>Staff</span><span>Admin</span></div>
+                        <div class="td-matrix-row"><span>Book &amp; view own records</span><span class="ok">✓</span><span class="ok">✓</span><span class="ok">✓</span></div>
+                        <div class="td-matrix-row"><span>Live queue &amp; billing</span><span class="no">—</span><span class="ok">✓</span><span class="ok">✓</span></div>
+                        <div class="td-matrix-row"><span>Analytics &amp; accounts</span><span class="no">—</span><span class="no">—</span><span class="ok">✓</span></div>
+                      </div>
+                      <p class="td-hint">Use the <b>VIEW AS</b> switcher above the browser to test how protected routes respond to each role.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="art-label">INTERACTIVE CLINIC WORKSPACE · REACT × FIREBASE</span>
+            </div>
+
+            <div class="project-info flagship-info">
+              <h3>TopDent <span class="muted">/ Dental Clinic System</span></h3>
+              <p>A full-stack dental clinic platform connecting patient booking and dental records with live queue management, billing, analytics, and role-based clinic portals. Live on topdent.website.</p>
+
+              <div class="feature-spotlight" aria-live="polite">
+                <span class="mono spotlight-kicker" id="td-spot-kicker">ACTIVE MODULE · 01 / 06</span>
+                <h4 id="td-spot-title">Appointment Booking &amp; Scheduling</h4>
+                <p id="td-spot-desc">Patients pick services and available slots online while staff manage confirmations, chair assignments, and daily schedules in real time.</p>
+              </div>
+
+              <div class="td-module-pills" aria-label="All 6 TopDent modules">
+                <button type="button" class="mini-pill active" data-td-jump="booking">Booking</button>
+                <button type="button" class="mini-pill" data-td-jump="queue">Live Queue</button>
+                <button type="button" class="mini-pill" data-td-jump="records">Dental Records</button>
+                <button type="button" class="mini-pill" data-td-jump="billing">Payments</button>
+                <button type="button" class="mini-pill" data-td-jump="analytics">Analytics</button>
+                <button type="button" class="mini-pill" data-td-jump="roles">Role Guards</button>
+              </div>
+
+              <div class="tags"><span>React</span><span>Firebase Auth</span><span>Firestore</span><span>RBAC Routes</span></div>
+
+              <div class="project-links">
+                <a href="https://topdent.website/" target="_blank" rel="noopener noreferrer">Visit TopDent <span aria-hidden="true">↗</span><span class="sr-only"> live dental clinic website</span></a>
+                <a href="https://github.com/jrsnzrn/dental-clinic-system-group" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for TopDent Dental Clinic System</span></a>
+                <button type="button" class="inspect-btn" data-open-drawer="topdent">All features <span aria-hidden="true">+</span></button>
+              </div>
+            </div>
+          </div>
         </article>
-        <article class="project-card project-narrow reveal" data-category="security frontend" data-tilt>
-          <div class="project-art art-cyber" aria-hidden="true"><span class="art-index">02 / SECURITY MVP</span><div class="radar"><i></i><i></i><i></i><div class="radar-sweep"></div><svg class="shield" viewBox="0 0 80 90" fill="none"><path d="M40 5 72 17v27c0 21-32 39-32 39S8 65 8 44V17Z" stroke="currentColor" stroke-width="2"/><path d="m25 43 11 11 21-24" stroke="currentColor" stroke-width="4"/></svg></div><div class="scan-chip"><span class="status-dot"></span> THINK BEFORE YOU CLICK<span>_</span></div><div class="cyber-coordinates">14.5995° N<br>120.9842° E</div><span class="art-label">CYBERSAFE PH</span></div>
-          <div class="project-info"><div class="project-meta"><span>CYBERSECURITY / PROTOTYPE</span><span>02</span></div><h3>CyberSafe PH</h3><p>A scam and phishing awareness MVP for Filipino users. Explainable message and link risk checks, lessons, and quizzes.</p><div class="tags"><span>React</span><span>Vite</span><span>Risk scoring</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/CyberSafe" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for CyberSafe PH</span></a></div></div>
+
+        <!-- 02 / CYBERSAFE PH -->
+        <article class="project-card project-half reveal" data-category="security frontend" data-project="cybersafe">
+          <div class="project-art art-cyber art-interactive">
+            <span class="art-index">02 / LIVE RISK CHECKER</span>
+            <div class="radar radar-bg" aria-hidden="true"><i></i><i></i><i></i><div class="radar-sweep"></div></div>
+            <div class="cs-app" id="cs-demo">
+              <div class="cs-top">
+                <span class="cs-brand"><span class="status-dot" aria-hidden="true"></span> CYBERSAFE PH</span>
+                <div class="cs-modes" role="tablist" aria-label="CyberSafe PH tools">
+                  <button type="button" class="cs-mode active" role="tab" aria-selected="true" data-cs-mode="scanner">Scanner</button>
+                  <button type="button" class="cs-mode" role="tab" aria-selected="false" data-cs-mode="quiz">Quiz</button>
+                  <button type="button" class="cs-mode" role="tab" aria-selected="false" data-cs-mode="admin">Admin</button>
+                </div>
+              </div>
+
+              <!-- Scanner Mode -->
+              <div class="cs-panel" data-cs-panel="scanner">
+                <div class="cs-presets" role="group" aria-label="Sample messages to scan">
+                  <button type="button" class="cs-preset active" data-cs-sample="gcash">GCash SMS</button>
+                  <button type="button" class="cs-preset" data-cs-sample="bank">Bank Link</button>
+                  <button type="button" class="cs-preset" data-cs-sample="safe">Safe Notice</button>
+                </div>
+                <div class="cs-msg-box" id="cs-msg-box">“Congrats! Claim your ₱15,000 GCash reward now at gcash-claim-ph.xyz before midnight!”</div>
+                <div class="cs-meter-row">
+                  <div class="cs-score-ring" id="cs-score-ring" data-level="high">
+                    <strong id="cs-score-num">92</strong>
+                    <small>RISK</small>
+                  </div>
+                  <div class="cs-verdict">
+                    <span class="cs-badge" id="cs-verdict-badge">HIGH RISK · PRIZE PHISHING</span>
+                    <ul class="cs-flags" id="cs-flags">
+                      <li>Lookalike domain (.xyz)</li>
+                      <li>Artificial urgency (“before midnight”)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quiz Mode -->
+              <div class="cs-panel" data-cs-panel="quiz" hidden>
+                <p class="cs-q-label">AWARENESS QUIZ · SPOT THE RED FLAG</p>
+                <p class="cs-q-text">A text asks for your 6-digit OTP to “reverse an unauthorized transfer.” What should you do?</p>
+                <div class="cs-q-opts">
+                  <button type="button" class="cs-q-opt" data-cs-answer="wrong">Reply with the OTP quickly to cancel it</button>
+                  <button type="button" class="cs-q-opt" data-cs-answer="right">Never share OTPs — verify in your official bank app</button>
+                </div>
+                <p class="cs-q-feedback" id="cs-q-feedback" aria-live="polite">Pick an answer to test explainable feedback.</p>
+              </div>
+
+              <!-- Admin Mode -->
+              <div class="cs-panel" data-cs-panel="admin" hidden>
+                <p class="cs-q-label">PROTOTYPE ADMIN QUEUE · PATTERN MANAGER</p>
+                <div class="cs-admin-list">
+                  <div><b>“gcash-claim-*.xyz”</b><span>14 reports · Pattern active</span></div>
+                  <div><b>“bdo-verify-login.top”</b><span>9 reports · Flagged High</span></div>
+                  <div><b>Parcel fee COD link</b><span>6 reports · Under review</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="art-label">EXPLAINABLE SCAM SCORING · REACT × VITE</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>CYBERSECURITY / PHISHING MVP</span><span>02</span></div>
+            <h3>CyberSafe PH</h3>
+            <p>A scam and phishing awareness platform for Filipino users featuring explainable message and link risk scoring, interactive lessons, quizzes, reporting flows, and admin pattern tools.</p>
+            <div class="tags"><span>React</span><span>Vite</span><span>Risk Scoring</span><span>Recharts</span></div>
+            <div class="project-links">
+              <a href="https://github.com/jrsnzrn/CyberSafe" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for CyberSafe PH</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="cybersafe">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
         </article>
-        <article class="project-card project-narrow reveal" data-category="mobile frontend" data-tilt>
-          <div class="project-art art-calendar" aria-hidden="true"><span class="art-index">03 / WEB + ANDROID</span><div class="calendar-orbit"></div><div class="calendar-phone"><div class="phone-camera"></div><div class="phone-top"><span>serin<span class="lime">.</span></span><b>+</b></div><small>MAKE ROOM FOR WHAT MATTERS</small><h4>Your day,<br>with intention.</h4><div class="week-strip"><span>M<b>12</b></span><span>T<b>13</b></span><span class="selected">W<b>14</b></span><span>T<b>15</b></span><span>F<b>16</b></span></div><div class="phone-event"><small>09:00 — 10:00</small><b>Make something great</b><span>Personal project</span></div><div class="phone-event secondary"><small>14:00 — 15:00</small><b>A little time to learn</b><span>Study session</span></div><div class="phone-nav">◉ <span>▦</span> ⚙</div></div><span class="art-label">YOUR TIME. YOUR RHYTHM.</span></div>
-          <div class="project-info"><div class="project-meta"><span>MADE FOR MY WIFE / PERSONAL PROJECT</span><span>03</span></div><h3>Serin Calendar</h3><p>I built this calendar for my wife — a personal way to keep her days organized, with recurring events and reminders for the things that matter to her. Made for web and Android, with her schedule saved on her device.</p><div class="tags"><span>JavaScript</span><span>Capacitor</span><span>Android</span></div><div class="project-links"><span class="local-note"><span class="status-dot"></span> Local build · not yet published</span></div></div>
+
+        <!-- 03 / SERIN CALENDAR -->
+        <article class="project-card project-half reveal" data-category="mobile frontend" data-project="serin">
+          <div class="project-art art-calendar art-interactive">
+            <span class="art-index">03 / INTERACTIVE PHONE PREVIEW</span>
+            <div class="calendar-orbit" aria-hidden="true"></div>
+            <div class="calendar-phone serin-interactive" id="serin-demo">
+              <div class="phone-camera" aria-hidden="true"></div>
+              <div class="phone-top">
+                <span>serin<span class="lime">.</span></span>
+                <div class="serin-view-tabs" role="tablist" aria-label="Calendar view">
+                  <button type="button" class="serin-view active" role="tab" aria-selected="true" data-serin-view="day">Day</button>
+                  <button type="button" class="serin-view" role="tab" aria-selected="false" data-serin-view="week">Week</button>
+                  <button type="button" class="serin-view" role="tab" aria-selected="false" data-serin-view="month">Month</button>
+                </div>
+              </div>
+
+              <div class="week-strip" role="group" aria-label="Select day">
+                <button type="button" class="serin-day" data-serin-day="0">M<b>12</b></button>
+                <button type="button" class="serin-day" data-serin-day="1">T<b>13</b></button>
+                <button type="button" class="serin-day selected" data-serin-day="2">W<b>14</b></button>
+                <button type="button" class="serin-day" data-serin-day="3">T<b>15</b></button>
+                <button type="button" class="serin-day" data-serin-day="4">F<b>16</b></button>
+              </div>
+
+              <div class="serin-events" id="serin-events"></div>
+
+              <div class="serin-reminder-bar" id="serin-reminder">
+                <span id="serin-rem-text">🔔 Reminder · 15m before</span>
+                <button type="button" class="serin-snooze" id="serin-snooze-btn">Snooze +10m</button>
+              </div>
+
+              <div class="phone-nav" aria-hidden="true"><span>Saved locally · Offline</span><span class="lime">Android</span></div>
+            </div>
+            <span class="art-label">WEB + ANDROID · CAPACITOR</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>MADE FOR MY WIFE / PERSONAL APP</span><span>03</span></div>
+            <h3>Serin Calendar</h3>
+            <p>A personal calendar built for my wife with day, week, and month views, recurring color-coded events, and snoozable reminders — packaged for web and Android with private on-device storage.</p>
+            <div class="tags"><span>JavaScript</span><span>Capacitor</span><span>Android</span><span>Offline Local</span></div>
+            <div class="project-links">
+              <span class="local-note"><span class="status-dot" aria-hidden="true"></span> Local build · private</span>
+              <button type="button" class="inspect-btn" data-open-drawer="serin">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
         </article>
-        <article class="project-card project-wide reveal" data-category="fullstack" data-tilt>
-          <div class="project-art art-shop" aria-hidden="true"><span class="art-index">04 / FULL-STACK COMMERCE</span><div class="shop-window"><div class="shop-nav"><b>the edit<span>✳</span></b><span>Discover &nbsp; Collection</span><b>Bag (0)</b></div><div class="shop-hero"><div><small>CURATED. CONNECTED.</small><h4>Good things.<br>Great finds.</h4><span class="shop-cta">Explore the collection ↗</span></div><div class="shop-object"><div class="headphone-band"></div><div class="ear left-ear"></div><div class="ear right-ear"></div></div></div><div class="shop-bottom"><span>PRODUCTS → CART → CHECKOUT</span><span>01 — 03</span></div></div><span class="art-label">ASP.NET CORE × JAVASCRIPT</span></div>
-          <div class="project-info"><div class="project-meta"><span>FULL STACK / E-COMMERCE</span><span>04</span></div><h3>E-Commerce Shop</h3><p>A JavaScript storefront backed by an ASP.NET Core API. JWT login, product search, cart, checkout, and order management.</p><div class="tags"><span>ASP.NET Core</span><span>SQLite</span><span>Entity Framework</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/ecomerce_fullstack_v1" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for E-Commerce Shop</span></a></div></div>
+
+        <!-- 04 / E-COMMERCE SHOP -->
+        <article class="project-card project-showcase-wide reveal" data-category="fullstack" data-project="ecommerce">
+          <div class="showcase-split">
+            <div class="project-art art-shop art-interactive">
+              <span class="art-index">04 / INTERACTIVE STOREFRONT</span>
+              <div class="shop-window shop-interactive" id="shop-demo">
+                <div class="shop-nav">
+                  <b>the edit<span>✳</span></b>
+                  <div class="shop-tabs" role="tablist" aria-label="Storefront views">
+                    <button type="button" class="shop-tab active" role="tab" aria-selected="true" data-shop-tab="catalog">Catalog</button>
+                    <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="cart">Bag (<span id="shop-bag-count">1</span>)</button>
+                    <button type="button" class="shop-tab" role="tab" aria-selected="false" data-shop-tab="admin">Admin</button>
+                  </div>
+                  <span class="shop-jwt">JWT · USER</span>
+                </div>
+
+                <!-- Catalog -->
+                <div class="shop-panel" data-shop-panel="catalog">
+                  <div class="shop-search-row">
+                    <span class="shop-crumb">CURATED COLLECTION · ASP.NET API</span>
+                    <div class="shop-cat-pills">
+                      <button type="button" class="shop-cat active" data-shop-cat="all">All</button>
+                      <button type="button" class="shop-cat" data-shop-cat="audio">Audio</button>
+                      <button type="button" class="shop-cat" data-shop-cat="desk">Desk</button>
+                    </div>
+                  </div>
+                  <div class="shop-grid" id="shop-catalog-grid"></div>
+                </div>
+
+                <!-- Cart & Checkout -->
+                <div class="shop-panel" data-shop-panel="cart" hidden>
+                  <div class="shop-cart-list" id="shop-cart-list"></div>
+                  <div class="shop-checkout-bar">
+                    <div><small>ORDER TOTAL</small><b id="shop-total">₱3,490</b></div>
+                    <button type="button" class="shop-buy-btn" id="shop-checkout-btn">Place order →</button>
+                  </div>
+                </div>
+
+                <!-- Admin Orders -->
+                <div class="shop-panel" data-shop-panel="admin" hidden>
+                  <div class="shop-search-row">
+                    <span class="shop-crumb">ADMIN FULFILLMENT · ROLE-GUARDED</span>
+                    <span class="shop-crumb" id="shop-order-count">2 orders</span>
+                  </div>
+                  <div class="shop-order-list" id="shop-order-list"></div>
+                </div>
+              </div>
+              <span class="art-label">ASP.NET CORE API × SQLITE × JWT</span>
+            </div>
+
+            <div class="project-info showcase-info">
+              <div class="project-meta"><span>FULL STACK / E-COMMERCE</span><span>04</span></div>
+              <h3>E-Commerce Shop</h3>
+              <p>A JavaScript storefront backed by an ASP.NET Core Web API with Entity Framework and SQLite. Try adding products to the bag, completing checkout, and tracking fulfillment in the admin view.</p>
+              <ul class="compact-highlights">
+                <li>JWT authentication &amp; role-based authorization</li>
+                <li>Category search, persistent cart &amp; checkout flow</li>
+                <li>Order tracking &amp; admin fulfillment dashboard</li>
+              </ul>
+              <div class="tags"><span>ASP.NET Core</span><span>Entity Framework</span><span>SQLite</span><span>JWT</span></div>
+              <div class="project-links">
+                <a href="https://github.com/jrsnzrn/ecomerce_fullstack_v1" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for E-Commerce Shop</span></a>
+                <button type="button" class="inspect-btn" data-open-drawer="ecommerce">Inspect features <span aria-hidden="true">+</span></button>
+              </div>
+            </div>
+          </div>
         </article>
-        <article class="project-card compact-project reveal" data-category="fullstack"><div class="compact-icon" aria-hidden="true">⌘<span>05</span></div><div class="project-info"><div class="project-meta"><span>ACADEMIC / WEB APPLICATION</span></div><h3>Library Web System</h3><p>Managing books, borrowing, and student records through an ASP.NET Web Forms application.</p><div class="tags"><span>C#</span><span>ASP.NET</span><span>CRUD</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/library-web-system" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Library Web System</span></a></div></div></article>
-        <article class="project-card compact-project reveal" data-category="frontend"><div class="compact-icon" aria-hidden="true">&lt;/&gt;<span>06</span></div><div class="project-info"><div class="project-meta"><span>DESIGN / PERSONAL WEBSITE</span></div><h3>This little corner<br>of the internet.</h3><p>A custom portfolio with interactive visuals, playful motion, and a responsive project showcase. You’re here.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/jrsnzrn/jrsnzrn.github.io" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Portfolio Website</span></a></div></div></article>
-        <article class="project-card little-hours-project reveal" data-category="mobile frontend">
+
+        <!-- 05 / LIBRARY WEB SYSTEM -->
+        <article class="project-card compact-project reveal" data-category="fullstack" data-project="library">
+          <div class="compact-icon" aria-hidden="true">⌘<span>05 / ACADEMIC FULL STACK</span></div>
+          <div class="project-info">
+            <h3>Library Web System</h3>
+            <p>An ASP.NET Web Forms application organizing book catalogs, borrowing logs, and student accounts through structured CRUD workflows and authenticated login.</p>
+            <div class="compact-pills">
+              <span>Book Catalog CRUD</span>
+              <span>Borrow &amp; Return Logs</span>
+              <span>Student Records</span>
+              <span>User Login</span>
+            </div>
+            <div class="tags"><span>C#</span><span>ASP.NET Web Forms</span><span>CRUD</span></div>
+            <div class="project-links">
+              <a href="https://github.com/jrsnzrn/library-web-system" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Library Web System</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="library">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 / PORTFOLIO -->
+        <article class="project-card compact-project reveal" data-category="frontend" data-project="portfolio">
+          <div class="compact-icon" aria-hidden="true">&lt;/&gt;<span>06 / PERSONAL WEBSITE</span></div>
+          <div class="project-info">
+            <h3>This little corner of the internet.</h3>
+            <p>A zero-dependency portfolio featuring interactive project simulations, a viewport-aware canvas constellation, persistent motion controls, and keyboard-first accessibility.</p>
+            <div class="compact-pills">
+              <span>Zero Dependencies</span>
+              <span>Interactive Previews</span>
+              <span>Motion Toggle</span>
+              <span>Responsive Grid</span>
+            </div>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>Vanilla JS</span></div>
+            <div class="project-links">
+              <a href="https://github.com/jrsnzrn/jrsnzrn.github.io" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for Portfolio Website</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="portfolio">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 / LITTLE HOURS -->
+        <article class="project-card little-hours-project reveal" data-category="mobile frontend" data-project="littlehours">
           <div class="hours-gallery" role="region" aria-roledescription="carousel" aria-label="Little Hours app screenshots">
-            <div class="hours-gallery-header"><span>INSIDE LITTLE HOURS</span><span>Actual app screenshots</span></div>
+            <div class="hours-gallery-header"><span>07 / INSIDE LITTLE HOURS</span><span>Actual app screenshots</span></div>
             <div class="hours-slides">
               <figure class="hours-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3: Daily care" data-caption="Daily care"><img src="images/little-hours-today.png" alt="Little Hours Today screen with a sleep timer, last feeding, last diaper change, and a shared care timeline." width="1919" height="919" loading="lazy"></figure>
               <figure class="hours-slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Sleep and feeding patterns" aria-hidden="true" data-caption="Sleep &amp; feeding patterns"><img src="images/little-hours-patterns.png" alt="Little Hours dashboard showing daily sleep and milk totals, weekly sleep patterns, and feeding trends." width="1919" height="919" loading="lazy"></figure>
@@ -103,25 +533,56 @@
             <p class="sr-only hours-gallery-status" role="status" aria-live="polite"></p>
           </div>
           <div class="project-info">
-            <div class="project-meta"><span>PERSONAL PROJECT / APP</span></div>
+            <div class="project-meta"><span>PERSONAL PROJECT / APP</span><span>07</span></div>
             <h3>Little Hours</h3>
             <p>I built Little Hours after becoming a father and experiencing how challenging it can be to keep track of a baby’s daily routine. The app helps parents log feedings, diaper changes, and sleep, making it easier to track time between feeds, monitor sleep duration, and understand sleep patterns.</p>
-            <div class="tags"><span>App</span></div>
-            <div class="project-links"><a href="https://littlehours.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer" aria-label="Install Little Hours">Install Little Hours</a></div>
+            <div class="tags"><span>App</span><span>Sleep &amp; Feeding Logs</span><span>Shared Caregivers</span></div>
+            <div class="project-links">
+              <a href="https://littlehours.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer" aria-label="Install Little Hours">Install Little Hours <span aria-hidden="true">↗</span></a>
+              <button type="button" class="inspect-btn" data-open-drawer="littlehours">Inspect features <span aria-hidden="true">+</span></button>
+            </div>
           </div>
         </article>
       </div>
+
       <a class="all-repos text-link" href="https://github.com/jrsnzrn?tab=repositories" target="_blank" rel="noopener noreferrer">More behind the scenes on GitHub <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="about section" id="about" aria-labelledby="about-title"><div class="shell about-grid"><div class="about-side reveal"><p class="eyebrow">02 / THE HUMAN BEHIND THE CODE</p><div class="about-photo"><img src="images/jairus-about.png" alt="Jairus Nazareno with his jacket over his shoulder" width="1024" height="1536" loading="lazy"><span class="photo-label mono">JAIRUS / ALWAYS A WORK IN PROGRESS</span><span class="photo-star" aria-hidden="true">✳</span></div></div><div class="about-copy reveal"><h2 id="about-title">Curiosity is<br>my <span class="lime">default setting.</span></h2><p class="about-lead">I like the moment an idea starts making sense — and the even better moment it starts working.</p><p>I’m Jairus Shealtiel Nazareno, an IT student exploring software development, web design, and cybersecurity. I enjoy building useful things, figuring out how they work, and finding ways to make them better.</p><p>From clinic systems to scam-awareness tools, each project is a chance to connect what I’m learning with something people can actually use.</p><div class="about-stats"><div><strong data-count="7">7</strong><span>Projects & experiments</span></div><div><strong data-count="2">2</strong><span>Certifications</span></div><div><strong>∞</strong><span>Things left to learn</span></div></div><a class="text-link" href="assests/Jairus-Nazareno-CV.pdf.pdf" download>Get to know me on paper <span aria-hidden="true">↓</span></a></div></div></section>
+    <section class="about section" id="about" aria-labelledby="about-title"><div class="shell about-grid"><div class="about-side reveal"><p class="eyebrow">02 / THE HUMAN BEHIND THE CODE</p><div class="about-photo"><img src="images/jairus-about.png" alt="Jairus Nazareno with his jacket over his shoulder" width="1024" height="1536" loading="lazy"><span class="photo-label mono">JAIRUS / ALWAYS A WORK IN PROGRESS</span><span class="photo-star" aria-hidden="true">✳</span></div></div><div class="about-copy reveal"><h2 id="about-title">Curiosity is<br>my <span class="lime">default setting.</span></h2><p class="about-lead">I like the moment an idea starts making sense — and the even better moment it starts working.</p><p>I’m Jairus Shealtiel Nazareno, an IT student exploring software development, web design, and cybersecurity. I enjoy building useful things, figuring out how they work, and finding ways to make them better.</p><p>From clinic systems to scam-awareness tools, each project is a chance to connect what I’m learning with something people can actually use.</p><div class="about-stats"><div><strong data-count="7">7</strong><span>Projects & experiments</span></div><div><strong data-count="4">4</strong><span>Certifications</span></div><div><strong>∞</strong><span>Things left to learn</span></div></div><a class="text-link" href="assests/Jairus-Nazareno-CV.pdf.pdf" download>Get to know me on paper <span aria-hidden="true">↓</span></a></div></div></section>
 
-    <section class="skills section shell" id="skills" aria-labelledby="skills-title"><div class="section-heading reveal"><div><p class="eyebrow">03 / MY TOOLKIT</p><h2 id="skills-title">Different tools.<br><span class="muted">Same curiosity.</span></h2></div><p class="section-note">The technologies and ideas<br>I’m learning by putting them to work.</p></div><div class="toolkit-grid"><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">{ }</span><span class="mono">01 / INTERFACES</span><h3>Make it feel right.</h3><p>Responsive interfaces with a little personality and a focus on usability.</p><div class="tags"><span>HTML & CSS</span><span>JavaScript</span><span>React</span><span>Vite</span></div></div><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">⌘</span><span class="mono">02 / UNDER THE HOOD</span><h3>Make it work.</h3><p>Connecting interfaces, data, and application logic into working systems.</p><div class="tags"><span>ASP.NET Core</span><span>C#</span><span>Firebase</span><span>SQLite</span><span>Java</span></div></div><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">⊕</span><span class="mono">03 / THINKING AHEAD</span><h3>Build with care.</h3><p>Learning to protect systems and solve the problems behind the screen.</p><div class="tags"><span>Cybersecurity</span><span>Networking</span><span>Troubleshooting</span><span>Git</span></div></div></div>
-      <div class="credentials" id="certifications"><div class="credential-intro reveal"><p class="eyebrow">A LITTLE BACKING TO THE CURIOSITY</p><h3>Learning, with receipts.</h3></div><div class="credential reveal"><span class="credential-mark" aria-hidden="true">✳</span><div><span class="mono">ISC2 / CYBERSECURITY</span><h4>Certified in Cybersecurity (CC)</h4><p>Security principles, network security, risk, and security operations.</p></div><span class="credential-number">01</span></div><div class="credential reveal"><span class="credential-mark" aria-hidden="true">&lt;/&gt;</span><div><span class="mono">ORACLE ACADEMY / PROGRAMMING</span><h4>Fundamentals in Java Programming</h4><p>Programming fundamentals, object-oriented thinking, and problem solving.</p></div><span class="credential-number">02</span></div></div>
+    <section class="skills section shell" id="skills" aria-labelledby="skills-title"><div class="section-heading reveal"><div><p class="eyebrow">03 / MY TOOLKIT</p><h2 id="skills-title">Different tools.<br><span class="muted">Same curiosity.</span></h2></div><p class="section-note">The technologies and ideas<br>I’m learning by putting them to work.</p></div><div class="toolkit-grid"><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">{ }</span><span class="mono">01 / INTERFACES</span><h3>Make it feel right.</h3><p>Responsive interfaces with a little personality and a focus on usability.</p><div class="tags"><span>HTML & CSS</span><span>JavaScript</span><span>React</span><span>Vite</span></div></div><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">⌘</span><span class="mono">02 / UNDER THE HOOD</span><h3>Make it work.</h3><p>Connecting interfaces, data, and application logic into working systems.</p><div class="tags"><span>ASP.NET Core</span><span>C#</span><span>Firebase</span><span>SQLite</span><span>Java</span></div></div><div class="toolkit-card reveal"><span class="toolkit-symbol" aria-hidden="true">⊕</span><span class="mono">03 / THINKING AHEAD</span><h3>Build with care.</h3><p>Learning to protect systems and solve the problems behind the screen.</p><div class="tags"><span>Cybersecurity</span><span>AWS Cloud</span><span>Networking</span><span>Troubleshooting</span><span>Git</span></div></div></div>
+      <div class="credentials" id="certifications">
+        <div class="credential-intro reveal"><p class="eyebrow">A LITTLE BACKING TO THE CURIOSITY</p><h3>Learning, with receipts.</h3></div>
+        <div class="credential reveal"><span class="credential-mark" aria-hidden="true">✳</span><div><span class="mono">ISC2 / CYBERSECURITY</span><h4>Certified in Cybersecurity (CC)</h4><p>Security principles, network security, risk, and security operations.</p></div><span class="credential-number">01</span></div>
+        <div class="credential reveal"><span class="credential-mark" aria-hidden="true">⛨</span><div><span class="mono">EC-COUNCIL / ETHICAL HACKING</span><h4>Ethical Hacking Essentials (E|HE)</h4><p>Foundational ethical hacking principles and penetration testing across network, web application, and social engineering attack scenarios.</p><div class="credential-extra"><span class="mono">CERT #ECC7590831426 · ISSUED DEC 2026 · VALID THRU DEC 2029</span></div></div><span class="credential-number">02</span></div>
+        <div class="credential reveal"><span class="credential-mark" aria-hidden="true">☁</span><div><span class="mono">AWS ACADEMY / CLOUD</span><h4>AWS Academy Graduate — Cloud Foundations</h4><p>Core AWS cloud concepts, services, security, architecture, and cloud economics (20-hour training badge).</p><div class="credential-extra"><span class="mono">ISSUED DEC 2026 · 20 HOURS</span><a class="credential-link" href="https://www.credly.com/go/towDW6aF" target="_blank" rel="noopener noreferrer">Verify digital badge <span aria-hidden="true">↗</span></a></div></div><span class="credential-number">03</span></div>
+        <div class="credential reveal"><span class="credential-mark" aria-hidden="true">&lt;/&gt;</span><div><span class="mono">ORACLE ACADEMY / PROGRAMMING</span><h4>Fundamentals in Java Programming</h4><p>Programming fundamentals, object-oriented thinking, and problem solving.</p></div><span class="credential-number">04</span></div>
+      </div>
     </section>
 
     <section class="contact section" id="contact" aria-labelledby="contact-title"><div class="shell contact-inner"><div class="contact-top reveal"><p class="eyebrow"><span class="status-dot"></span> 04 / THE NEXT GOOD IDEA</p><span class="mono">LET’S MAKE IT HAPPEN.</span></div><h2 id="contact-title" class="reveal">Have something<br>in <span class="contact-word">mind?<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19Q190-10 396 15M30 26Q200 7 366 22"/></svg></span><a class="contact-arrow magnetic" href="mailto:jairusnazareno@gmail.com" aria-label="Email Jairus">↗</a></h2><div class="contact-bottom reveal"><div><p>I’m open to internships, freelance projects,<br>and building something interesting together.</p><a class="email-link" href="mailto:jairusnazareno@gmail.com">jairusnazareno@gmail.com <span aria-hidden="true">↗</span></a></div><div class="contact-socials"><a href="https://github.com/jrsnzrn" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/jairus-nazareno-61576b235/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://x.com/kazutoriiiiiii" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a></div></div></div></section>
   </main>
   <footer class="footer shell"><a class="wordmark" href="#home">jairus<span>✳</span></a><span>© <span id="year">2026</span> Jairus Nazareno. Built with curiosity.</span><a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
+
+  <!-- Project Feature Deep-Dive Drawer -->
+  <div class="drawer-backdrop" id="project-drawer" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow drawer-eyebrow" id="drawer-eyebrow">01 / PROJECT DEEP DIVE</p>
+          <h3 id="drawer-title">Project Name</h3>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close feature breakdown">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="drawer-pager">
+          <button type="button" class="drawer-nav-btn" id="drawer-prev">← Previous</button>
+          <button type="button" class="drawer-nav-btn" id="drawer-next">Next →</button>
+        </div>
+        <div class="drawer-links" id="drawer-links"></div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

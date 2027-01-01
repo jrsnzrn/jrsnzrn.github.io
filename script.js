@@ -209,50 +209,896 @@
 
   // A quiet constellation behind the hero: capped, throttled, and offscreen-aware.
   const canvas = document.querySelector('.hero-network');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  let width = 1, height = 1, stars = [], canvasFrame = 0, lastTime = 0, heroVisible = true;
-  function sizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    width = rect.width; height = rect.height;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = width < 600 ? 17 : 30;
-    stars = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.1 }));
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  if (ctx) {
+    let width = 1, height = 1, stars = [], canvasFrame = 0, lastTime = 0, heroVisible = true;
+    function sizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width; height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = width < 600 ? 17 : 30;
+      stars = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.1 }));
+    }
+    function draw(time) {
+      canvasFrame = 0;
+      if (!motionEnabled || !heroVisible || document.hidden) return;
+      if (time - lastTime >= 40) {
+        const step = Math.min(3, (time - lastTime) / 40 || 1);
+        lastTime = time;
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach((star, index) => {
+          star.x += star.vx * step; star.y += star.vy * step;
+          if (star.x < 0 || star.x > width) star.vx *= -1;
+          if (star.y < 0 || star.y > height) star.vy *= -1;
+          ctx.beginPath(); ctx.arc(star.x, star.y, 1.25, 0, Math.PI * 2); ctx.fillStyle = '#d2fa6970'; ctx.fill();
+          for (let j = index + 1; j < stars.length; j++) {
+            const next = stars[j], distance = Math.hypot(star.x - next.x, star.y - next.y);
+            if (distance > 145) continue;
+            ctx.beginPath(); ctx.moveTo(star.x, star.y); ctx.lineTo(next.x, next.y);
+            ctx.strokeStyle = `rgba(210,250,105,${(1 - distance / 145) * 0.16})`; ctx.lineWidth = 0.5; ctx.stroke();
+          }
+        });
+      }
+      canvasFrame = requestAnimationFrame(draw);
+    }
+    updateCanvasMotion = () => {
+      if (canvasFrame) cancelAnimationFrame(canvasFrame);
+      canvasFrame = 0;
+      if (motionEnabled && heroVisible && !document.hidden) { lastTime = 0; canvasFrame = requestAnimationFrame(draw); }
+      else ctx.clearRect(0, 0, width, height);
+    };
+    sizeCanvas();
+    if ('ResizeObserver' in window) new ResizeObserver(sizeCanvas).observe(document.querySelector('.hero'));
+    else window.addEventListener('resize', sizeCanvas, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; updateCanvasMotion(); }).observe(document.querySelector('.hero'));
+    document.addEventListener('visibilitychange', updateCanvasMotion);
+    updateCanvasMotion();
   }
-  function draw(time) {
-    canvasFrame = 0;
-    if (!motionEnabled || !heroVisible || document.hidden) return;
-    if (time - lastTime >= 40) {
-      const step = Math.min(3, (time - lastTime) / 40 || 1);
-      lastTime = time;
-      ctx.clearRect(0, 0, width, height);
-      stars.forEach((star, index) => {
-        star.x += star.vx * step; star.y += star.vy * step;
-        if (star.x < 0 || star.x > width) star.vx *= -1;
-        if (star.y < 0 || star.y > height) star.vy *= -1;
-        ctx.beginPath(); ctx.arc(star.x, star.y, 1.25, 0, Math.PI * 2); ctx.fillStyle = '#d2fa6970'; ctx.fill();
-        for (let j = index + 1; j < stars.length; j++) {
-          const next = stars[j], distance = Math.hypot(star.x - next.x, star.y - next.y);
-          if (distance > 145) continue;
-          ctx.beginPath(); ctx.moveTo(star.x, star.y); ctx.lineTo(next.x, next.y);
-          ctx.strokeStyle = `rgba(210,250,105,${(1 - distance / 145) * 0.16})`; ctx.lineWidth = 0.5; ctx.stroke();
-        }
+
+  /* ========================================================================
+     Interactive Project Previews & Feature Deep-Dive Drawer
+     ======================================================================== */
+
+  // --- 01 / TopDent Interactive Clinic Preview ---
+  const tdDemo = document.querySelector('#td-demo');
+  if (tdDemo) {
+    const tdModules = {
+      booking: {
+        num: '01 / 06',
+        title: 'Appointment Booking & Scheduling',
+        desc: 'Patients pick services and available time slots online while staff manage confirmations, chair assignments, and daily schedules in real time.',
+        route: role => `topdent.website/${role}/appointments`,
+        roles: ['admin', 'staff', 'patient']
+      },
+      queue: {
+        num: '02 / 06',
+        title: 'Live Clinic Queue Management',
+        desc: 'Tracks walk-ins and confirmed arrivals from Waiting to In Chair to Completed so the front desk and dentists stay in sync.',
+        route: role => `topdent.website/${role}/queue`,
+        roles: ['admin', 'staff'],
+        guardRoles: 'Staff / Admin',
+        guardMsg: 'Queue dispatch controls are restricted to clinic staff and administrators via protected routes.'
+      },
+      records: {
+        num: '03 / 06',
+        title: 'Patient Dental Records & History',
+        desc: 'Stores structured Cloud Firestore patient profiles, tooth notes, allergies, treatment timelines, and upcoming recall schedules.',
+        route: role => role === 'patient' ? 'topdent.website/patient/my-records' : `topdent.website/${role}/patients/records`,
+        roles: ['admin', 'staff', 'patient']
+      },
+      billing: {
+        num: '04 / 06',
+        title: 'Payments & Billing Tracking',
+        desc: 'Links completed procedures to invoices, logs partial or full payments, and surfaces outstanding balances at a glance.',
+        route: role => `topdent.website/${role}/billing`,
+        roles: ['admin', 'staff'],
+        guardRoles: 'Staff / Admin',
+        guardMsg: 'Clinic billing ledgers and payment recording tools are protected behind Staff and Admin roles.'
+      },
+      analytics: {
+        num: '05 / 06',
+        title: 'Reports & Analytics Dashboard',
+        desc: 'Summarizes clinic visit volume, collected revenue, and appointment completion trends across weekly and monthly views.',
+        route: () => 'topdent.website/admin/analytics',
+        roles: ['admin'],
+        guardRoles: 'Admin only',
+        guardMsg: 'Financial reports and clinic-wide analytics require Administrator permissions in Firebase Auth.'
+      },
+      roles: {
+        num: '06 / 06',
+        title: 'Role-Based Portals & Protected Routes',
+        desc: 'Separates Patient, Staff, and Admin workspaces with authenticated route guards and account management controls.',
+        route: role => `topdent.website/${role}/access-control`,
+        roles: ['admin', 'staff', 'patient']
+      }
+    };
+
+    let tdRole = 'admin';
+    let tdTab = 'booking';
+
+    const routeText = document.querySelector('#td-route-text');
+    const rolePill = document.querySelector('#td-role-pill');
+    const guardBox = document.querySelector('#td-guard');
+    const guardRolesEl = document.querySelector('#td-guard-roles');
+    const guardMsgEl = document.querySelector('#td-guard-msg');
+    const guardSwitchBtn = document.querySelector('#td-guard-switch');
+    const spotKicker = document.querySelector('#td-spot-kicker');
+    const spotTitle = document.querySelector('#td-spot-title');
+    const spotDesc = document.querySelector('#td-spot-desc');
+    const navBtns = [...tdDemo.querySelectorAll('.td-nav')];
+    const panels = [...tdDemo.querySelectorAll('.td-panel')];
+    const roleBtns = [...document.querySelectorAll('.td-role-btn')];
+    const jumpPills = [...document.querySelectorAll('.mini-pill[data-td-jump]')];
+
+    function renderTopDentView() {
+      const mod = tdModules[tdTab];
+      const allowed = mod.roles.includes(tdRole);
+
+      rolePill.textContent = `${tdRole.toUpperCase()} PORTAL`;
+      rolePill.dataset.role = tdRole;
+      routeText.textContent = allowed ? mod.route(tdRole) : `topdent.website/restricted · redirect(${tdRole})`;
+
+      navBtns.forEach(btn => {
+        const key = btn.dataset.tdTab;
+        const active = key === tdTab;
+        const isLocked = !tdModules[key].roles.includes(tdRole);
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('is-locked', isLocked);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      jumpPills.forEach(pill => pill.classList.toggle('active', pill.dataset.tdJump === tdTab));
+      roleBtns.forEach(btn => {
+        const active = btn.dataset.tdRole === tdRole;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      spotKicker.textContent = `ACTIVE MODULE · ${mod.num}`;
+      spotTitle.textContent = mod.title;
+      spotDesc.textContent = mod.desc;
+
+      if (!allowed) {
+        panels.forEach(p => { p.hidden = true; });
+        guardBox.hidden = false;
+        guardRolesEl.textContent = mod.guardRoles;
+        guardMsgEl.textContent = mod.guardMsg;
+      } else {
+        guardBox.hidden = true;
+        panels.forEach(p => { p.hidden = p.dataset.tdPanel !== tdTab; });
+      }
+    }
+
+    navBtns.forEach(btn => btn.addEventListener('click', () => { tdTab = btn.dataset.tdTab; renderTopDentView(); }));
+    jumpPills.forEach(pill => pill.addEventListener('click', () => { tdTab = pill.dataset.tdJump; renderTopDentView(); }));
+    roleBtns.forEach(btn => btn.addEventListener('click', () => { tdRole = btn.dataset.tdRole; renderTopDentView(); }));
+    guardSwitchBtn.addEventListener('click', () => { tdRole = 'admin'; renderTopDentView(); });
+
+    // TopDent Tab 1: Booking
+    let selectedService = 'Oral Prophylaxis';
+    let selectedTime = '10:30 AM';
+    const bookedTimes = new Set();
+    const bookingList = document.querySelector('#td-booking-list');
+    const slotCountEl = document.querySelector('#td-slot-count');
+    const bookBtn = document.querySelector('#td-book-btn');
+
+    tdDemo.querySelectorAll('.td-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        tdDemo.querySelectorAll('.td-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedService = chip.dataset.tdService;
+      });
+    });
+    tdDemo.querySelectorAll('.td-slot').forEach(slot => {
+      slot.addEventListener('click', () => {
+        tdDemo.querySelectorAll('.td-slot').forEach(s => s.classList.remove('active'));
+        slot.classList.add('active');
+        selectedTime = slot.dataset.tdTime;
+        bookBtn.textContent = bookedTimes.has(selectedTime) ? 'Slot booked ✓' : '+ Confirm slot';
+      });
+    });
+    bookBtn.addEventListener('click', () => {
+      if (bookedTimes.has(selectedTime)) return;
+      bookedTimes.add(selectedTime);
+      const row = document.createElement('div');
+      row.className = 'td-row';
+      row.innerHTML = `<div><b>New Patient (${tdRole === 'patient' ? 'You' : 'Walk-in'})</b><small>${selectedService} · Dr. Cruz</small></div><span class="td-tag done">${selectedTime} · Confirmed</span>`;
+      bookingList.prepend(row);
+      slotCountEl.textContent = `${3 + bookedTimes.size} booked today`;
+      bookBtn.textContent = 'Slot booked ✓';
+    });
+
+    // TopDent Tab 2: Live Queue
+    const initialQueue = [
+      { code: 'Q-04', name: 'Marco Reyes', service: 'Ortho Adjustment', chair: 'Chair 1', state: 'active' },
+      { code: 'Q-05', name: 'Clara Bautista', service: 'Oral Prophylaxis', chair: 'Waiting room', state: 'wait' },
+      { code: 'Q-06', name: 'Miguel Torres', service: 'Tooth Restoration', chair: 'Checked in', state: 'wait' }
+    ];
+    let queueItems = initialQueue.map(i => ({ ...i }));
+    let completedCount = 6;
+    const queueListEl = document.querySelector('#td-queue-list');
+    const qServingEl = document.querySelector('#td-q-serving');
+    const qWaitingEl = document.querySelector('#td-q-waiting');
+    const qDoneEl = document.querySelector('#td-q-done');
+
+    function renderQueue() {
+      const current = queueItems.find(q => q.state === 'active');
+      const waiting = queueItems.filter(q => q.state === 'wait');
+      qServingEl.textContent = current ? current.code : 'Done';
+      qWaitingEl.textContent = String(waiting.length);
+      qDoneEl.textContent = String(completedCount);
+      queueListEl.innerHTML = queueItems.map(item => {
+        const label = item.state === 'active' ? 'In Chair' : item.state === 'done' ? 'Completed' : 'Waiting';
+        return `<div class="td-row"><div><b>${item.code} · ${item.name}</b><small>${item.service} · ${item.chair}</small></div><span class="td-tag ${item.state}">${label}</span></div>`;
+      }).join('');
+    }
+    document.querySelector('#td-next-queue').addEventListener('click', () => {
+      const activeIdx = queueItems.findIndex(q => q.state === 'active');
+      if (activeIdx !== -1) {
+        queueItems[activeIdx].state = 'done';
+        queueItems[activeIdx].chair = 'Finished';
+        completedCount++;
+      }
+      const nextWait = queueItems.find(q => q.state === 'wait');
+      if (nextWait) {
+        nextWait.state = 'active';
+        nextWait.chair = 'Chair 1';
+      }
+      renderQueue();
+    });
+    document.querySelector('#td-reset-queue').addEventListener('click', () => {
+      queueItems = initialQueue.map(i => ({ ...i }));
+      completedCount = 6;
+      renderQueue();
+    });
+    renderQueue();
+
+    // TopDent Tab 3: Patient Dental Records
+    const samplePatients = [
+      {
+        name: 'Elena Santos',
+        recall: 'Next recall: Jun 2026',
+        tags: ['Tooth #14 · Composite', 'Allergy: None', 'BP: Normal'],
+        history: [
+          ['Oral Prophylaxis & Polish', 'Mar 2026'],
+          ['Composite Filling (#14)', 'Jan 2026'],
+          ['Digital Panoramic X-Ray', 'Oct 2025']
+        ]
+      },
+      {
+        name: 'Marco Reyes',
+        recall: 'Next adj: May 2026',
+        tags: ['Upper/Lower Brackets', 'Month 8 of 18', 'Allergy: Latex'],
+        history: [
+          ['Ortho Wire Adjustment', 'Apr 2026'],
+          ['Bracket Rebond (#23)', 'Feb 2026'],
+          ['Initial Ortho Bonding', 'Sep 2025']
+        ]
+      },
+      {
+        name: 'Paolo Mendoza',
+        recall: 'Recall overdue',
+        tags: ['Tooth #36 · Crown', 'Sensitivity: Mild', 'Allergy: None'],
+        history: [
+          ['Porcelain Crown Fit (#36)', 'Nov 2025'],
+          ['Root Canal Prep (#36)', 'Oct 2025'],
+          ['Initial Consultation', 'Sep 2025']
+        ]
+      }
+    ];
+    const recName = document.querySelector('#td-rec-name');
+    const recRecall = document.querySelector('#td-rec-recall');
+    const recTeeth = document.querySelector('#td-rec-teeth');
+    const recHistory = document.querySelector('#td-rec-history');
+    function renderPatient(idx) {
+      const p = samplePatients[idx];
+      recName.textContent = p.name;
+      recRecall.textContent = p.recall;
+      recTeeth.innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+      recHistory.innerHTML = p.history.map(([tx, dt]) => `<li>${tx}<span>${dt}</span></li>`).join('');
+    }
+    tdDemo.querySelectorAll('.td-patient-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tdDemo.querySelectorAll('.td-patient-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPatient(Number(btn.dataset.tdPatient));
+      });
+    });
+    renderPatient(0);
+
+    // TopDent Tab 4: Billing & Payments
+    const invoices = [
+      { id: 'INV-401', patient: 'Elena Santos', item: 'Oral Prophylaxis', amount: 1200, paid: true },
+      { id: 'INV-402', patient: 'Marco Reyes', item: 'Ortho Adjustment', amount: 2500, paid: false },
+      { id: 'INV-403', patient: 'Clara Bautista', item: 'Tooth Restoration', amount: 1800, paid: false }
+    ];
+    const billingListEl = document.querySelector('#td-billing-list');
+    const collectedEl = document.querySelector('#td-collected-total');
+    function renderBilling() {
+      const total = invoices.reduce((sum, inv) => sum + (inv.paid ? inv.amount : 0), 0);
+      collectedEl.textContent = `Collected: ₱${total.toLocaleString()}`;
+      billingListEl.innerHTML = invoices.map((inv, idx) => `
+        <button type="button" class="td-row td-row-clickable" data-inv-idx="${idx}">
+          <div><b>${inv.patient} · ₱${inv.amount.toLocaleString()}</b><small>${inv.id} · ${inv.item}</small></div>
+          <span class="td-tag ${inv.paid ? 'done' : 'due'}">${inv.paid ? 'Paid ✓' : 'Mark Paid'}</span>
+        </button>`).join('');
+      billingListEl.querySelectorAll('[data-inv-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inv = invoices[Number(btn.dataset.invIdx)];
+          inv.paid = !inv.paid;
+          renderBilling();
+        });
       });
     }
-    canvasFrame = requestAnimationFrame(draw);
+    renderBilling();
+
+    // TopDent Tab 5: Analytics
+    const analyticsData = {
+      week: {
+        visits: '48', rev: '₱64.8k', rate: '94%',
+        bars: [['Mon', 58, 7], ['Tue', 72, 9], ['Wed', 64, 8], ['Thu', 86, 10], ['Fri', 96, 11], ['Sat', 44, 5]]
+      },
+      month: {
+        visits: '196', rev: '₱268k', rate: '96%',
+        bars: [['W1', 68, 42], ['W2', 82, 51], ['W3', 75, 47], ['W4', 96, 56], ['Rec', 62, 34], ['New', 54, 29]]
+      }
+    };
+    const anVisits = document.querySelector('#td-an-visits');
+    const anRev = document.querySelector('#td-an-rev');
+    const anRate = document.querySelector('#td-an-rate');
+    const anBars = document.querySelector('#td-an-bars');
+    function renderAnalytics(range) {
+      const d = analyticsData[range];
+      anVisits.textContent = d.visits;
+      anRev.textContent = d.rev;
+      anRate.textContent = d.rate;
+      anBars.innerHTML = d.bars.map(([label, pct, val]) => `
+        <div class="td-bar-col">
+          <span class="td-bar-val">${val}</span>
+          <div class="td-bar-fill ${pct > 85 ? 'peak' : ''}" style="height:${pct}%"></div>
+          <small>${label}</small>
+        </div>`).join('');
+    }
+    tdDemo.querySelectorAll('.td-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tdDemo.querySelectorAll('.td-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAnalytics(btn.dataset.tdRange);
+      });
+    });
+    renderAnalytics('week');
+    renderTopDentView();
   }
-  updateCanvasMotion = () => {
-    if (canvasFrame) cancelAnimationFrame(canvasFrame);
-    canvasFrame = 0;
-    if (motionEnabled && heroVisible && !document.hidden) { lastTime = 0; canvasFrame = requestAnimationFrame(draw); }
-    else ctx.clearRect(0, 0, width, height);
+
+  // --- 02 / CyberSafe PH Interactive Risk Checker ---
+  const csDemo = document.querySelector('#cs-demo');
+  if (csDemo) {
+    const csSamples = {
+      gcash: {
+        msg: '“Congrats! Claim your ₱15,000 GCash reward now at gcash-claim-ph.xyz before midnight!”',
+        score: '92', level: 'high', badge: 'HIGH RISK · PRIZE PHISHING',
+        flags: ['Lookalike domain (.xyz)', 'Artificial urgency (“before midnight”)']
+      },
+      bank: {
+        msg: '“Advisory: Unusual login detected. Verify your BDO account within 2 hours at bit.ly/bdo-sec-chk.”',
+        score: '74', level: 'medium', badge: 'ELEVATED · CREDENTIAL LURE',
+        flags: ['Shortened redirect link hides destination', 'Fear-based verification prompt']
+      },
+      safe: {
+        msg: '“Reminder: Your parcel #PH8291 is scheduled for delivery today. Track via the official courier app.”',
+        score: '12', level: 'low', badge: 'LOW RISK · NO SUSPICIOUS SIGNALS',
+        flags: ['No external phishing URL or OTP request', 'Directs user to official app instead of a link']
+      }
+    };
+    const msgBox = document.querySelector('#cs-msg-box');
+    const scoreRing = document.querySelector('#cs-score-ring');
+    const scoreNum = document.querySelector('#cs-score-num');
+    const verdictBadge = document.querySelector('#cs-verdict-badge');
+    const flagsList = document.querySelector('#cs-flags');
+
+    csDemo.querySelectorAll('.cs-mode').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.csMode;
+        csDemo.querySelectorAll('.cs-mode').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        csDemo.querySelectorAll('.cs-panel').forEach(p => { p.hidden = p.dataset.csPanel !== mode; });
+      });
+    });
+
+    csDemo.querySelectorAll('.cs-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = csSamples[btn.dataset.csSample];
+        csDemo.querySelectorAll('.cs-preset').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        msgBox.textContent = data.msg;
+        scoreNum.textContent = data.score;
+        scoreRing.dataset.level = data.level;
+        verdictBadge.dataset.level = data.level;
+        verdictBadge.textContent = data.badge;
+        flagsList.innerHTML = data.flags.map(f => `<li>${f}</li>`).join('');
+      });
+    });
+
+    const qFeedback = document.querySelector('#cs-q-feedback');
+    csDemo.querySelectorAll('.cs-q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        csDemo.querySelectorAll('.cs-q-opt').forEach(o => o.classList.remove('is-right', 'is-wrong'));
+        if (opt.dataset.csAnswer === 'right') {
+          opt.classList.add('is-right');
+          qFeedback.textContent = '✓ Spot on! Legitimate banks never ask for your OTP to cancel a transaction.';
+        } else {
+          opt.classList.add('is-wrong');
+          qFeedback.textContent = '✕ Careful — sharing an OTP authorizes the scammer’s transfer instead of reversing it.';
+        }
+      });
+    });
+  }
+
+  // --- 03 / Serin Calendar Interactive Phone ---
+  const serinDemo = document.querySelector('#serin-demo');
+  if (serinDemo) {
+    const serinDays = [
+      [
+        { time: '08:30 — 09:30', title: 'Morning walk & coffee', cat: 'Wellness', recur: 'Daily', color: '' },
+        { time: '14:00 — 15:30', title: 'Weekly groceries list', cat: 'Home', recur: 'Weekly', color: 'rose' }
+      ],
+      [
+        { time: '09:00 — 10:30', title: 'Focus work block', cat: 'Work', recur: 'Tue · Thu', color: 'blue' },
+        { time: '18:30 — 20:00', title: 'Dinner date night', cat: 'Personal', recur: 'Weekly', color: 'rose' }
+      ],
+      [
+        { time: '09:00 — 10:00', title: 'Make something great', cat: 'Personal project', recur: 'Daily', color: '' },
+        { time: '14:00 — 15:00', title: 'A little time to learn', cat: 'Study session', recur: 'Weekly', color: 'blue' }
+      ],
+      [
+        { time: '10:00 — 11:00', title: 'Pay utility bills', cat: 'Finance', recur: 'Monthly', color: 'rose' },
+        { time: '16:00 — 17:00', title: 'Pilates stretch', cat: 'Wellness', recur: 'Thu', color: '' }
+      ],
+      [
+        { time: '09:30 — 11:00', title: 'Wrap up week notes', cat: 'Work', recur: 'Weekly', color: 'blue' },
+        { time: '19:00 — 21:00', title: 'Movie night at home', cat: 'Personal', recur: 'Friday', color: 'rose' }
+      ]
+    ];
+    let serinDay = 2;
+    let serinView = 'day';
+    let snoozed = false;
+    const eventsEl = document.querySelector('#serin-events');
+    const remText = document.querySelector('#serin-rem-text');
+    const snoozeBtn = document.querySelector('#serin-snooze-btn');
+
+    function renderSerin() {
+      serinDemo.querySelectorAll('.serin-day').forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.serinDay) === serinDay);
+      });
+      serinDemo.querySelectorAll('.serin-view').forEach(btn => {
+        const active = btn.dataset.serinView === serinView;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      if (serinView === 'day') {
+        eventsEl.innerHTML = serinDays[serinDay].map(ev => `
+          <div class="serin-card ${ev.color}">
+            <div class="serin-card-top"><small>${ev.time}</small><span class="serin-recur">↻ ${ev.recur}</span></div>
+            <b>${ev.title}</b>
+            <span class="serin-meta">${ev.cat}</span>
+          </div>`).join('');
+      } else if (serinView === 'week') {
+        const labels = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'];
+        eventsEl.innerHTML = labels.map((lbl, idx) => `
+          <div class="serin-card ${serinDays[idx][0].color}" style="padding:6px 9px">
+            <div class="serin-card-top"><small>${lbl} · ${serinDays[idx][0].time.split(' ')[0]}</small><span class="serin-recur">${serinDays[idx].length} events</span></div>
+            <b>${serinDays[idx][0].title}</b>
+          </div>`).join('');
+      } else {
+        const dots = new Set([2, 5, 7, 10, 12, 13, 14, 15, 16, 19, 22, 24]);
+        eventsEl.innerHTML = `<div class="serin-month-grid">${Array.from({ length: 20 }, (_, i) => {
+          const d = i + 6;
+          return `<div class="serin-month-cell ${dots.has(d) ? 'has-dot' : ''} ${d === 14 ? 'is-today' : ''}">${d}</div>`;
+        }).join('')}</div>`;
+      }
+    }
+
+    serinDemo.querySelectorAll('.serin-day').forEach(btn => {
+      btn.addEventListener('click', () => {
+        serinDay = Number(btn.dataset.serinDay);
+        if (serinView === 'month') serinView = 'day';
+        renderSerin();
+      });
+    });
+    serinDemo.querySelectorAll('.serin-view').forEach(btn => {
+      btn.addEventListener('click', () => { serinView = btn.dataset.serinView; renderSerin(); });
+    });
+    snoozeBtn.addEventListener('click', () => {
+      snoozed = !snoozed;
+      remText.textContent = snoozed ? '⏰ Snoozed · next alert +10m' : '🔔 Reminder · 15m before';
+      snoozeBtn.textContent = snoozed ? 'Reset' : 'Snooze +10m';
+    });
+    renderSerin();
+  }
+
+  // --- 04 / E-Commerce Interactive Storefront ---
+  const shopDemo = document.querySelector('#shop-demo');
+  if (shopDemo) {
+    const products = [
+      { id: 'p1', name: 'Studio Headphones', cat: 'audio', price: 3490, icon: '🎧', bg: 'linear-gradient(135deg,#3d3026,#6b5544)' },
+      { id: 'p2', name: 'Tactile Desk Lamp', cat: 'desk', price: 1850, icon: '✦', bg: 'linear-gradient(135deg,#5a4c3b,#8c765d)' },
+      { id: 'p3', name: 'Compact DAC Amp', cat: 'audio', price: 2290, icon: '◈', bg: 'linear-gradient(135deg,#2f3b33,#54695a)' }
+    ];
+    let shopCat = 'all';
+    let shopTab = 'catalog';
+    const cart = { p1: 1 };
+    const orders = [
+      { id: 'ORD-1041', summary: 'Studio Headphones ×1', total: 3490, status: 'Shipped' },
+      { id: 'ORD-1042', summary: 'Tactile Desk Lamp ×2', total: 3700, status: 'Packed' }
+    ];
+    let nextOrderNum = 1043;
+
+    const gridEl = document.querySelector('#shop-catalog-grid');
+    const cartListEl = document.querySelector('#shop-cart-list');
+    const totalEl = document.querySelector('#shop-total');
+    const bagCountEl = document.querySelector('#shop-bag-count');
+    const orderListEl = document.querySelector('#shop-order-list');
+    const orderCountEl = document.querySelector('#shop-order-count');
+    const jwtBadge = shopDemo.querySelector('.shop-jwt');
+
+    function setShopTab(tab) {
+      shopTab = tab;
+      jwtBadge.textContent = tab === 'admin' ? 'JWT · ADMIN' : 'JWT · USER';
+      shopDemo.querySelectorAll('.shop-tab').forEach(btn => {
+        const active = btn.dataset.shopTab === tab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      shopDemo.querySelectorAll('.shop-panel').forEach(p => { p.hidden = p.dataset.shopPanel !== tab; });
+    }
+
+    function renderShop() {
+      const bagTotalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+      bagCountEl.textContent = String(bagTotalQty);
+
+      const visibleProducts = shopCat === 'all' ? products : products.filter(p => p.cat === shopCat);
+      gridEl.innerHTML = visibleProducts.map(p => `
+        <div class="shop-item">
+          <div class="shop-swatch" style="background:${p.bg}" aria-hidden="true">${p.icon}</div>
+          <b>${p.name}</b>
+          <div class="shop-item-foot">
+            <span>₱${p.price.toLocaleString()}</span>
+            <button type="button" class="shop-add" data-add-id="${p.id}">+ Add</button>
+          </div>
+        </div>`).join('');
+
+      gridEl.querySelectorAll('[data-add-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addId;
+          cart[id] = (cart[id] || 0) + 1;
+          renderShop();
+          const refreshed = gridEl.querySelector(`[data-add-id="${id}"]`);
+          if (refreshed) { refreshed.textContent = 'Added ✓'; setTimeout(() => { if (refreshed) refreshed.textContent = '+ Add'; }, 700); }
+        });
+      });
+
+      const cartEntries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      const total = cartEntries.reduce((sum, [id, qty]) => sum + products.find(p => p.id === id).price * qty, 0);
+      totalEl.textContent = `₱${total.toLocaleString()}`;
+      cartListEl.innerHTML = cartEntries.length ? cartEntries.map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        return `<div class="shop-cart-row"><div><b>${p.name}</b><small>₱${p.price.toLocaleString()} each</small></div><div class="shop-qty"><button type="button" data-qty-id="${id}" data-delta="-1" aria-label="Decrease quantity">−</button><span>${qty}</span><button type="button" data-qty-id="${id}" data-delta="1" aria-label="Increase quantity">+</button></div></div>`;
+      }).join('') : '<div class="shop-empty">Your bag is empty. Add an item from the Catalog tab.</div>';
+
+      cartListEl.querySelectorAll('[data-qty-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.qtyId;
+          const next = (cart[id] || 0) + Number(btn.dataset.delta);
+          if (next <= 0) delete cart[id];
+          else cart[id] = next;
+          renderShop();
+        });
+      });
+
+      orderCountEl.textContent = `${orders.length} orders`;
+      orderListEl.innerHTML = orders.slice(0, 3).map((ord, idx) => `
+        <div class="shop-order-row">
+          <div><b>#${ord.id} · ₱${ord.total.toLocaleString()}</b><small>${ord.summary}</small></div>
+          <button type="button" class="shop-status-btn ${ord.status === 'Shipped' ? 'shipped' : ''}" data-ord-idx="${idx}">${ord.status} ↻</button>
+        </div>`).join('');
+
+      orderListEl.querySelectorAll('[data-ord-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ord = orders[Number(btn.dataset.ordIdx)];
+          const cycle = ['Pending', 'Packed', 'Shipped'];
+          ord.status = cycle[(cycle.indexOf(ord.status) + 1) % cycle.length];
+          renderShop();
+        });
+      });
+    }
+
+    shopDemo.querySelectorAll('.shop-tab').forEach(btn => btn.addEventListener('click', () => setShopTab(btn.dataset.shopTab)));
+    shopDemo.querySelectorAll('.shop-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        shopDemo.querySelectorAll('.shop-cat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        shopCat = btn.dataset.shopCat;
+        renderShop();
+      });
+    });
+    document.querySelector('#shop-checkout-btn').addEventListener('click', () => {
+      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      if (!entries.length) return;
+      const total = entries.reduce((sum, [id, q]) => sum + products.find(p => p.id === id).price * q, 0);
+      const summary = entries.map(([id, q]) => `${products.find(p => p.id === id).name} ×${q}`).join(', ');
+      orders.unshift({ id: `ORD-${nextOrderNum++}`, summary, total, status: 'Pending' });
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderShop();
+      setShopTab('admin');
+    });
+    renderShop();
+  }
+
+  // --- Deep-Dive Feature Drawer (All 6 Projects) ---
+  const projectData = {
+    topdent: {
+      eyebrow: '01 / FLAGSHIP · FULL STACK CLINIC PLATFORM',
+      title: 'TopDent — Dental Clinic System',
+      lead: 'An end-to-end dental clinic management system deployed live on topdent.website. Built to unify patient booking and dental history with front-desk queue control, billing, clinic analytics, and role-protected staff/admin workspaces.',
+      meta: [
+        ['DEPLOYMENT', 'Live · topdent.website'],
+        ['ARCHITECTURE', 'React + Firebase'],
+        ['ACCESS MODEL', 'Patient / Staff / Admin']
+      ],
+      features: [
+        ['01', 'Appointment Booking & Scheduling', 'Online service selection, time-slot booking, confirmation tracking, and daily clinic schedule management.'],
+        ['02', 'Patient Dental Records & History', 'Structured Cloud Firestore records storing patient profiles, tooth notes, past treatments, and recall dates.'],
+        ['03', 'Live Clinic Queue Management', 'Real-time waiting room flow moving patients cleanly across Checked In, In Chair, and Completed states.'],
+        ['04', 'Payments & Billing Tracking', 'Procedure-linked invoicing with collection tracking and quick visibility into paid vs. pending balances.'],
+        ['05', 'Reports & Analytics Dashboard', 'Clinic-wide summaries of visit volume, collected revenue, and appointment completion trends.'],
+        ['06', 'Role-Based Portals & Route Guards', 'Firebase Auth account management enforcing protected routes across Patient, Staff, and Admin views.']
+      ],
+      arch: [
+        'Cloud Firestore real-time collections keep appointments, queue states, and patient records synced across clinic terminals.',
+        'Protected route wrappers isolate internal operational tools (queue, billing, analytics) from patient-facing pages.',
+        'Custom domain deployment on topdent.website designed for real day-to-day dental clinic workflows.'
+      ],
+      tags: ['React', 'Firebase Auth', 'Cloud Firestore', 'Protected Routes', 'Clinic Operations'],
+      links: [
+        { label: 'Visit TopDent ↗', href: 'https://topdent.website/' },
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/dental-clinic-system-group' }
+      ]
+    },
+    cybersafe: {
+      eyebrow: '02 / CYBERSECURITY · SCAM AWARENESS MVP',
+      title: 'CyberSafe PH',
+      lead: 'A scam and phishing defense web app tailored for Filipino internet users — combining explainable message/link risk checks with localized awareness lessons, interactive quizzes, community scam reporting, and admin moderation tools.',
+      meta: [
+        ['FOCUS', 'PH Phishing & Scams'],
+        ['FRONTEND', 'React + Vite + Router'],
+        ['CHARTS', 'Recharts Dashboard']
+      ],
+      features: [
+        ['01', 'Explainable Message Checker', 'Scores suspicious SMS/chat text and clearly explains each red flag instead of returning a black-box verdict.'],
+        ['02', 'Link & URL Risk Inspection', 'Detects lookalike domains, shortened redirect traps, and urgent credential-harvesting lures.'],
+        ['03', 'Scam Type Classification', 'Categorizes threats (prize scams, bank impersonation, parcel links) so users recognize repeat tactics.'],
+        ['04', 'Awareness Lessons & Safety Tips', 'Bite-sized, practical Filipino-context guides covering OTP safety, e-wallets, and social engineering.'],
+        ['05', 'Interactive Awareness Quiz', 'Reinforces safe habits with instant right/wrong explanations after every scenario.'],
+        ['06', 'Report Flow & Admin Shells', 'User scam reporting paired with prototype Admin Dashboard, Report Queue, Pattern Manager, and Quiz/Tips managers.']
+      ],
+      arch: [
+        'Modular multi-page React Router setup separating public protection tools from admin moderation views.',
+        'Designed around explainable cybersecurity UX — teaching users why something is risky, not just blocking it.',
+        'Structured with Firebase integration hooks ready for Firestore logging, Auth role checks, and rate limiting.'
+      ],
+      tags: ['React', 'Vite', 'React Router', 'Recharts', 'Explainable Risk Scoring'],
+      links: [
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/CyberSafe' }
+      ]
+    },
+    serin: {
+      eyebrow: '03 / WEB + ANDROID · PERSONAL BUILD',
+      title: 'Serin Calendar',
+      lead: 'A thoughtful personal scheduling app I built for my wife — designed to feel calm and reliable across web and Android, with recurring events, custom category colors, snoozable reminders, and private on-device storage.',
+      meta: [
+        ['PLATFORMS', 'Web + Android'],
+        ['PACKAGING', 'Capacitor Native'],
+        ['STORAGE', 'Offline On-Device']
+      ],
+      features: [
+        ['01', 'Day, Week & Month Views', 'Switch effortlessly between focused daily schedules, weekly overviews, and monthly dot calendars.'],
+        ['02', 'Recurring Events Engine', 'Supports daily, weekly, and monthly repeating schedules without manually re-entering routines.'],
+        ['03', 'Categories & Custom Colors', 'Color-coded event cards separate personal plans, work, wellness, and home reminders cleanly.'],
+        ['04', 'Reminders & Snooze Controls', 'Timely local reminder notifications with quick snooze controls for busy moments.']
+      ],
+      arch: [
+        'Built in lightweight JavaScript and wrapped with Capacitor for native Android packaging without cloud lock-in.',
+        'Offline-first local storage keeps personal schedules fast, private, and available even without an internet connection.'
+      ],
+      tags: ['JavaScript', 'Capacitor', 'Android', 'Offline Local Storage'],
+      links: []
+    },
+    ecommerce: {
+      eyebrow: '04 / FULL STACK · ASP.NET CORE + VANILLA JS',
+      title: 'E-Commerce Shop',
+      lead: 'A full-stack e-commerce application pairing a responsive Vanilla JavaScript storefront with a structured ASP.NET Core Web API, Entity Framework Core, SQLite persistence, and JWT role-based security.',
+      meta: [
+        ['BACKEND', 'ASP.NET Core API'],
+        ['DATABASE', 'SQLite + EF Core'],
+        ['SECURITY', 'JWT + RBAC']
+      ],
+      features: [
+        ['01', 'JWT Auth & Role Guards', 'Secure user registration, login, and role-based authorization separating shoppers from administrators.'],
+        ['02', 'Product Catalog & Search', 'Filterable product browsing backed by structured API endpoints and admin-managed inventory.'],
+        ['03', 'Shopping Cart & Checkout', 'Interactive bag state with quantity adjustments, live order totals, and end-to-end checkout submission.'],
+        ['04', 'Order Tracking & Admin Fulfillment', 'Dedicated Orders and Dashboard controllers enabling order history views and admin fulfillment status updates.']
+      ],
+      arch: [
+        'Clean REST controller architecture across Auth, Users, Cart, Orders, and Admin Dashboard endpoints.',
+        'Entity Framework Core migrations paired with SQLite for straightforward local setup and relational integrity.'
+      ],
+      tags: ['ASP.NET Core', 'Entity Framework Core', 'SQLite', 'JWT', 'Vanilla JS'],
+      links: [
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/ecomerce_fullstack_v1' }
+      ]
+    },
+    library: {
+      eyebrow: '05 / ACADEMIC · FULL STACK WEB FORMS',
+      title: 'Library Web System',
+      lead: 'An academic ASP.NET Web Forms library management system built with C# to digitize book cataloging, borrowing workflows, and student member records.',
+      meta: [
+        ['FRAMEWORK', 'ASP.NET Web Forms'],
+        ['LANGUAGE', 'C# / .NET'],
+        ['WORKFLOWS', 'Auth + CRUD']
+      ],
+      features: [
+        ['01', 'Book Catalog CRUD', 'Add, edit, search, and manage library inventory entries through structured web forms.'],
+        ['02', 'Borrowing & Return Tracking', 'Connects student records with borrowed books to keep circulation organized.'],
+        ['03', 'User Login & Access', 'Authenticated login page gating library management operations.'],
+        ['04', 'Student Record Management', 'Centralized member lookups and record updates inside a cohesive academic portal.']
+      ],
+      arch: [
+        'Structured Visual Studio solution separating authentication views, homepage workflows, and C# code-behind logic.'
+      ],
+      tags: ['C#', 'ASP.NET Web Forms', 'CRUD', 'Web Application'],
+      links: [
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/library-web-system' }
+      ]
+    },
+    portfolio: {
+      eyebrow: '06 / DESIGN & ENGINEERING · PERSONAL SITE',
+      title: 'This little corner of the internet.',
+      lead: 'My custom portfolio crafted with pure HTML, CSS, and vanilla JavaScript — zero frameworks, zero build steps, fast load times, and tactile interactive previews for every project.',
+      meta: [
+        ['STACK', 'HTML / CSS / JS'],
+        ['DEPENDENCIES', 'Zero Packages'],
+        ['HOSTING', 'GitHub Pages']
+      ],
+      features: [
+        ['01', 'Interactive Project Simulations', 'Every featured project includes live clickable controls so visitors can feel workflows instead of reading static blurbs.'],
+        ['02', 'Motion & Accessibility Controls', 'Persistent Motion on/off toggle, automatic prefers-reduced-motion respect, skip link, and keyboard-friendly dialogs.'],
+        ['03', 'Viewport-Aware Canvas Hero', 'Constellation background automatically throttles and pauses when offscreen or when the browser tab is hidden.'],
+        ['04', 'Editorial Responsive Grid', 'Adaptive typography and layouts tuned cleanly from wide desktop monitors down to small mobile screens.']
+      ],
+      arch: [
+        'Progressive enhancement ensures core copy and links stay readable even with JavaScript disabled.',
+        'Deployed directly to GitHub Pages with no bundler overhead.'
+      ],
+      tags: ['HTML5', 'Modern CSS', 'Vanilla JavaScript', 'Accessibility'],
+      links: [
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/jrsnzrn.github.io' }
+      ]
+    },
+    littlehours: {
+      eyebrow: '07 / PERSONAL PROJECT · LIVE APP',
+      title: 'Little Hours',
+      lead: 'Built after becoming a father to make everyday baby care calmer and clearer — helping parents log feedings, diaper changes, and sleep while spotting patterns and staying aligned across family caregivers.',
+      meta: [
+        ['LIVE APP', 'littlehours.jrsnzrn.tech'],
+        ['PURPOSE', 'Baby Routine Tracker'],
+        ['COLLABORATION', 'Shared Caregivers']
+      ],
+      features: [
+        ['01', 'Daily Care Timeline & Sleep Timer', 'One-tap sleep timer alongside last feeding, last diaper change, and an organized daily care timeline.'],
+        ['02', 'Sleep & Feeding Patterns', 'Visual dashboard highlighting daily sleep and milk totals, weekly sleep rhythms, and feeding trends.'],
+        ['03', 'Time-Between-Feeds Tracking', 'Makes it easy to see how long since the last feed and keep feeding reminders on track.'],
+        ['04', 'Shared Family Caregiving', 'Syncs sleep timers and feeding history across caregivers so everyone knows what happened last.']
+      ],
+      arch: [
+        'Designed for tired parents with fast one-handed logging, calm warm visual hierarchy, and installable web app access at littlehours.jrsnzrn.tech.'
+      ],
+      tags: ['App', 'Sleep & Feeding Logs', 'Patterns Dashboard', 'Shared Caregivers'],
+      links: [
+        { label: 'Install Little Hours ↗', href: 'https://littlehours.jrsnzrn.tech/' }
+      ]
+    }
   };
-  sizeCanvas();
-  if ('ResizeObserver' in window) new ResizeObserver(sizeCanvas).observe(document.querySelector('.hero'));
-  else window.addEventListener('resize', sizeCanvas, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; updateCanvasMotion(); }).observe(document.querySelector('.hero'));
-  document.addEventListener('visibilitychange', updateCanvasMotion);
-  updateCanvasMotion();
+
+  const drawerOrder = ['topdent', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio', 'littlehours'];
+  const drawerEl = document.querySelector('#project-drawer');
+  const drawerClose = document.querySelector('#drawer-close');
+  const drawerEyebrow = document.querySelector('#drawer-eyebrow');
+  const drawerTitle = document.querySelector('#drawer-title');
+  const drawerBody = document.querySelector('#drawer-body');
+  const drawerLinks = document.querySelector('#drawer-links');
+  const drawerPrev = document.querySelector('#drawer-prev');
+  const drawerNext = document.querySelector('#drawer-next');
+  let activeDrawerId = null;
+  let lastTrigger = null;
+
+  function renderDrawer(id) {
+    const data = projectData[id];
+    if (!data) return;
+    activeDrawerId = id;
+    drawerEyebrow.textContent = data.eyebrow;
+    drawerTitle.textContent = data.title;
+
+    drawerBody.innerHTML = `
+      <p class="drawer-lead">${data.lead}</p>
+      <div class="drawer-meta-strip">
+        ${data.meta.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('')}
+      </div>
+      <div>
+        <p class="drawer-sec-title">KEY FEATURES &amp; CAPABILITIES</p>
+        <div class="drawer-features">
+          ${data.features.map(([num, title, desc]) => `
+            <div class="drawer-feat-card">
+              <span class="drawer-feat-num">${num}</span>
+              <h4>${title}</h4>
+              <p>${desc}</p>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <p class="drawer-sec-title">ARCHITECTURE &amp; ENGINEERING NOTES</p>
+        <ul class="drawer-arch">${data.arch.map(item => `<li>${item}</li>`).join('')}</ul>
+      </div>
+      <div class="tags">${data.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    `;
+
+    drawerLinks.innerHTML = data.links.length
+      ? data.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')
+      : '<span class="local-note"><span class="status-dot" aria-hidden="true"></span> Private local build</span>';
+
+    drawerBody.scrollTop = 0;
+  }
+
+  function openDrawer(id, trigger) {
+    lastTrigger = trigger || document.activeElement;
+    renderDrawer(id);
+    drawerEl.hidden = false;
+    document.body.classList.add('drawer-open');
+    requestAnimationFrame(() => drawerEl.classList.add('is-open'));
+    drawerClose.focus();
+  }
+
+  function closeDrawer() {
+    if (drawerEl.hidden) return;
+    drawerEl.classList.remove('is-open');
+    document.body.classList.remove('drawer-open');
+    const finish = () => {
+      drawerEl.hidden = true;
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    };
+    if (motionEnabled) setTimeout(finish, 220);
+    else finish();
+  }
+
+  document.querySelectorAll('[data-open-drawer]').forEach(btn => {
+    btn.addEventListener('click', () => openDrawer(btn.dataset.openDrawer, btn));
+  });
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerEl.addEventListener('click', e => { if (e.target === drawerEl) closeDrawer(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !drawerEl.hidden) closeDrawer();
+  });
+  drawerPrev.addEventListener('click', () => {
+    const idx = drawerOrder.indexOf(activeDrawerId);
+    renderDrawer(drawerOrder[(idx - 1 + drawerOrder.length) % drawerOrder.length]);
+  });
+  drawerNext.addEventListener('click', () => {
+    const idx = drawerOrder.indexOf(activeDrawerId);
+    renderDrawer(drawerOrder[(idx + 1) % drawerOrder.length]);
+  });
 })();
