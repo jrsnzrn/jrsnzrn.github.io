@@ -587,6 +587,47 @@ html[data-motion=off] button,html[data-motion=off] .flagship-badge,html[data-mot
 @media(hover:none){.pill-track::before,.pill-slider{display:none!important}button,.flagship-badge,.project-links>a,.drawer-links>a,.text-link{translate:none!important}}
 @media(max-width:640px){.filters{border-radius:16px;padding:6px}}
 
+/* --- Mobile Clean Card Experience & Interactive Demo Popup Modal --- */
+.disclaimer-mobile,.demo-trigger-btn{display:none}
+.demo-trigger-btn{align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--lime);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 24px #d2fa6928;transition:background .2s,box-shadow .2s,transform .15s}
+.demo-trigger-btn:hover{background:#e2ff9c;box-shadow:0 0 30px #d2fa6942}
+.demo-trigger-btn:active{transform:scale(.98)}
+
+.demo-modal-backdrop{position:fixed;inset:0;z-index:210;background:rgba(8,9,7,.88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:14px}
+.demo-modal-backdrop[hidden]{display:none}
+.demo-modal-sheet{position:relative;z-index:2;isolation:isolate;width:100%;max-width:680px;max-height:92dvh;background:#141612;border:1px solid #3c4333;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.72);transform:translateY(14px);opacity:0;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.demo-modal-backdrop.is-open .demo-modal-sheet{transform:translateY(0);opacity:1}
+.demo-modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);background:#161913}
+.demo-modal-eyebrow{display:block;font-size:8.5px;letter-spacing:.1em;color:var(--lime);margin-bottom:4px}
+.demo-modal-head h3{font-size:20px;letter-spacing:-.03em;color:var(--ink)}
+.demo-modal-subbar{padding:10px 14px;border-bottom:1px solid var(--line);background:#11130e;display:flex;justify-content:center}
+.demo-modal-subbar[hidden]{display:none}
+.demo-modal-subbar .td-role-bar{width:100%;justify-content:space-between;padding:4px 8px 4px 12px}
+.demo-modal-stage{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px}
+.demo-modal-stage .project-art.art-interactive{display:flex!important;width:100%;min-height:0;padding:34px 12px 38px;border-radius:10px}
+.demo-modal-stage .art-dental{padding:14px 12px 36px;background:radial-gradient(circle at 90% 10%,#d3e4cf 0%,#b4ccb0 55%,#9fbba0 100%)}
+.demo-modal-stage .art-dental .art-label{left:14px;bottom:12px;color:#1e3a2f;opacity:.85}
+
+@media(max-width:768px){
+  .disclaimer-desktop{display:none}
+  .disclaimer-mobile{display:inline}
+  .project-card .project-art.art-interactive,
+  .project-card .td-role-bar,
+  .project-card .feature-spotlight,
+  .project-card .td-module-pills,
+  .project-card .flagship-sub,
+  .project-card .compact-highlights{display:none}
+  .demo-trigger-btn{display:inline-flex;width:100%}
+  .project-flagship,.project-showcase-wide,.project-half,.compact-project{background:#161813;border:1px solid var(--line);border-radius:12px;padding:20px 18px;margin-bottom:18px}
+  .project-flagship{background:linear-gradient(180deg,#1a1d15 0%,#141611 100%);border-color:#444d38}
+  .project-flagship .flagship-topbar{margin-bottom:14px;padding-bottom:12px}
+  .project-half .project-info,.compact-project .project-info,.showcase-info,.flagship-info{padding:0}
+  .project-grid{gap:18px}
+  .project-links{gap:10px;margin-top:18px;padding-top:0}
+  .project-links>a,.inspect-btn{flex:1 1 auto;justify-content:center}
+  .compact-icon{margin-bottom:12px}
+}
+
 /* --- Responsive Adjustments for Interactive Showcases --- */
 @media(max-width:1050px){
   .flagship-body,.showcase-split{grid-template-columns:1fr;gap:24px}

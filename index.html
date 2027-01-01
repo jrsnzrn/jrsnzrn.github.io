@@ -82,7 +82,7 @@
         <span class="mono project-count" role="status" aria-live="polite">SHOWING 08 PROJECTS</span>
       </div>
 
-      <p class="preview-disclaimer"><span class="status-dot" aria-hidden="true"></span> Interactive feature previews — click timers, tabs, scanners, and controls inside each project, or open any full feature breakdown.</p>
+      <p class="preview-disclaimer"><span class="status-dot" aria-hidden="true"></span> <span class="disclaimer-desktop">Interactive feature previews — click timers, tabs, scanners, and controls inside each project, or open any full feature breakdown.</span><span class="disclaimer-mobile">Tap “Look at demo” on any project to launch its interactive preview, or inspect all features.</span></p>
 
       <div class="project-grid">
         <!-- 01 / FLAGSHIP: TOPDENT -->
@@ -298,6 +298,7 @@
               <div class="tags"><span>React</span><span>Firebase Auth</span><span>Firestore</span><span>Auto Emails</span><span>RBAC Routes</span></div>
 
               <div class="project-links">
+                <button type="button" class="demo-trigger-btn" data-open-demo="topdent"><span aria-hidden="true">▶</span> Look at demo</button>
                 <a href="https://topdent.website/" target="_blank" rel="noopener noreferrer">Visit TopDent <span aria-hidden="true">↗</span><span class="sr-only"> live dental clinic website</span></a>
                 <a href="https://github.com/jrsnzrn/dental-clinic-system-group" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for TopDent Dental Clinic System</span></a>
                 <button type="button" class="inspect-btn" data-open-drawer="topdent">All features <span aria-hidden="true">+</span></button>
@@ -393,6 +394,7 @@
             <p>A full-stack freelance billing and client portal SaaS with a live WYSIWYG invoice builder, integer-cent accounting, tokenized public payment portals, PDF export, and 6-month cash-flow analytics.</p>
             <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>Prisma</span><span>Tailwind v4</span></div>
             <div class="project-links">
+              <button type="button" class="demo-trigger-btn" data-open-demo="invoiceflow"><span aria-hidden="true">▶</span> Look at demo</button>
               <a href="https://invoiceflow.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer">Visit InvoiceFlow <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/jrsnzrn/invoiceflow" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for InvoiceFlow</span></a>
               <button type="button" class="inspect-btn" data-open-drawer="invoiceflow">Inspect features <span aria-hidden="true">+</span></button>
@@ -480,6 +482,7 @@
             <p>Built after becoming a father to make baby routines calmer and clearer — track sleep timers, feedings, diaper changes, weekly patterns, and shared family caregiving in real time.</p>
             <div class="tags"><span>Installable App</span><span>Sleep &amp; Feeding</span><span>Live Family Sync</span></div>
             <div class="project-links">
+              <button type="button" class="demo-trigger-btn" data-open-demo="littlehours"><span aria-hidden="true">▶</span> Look at demo</button>
               <a href="https://littlehours.jrsnzrn.tech/" target="_blank" rel="noopener noreferrer">Install Little Hours <span aria-hidden="true">↗</span></a>
               <button type="button" class="inspect-btn" data-open-drawer="littlehours">Inspect features <span aria-hidden="true">+</span></button>
             </div>
@@ -553,6 +556,7 @@
             <p>A scam and phishing awareness platform for Filipino users featuring explainable message and link risk scoring, interactive lessons, quizzes, reporting flows, and admin pattern tools.</p>
             <div class="tags"><span>React</span><span>Vite</span><span>Risk Scoring</span><span>Recharts</span></div>
             <div class="project-links">
+              <button type="button" class="demo-trigger-btn" data-open-demo="cybersafe"><span aria-hidden="true">▶</span> Look at demo</button>
               <a href="https://github.com/jrsnzrn/CyberSafe" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for CyberSafe PH</span></a>
               <button type="button" class="inspect-btn" data-open-drawer="cybersafe">Inspect features <span aria-hidden="true">+</span></button>
             </div>
@@ -600,6 +604,7 @@
             <p>A personal calendar built for my wife with day, week, and month views, recurring color-coded events, and snoozable reminders — packaged for web and Android with private on-device storage.</p>
             <div class="tags"><span>JavaScript</span><span>Capacitor</span><span>Android</span><span>Offline Local</span></div>
             <div class="project-links">
+              <button type="button" class="demo-trigger-btn" data-open-demo="serin"><span aria-hidden="true">▶</span> Look at demo</button>
               <span class="local-note"><span class="status-dot" aria-hidden="true"></span> Local build · private</span>
               <button type="button" class="inspect-btn" data-open-drawer="serin">Inspect features <span aria-hidden="true">+</span></button>
             </div>
@@ -666,6 +671,7 @@
               </ul>
               <div class="tags"><span>ASP.NET Core</span><span>Entity Framework</span><span>SQLite</span><span>JWT</span></div>
               <div class="project-links">
+                <button type="button" class="demo-trigger-btn" data-open-demo="ecommerce"><span aria-hidden="true">▶</span> Look at demo</button>
                 <a href="https://github.com/jrsnzrn/ecomerce_fullstack_v1" target="_blank" rel="noopener noreferrer">Explore source <span aria-hidden="true">↗</span><span class="sr-only"> for E-Commerce Shop</span></a>
                 <button type="button" class="inspect-btn" data-open-drawer="ecommerce">Inspect features <span aria-hidden="true">+</span></button>
               </div>
@@ -864,6 +870,20 @@
         </div>
         <div class="drawer-links" id="drawer-links"></div>
       </div>
+    </div>
+  </div>
+  <!-- Interactive Demo Popup Modal (Mobile / Small Screens) -->
+  <div class="demo-modal-backdrop" id="demo-modal" hidden>
+    <div class="demo-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <div class="demo-modal-head">
+        <div>
+          <span class="mono demo-modal-eyebrow" id="demo-modal-eyebrow">INTERACTIVE DEMO</span>
+          <h3 id="demo-modal-title">Project Demo</h3>
+        </div>
+        <button type="button" class="drawer-close" id="demo-modal-close" aria-label="Close interactive demo">✕</button>
+      </div>
+      <div class="demo-modal-subbar" id="demo-modal-subbar" hidden></div>
+      <div class="demo-modal-stage" id="demo-modal-stage"></div>
     </div>
   </div>
 </body>

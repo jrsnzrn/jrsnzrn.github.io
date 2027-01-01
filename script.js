@@ -1425,4 +1425,89 @@
     const idx = drawerOrder.indexOf(activeDrawerId);
     renderDrawer(drawerOrder[(idx + 1) % drawerOrder.length]);
   });
+
+  // --- Mobile / Small-Screen Interactive Demo Popup Modal ---
+  const demoModal = document.querySelector('#demo-modal');
+  const demoModalClose = document.querySelector('#demo-modal-close');
+  const demoModalEyebrow = document.querySelector('#demo-modal-eyebrow');
+  const demoModalTitle = document.querySelector('#demo-modal-title');
+  const demoModalSubbar = document.querySelector('#demo-modal-subbar');
+  const demoModalStage = document.querySelector('#demo-modal-stage');
+  const mobileDemoMq = window.matchMedia('(max-width: 768px)');
+  let activeDemoMounts = [];
+  let lastDemoTrigger = null;
+
+  function mountIntoDemoModal(node, container) {
+    if (!node || !container) return;
+    const placeholder = document.createComment('demo-mount');
+    node.parentNode.insertBefore(placeholder, node);
+    container.appendChild(node);
+    activeDemoMounts.push({ node, placeholder });
+  }
+
+  function restoreDemoMounts() {
+    while (activeDemoMounts.length) {
+      const { node, placeholder } = activeDemoMounts.pop();
+      if (placeholder.parentNode) {
+        placeholder.parentNode.insertBefore(node, placeholder);
+        placeholder.remove();
+      }
+    }
+    demoModalSubbar.hidden = true;
+  }
+
+  function openDemoModal(projectId, trigger) {
+    const card = document.querySelector(`.project-card[data-project="${projectId}"]`);
+    if (!card || !demoModal) return;
+    restoreDemoMounts();
+    lastDemoTrigger = trigger || document.activeElement;
+
+    const info = projectData[projectId];
+    demoModalEyebrow.textContent = info ? info.eyebrow : 'INTERACTIVE DEMO';
+    demoModalTitle.textContent = info ? info.title : 'Interactive Demo';
+
+    if (projectId === 'topdent') {
+      const roleBar = card.querySelector('.td-role-bar');
+      if (roleBar) {
+        demoModalSubbar.hidden = false;
+        mountIntoDemoModal(roleBar, demoModalSubbar);
+      }
+    } else {
+      demoModalSubbar.hidden = true;
+    }
+
+    const art = card.querySelector('.project-art.art-interactive');
+    mountIntoDemoModal(art, demoModalStage);
+
+    demoModal.hidden = false;
+    document.body.classList.add('drawer-open');
+    demoModalStage.scrollTop = 0;
+    requestAnimationFrame(() => demoModal.classList.add('is-open'));
+    demoModalClose.focus();
+  }
+
+  function closeDemoModal(immediate = false) {
+    if (!demoModal || demoModal.hidden) return;
+    demoModal.classList.remove('is-open');
+    document.body.classList.remove('drawer-open');
+    const finish = () => {
+      restoreDemoMounts();
+      demoModal.hidden = true;
+      if (!immediate && lastDemoTrigger && typeof lastDemoTrigger.focus === 'function') lastDemoTrigger.focus();
+    };
+    if (!immediate && motionEnabled) setTimeout(finish, 200);
+    else finish();
+  }
+
+  document.querySelectorAll('[data-open-demo]').forEach(btn => {
+    btn.addEventListener('click', () => openDemoModal(btn.dataset.openDemo, btn));
+  });
+  if (demoModalClose) demoModalClose.addEventListener('click', () => closeDemoModal());
+  if (demoModal) demoModal.addEventListener('click', e => { if (e.target === demoModal) closeDemoModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && demoModal && !demoModal.hidden) closeDemoModal();
+  });
+  mobileDemoMq.addEventListener('change', e => {
+    if (!e.matches && demoModal && !demoModal.hidden) closeDemoModal(true);
+  });
 })();
