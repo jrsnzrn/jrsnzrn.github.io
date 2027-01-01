@@ -343,7 +343,71 @@ html{overflow-x:clip}
 .drawer-links a:hover{border-color:var(--lime)}
 body.drawer-open{overflow:hidden}
 
-/* --- 02 / Little Hours Interactive Baby Care Demo --- */
+/* --- 02 / InvoiceFlow Interactive SaaS Demo --- */
+.art-invoiceflow{background:radial-gradient(circle at 85% 12%,#dce5f2 0%,#c2d1e5 58%,#b1c3dc 100%);color:#132138}
+.art-invoiceflow .art-index,.art-invoiceflow .art-label{color:#233754}
+.if-app{position:relative;z-index:2;width:min(100%,480px);background:#f8f9fb;border:1px solid #ffffffc9;border-radius:11px;padding:13px 14px;box-shadow:0 20px 38px rgba(15,23,42,.18);color:#0f172a;display:flex;flex-direction:column;gap:10px;font-variant-numeric:tabular-nums}
+.if-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.if-brand{display:flex;align-items:center;gap:6px;font-family:var(--heading);font-size:13px}
+.if-mark{color:var(--if-accent,#4f46e5);font-size:14px;transition:color .2s}
+.if-studio{font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:999px;background:#e8edf5;color:#334155}
+.if-tabs{display:flex;gap:3px;background:#e9eef5;padding:2px;border-radius:999px}
+.if-tab{background:transparent;color:#475569;font-family:var(--mono);font-size:8.5px;padding:4px 9px;border-radius:999px;transition:all .16s}
+.if-tab:hover{color:#0f172a}
+.if-tab.active{background:var(--if-accent,#4f46e5);color:#fff;font-weight:600}
+.if-tabs.pill-track::before{background:radial-gradient(72px circle at var(--mx,50%) var(--my,50%),rgba(79,70,229,.22),transparent 72%)}
+.if-tabs .pill-slider{background:rgba(79,70,229,.14);border-color:rgba(79,70,229,.4);box-shadow:none}
+.if-panel{display:flex;flex-direction:column;gap:9px;min-height:218px}
+.if-panel[hidden]{display:none}
+.if-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.if-swatches{display:flex;align-items:center;gap:6px}
+.if-swatch{width:17px;height:17px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1;transition:transform .16s,box-shadow .16s,translate .18s cubic-bezier(.22,1.25,.36,1)}
+.if-swatch.active{box-shadow:0 0 0 2px var(--sw)}
+.if-swatch:hover{transform:scale(1.14)}
+.if-tool-actions{display:flex;gap:5px;align-items:center}
+.if-tax-btn,.if-btn{border-radius:6px;padding:4px 9px;font-family:var(--mono);font-size:8.5px;font-weight:600;transition:all .16s}
+.if-tax-btn,.if-btn-ghost{background:#fff;border:1px solid #cbd5e1;color:#334155}
+.if-tax-btn:hover,.if-btn-ghost:hover{border-color:var(--if-accent,#4f46e5);color:var(--if-accent,#4f46e5);box-shadow:0 4px 12px rgba(15,23,42,.1)}
+.if-btn-primary{background:var(--if-accent,#4f46e5);color:#fff;padding:7px 12px;font-size:10px}
+.if-btn-primary:hover{filter:brightness(1.08);box-shadow:0 6px 16px rgba(79,70,229,.3)}
+.if-sheet{background:#fff;border:1px solid #e2e8f0;border-top:3px solid var(--if-accent,#4f46e5);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;flex:1;transition:border-color .2s}
+.if-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.if-sheet-head b{display:block;font-family:var(--mono);font-size:10.5px;color:#0f172a}
+.if-sheet-head small{font-size:9px;color:#64748b}
+.if-badge{font-family:var(--mono);font-size:8px;letter-spacing:.07em;padding:3px 7px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:700}
+.if-badge.is-paid{background:#dcfce7;color:#15803d}
+.if-badge.is-viewed{background:#e0f2fe;color:#0369a1}
+.if-lines{display:flex;flex-direction:column;gap:5px}
+.if-line-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;padding:4px 0;border-bottom:1px dashed #e2e8f0;color:#1e293b}
+.if-line-row span:last-child{font-family:var(--mono);font-weight:600}
+.if-totals{margin-top:auto;padding-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.if-totals span{font-family:var(--mono);font-size:8.5px;color:#64748b}
+.if-totals strong{font-family:var(--heading);font-size:17px;color:var(--if-accent,#4f46e5);transition:color .2s}
+.if-portal-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:6px 9px}
+.if-portal-url{font-family:var(--mono);font-size:8.5px;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.if-portal-card{background:#fff;border:1px solid #e2e8f0;border-top:3px solid var(--if-accent,#4f46e5);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.if-portal-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.if-portal-meta small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.07em;color:#64748b}
+.if-portal-meta strong{font-family:var(--heading);font-size:24px;color:#0f172a;line-height:1.15}
+.if-pdf-chip{font-family:var(--mono);font-size:8px;padding:3px 7px;border-radius:4px;background:#f1f5f9;border:1px solid #cbd5e1;color:#334155}
+.if-portal-note{font-size:10.5px;line-height:1.45;color:#475569}
+.if-portal-actions{display:flex;gap:8px;align-items:center;margin-top:auto}
+.if-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.if-kpis>div{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:8px 9px}
+.if-kpis span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.07em;color:#64748b}
+.if-kpis strong{display:block;font-family:var(--heading);font-size:17px;color:#0f172a;margin-top:2px}
+.if-chart-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.if-chart-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:#64748b}
+.if-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;align-items:end;height:86px}
+.if-bars>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.if-bar-stack{width:100%;max-width:22px;height:100%;display:flex;flex-direction:column-reverse;gap:2px}
+.if-bar-stack i{display:block;width:100%;border-radius:3px;transition:height .3s ease,background .2s}
+.if-b-col{background:var(--if-accent,#4f46e5)}
+.if-b-open{background:#93c5fd}
+.if-b-over{background:#fda4af}
+.if-bars small{font-family:var(--mono);font-size:8px;color:#64748b}
+
+/* --- 03 / Little Hours Interactive Baby Care Demo --- */
 .art-littlehours{background:radial-gradient(circle at 15% 12%,#f8ece2 0%,#ebd8c8 62%,#e2cbb9 100%);color:#3b2533}
 .art-littlehours .art-index,.art-littlehours .art-label{color:#5e4251}
 .lh-app{position:relative;z-index:2;width:min(100%,480px);background:#fcf7f2;border:1px solid #ffffffc4;border-radius:11px;padding:13px 14px;box-shadow:0 18px 36px rgba(74,47,36,.16);color:#331c2e;display:flex;flex-direction:column;gap:10px}
@@ -438,22 +502,28 @@ body.drawer-open{overflow:hidden}
 .td-seg .pill-slider{background:rgba(31,60,48,.12);border-color:rgba(31,60,48,.32);box-shadow:none;border-radius:4px}
 .cs-modes .pill-slider{border-radius:4px}
 
-/* Dark portfolio buttons: cursor sheen + crisp lime hover highlight + magnetic transition */
-.motion-toggle,.inspect-btn,.mini-pill,.drawer-nav-btn,.drawer-close{position:relative;overflow:hidden;isolation:isolate;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,translate .18s cubic-bezier(.2,.8,.2,1)}
+/* Dark portfolio buttons & links: cursor sheen + crisp lime hover highlight + snappy spring magnetic transition */
+.motion-toggle,.inspect-btn,.mini-pill,.drawer-nav-btn,.drawer-close,.project-links>a,.drawer-links>a,.text-link{position:relative;overflow:hidden;isolation:isolate;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,translate .26s cubic-bezier(.22,1.25,.36,1)}
+.project-links>a{padding:7px 14px;border:1px solid #3c4233;border-radius:999px;background:#171a14;gap:14px;color:var(--ink)}
+.project-links>a::before,.drawer-links>a::before,.inspect-btn::before,.mini-pill::before,.drawer-nav-btn::before,.drawer-close::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(85px circle at var(--bx,50%) var(--by,50%),#d2fa6942,transparent 72%);transition:opacity .18s ease}
+.project-links>a:hover::before,.drawer-links>a:hover::before,.inspect-btn:hover::before,.mini-pill:hover::before,.drawer-nav-btn:hover::before,.drawer-close:hover::before{opacity:1}
+.project-links>a:hover{border-color:var(--lime);color:var(--lime);background:#202619;box-shadow:0 0 24px #d2fa6930}
+.project-links>a>span[aria-hidden]{font-size:15px;line-height:1}
+.drawer-links>a{padding:6px 13px;border:1px solid #49523d;border-radius:999px;background:#1a1e15}
+.drawer-links>a:hover{border-color:var(--lime);background:#232b1a;box-shadow:0 0 20px #d2fa6930}
 .motion-toggle{padding:6px 12px 6px 6px;border-radius:999px;border:1px solid transparent}
 .motion-toggle:hover{color:var(--lime);border-color:#d2fa694d;background:#1a1e15;box-shadow:0 0 18px #d2fa691a}
 .motion-toggle:hover .motion-icon{border-color:var(--lime);color:var(--lime)}
-.inspect-btn::before,.mini-pill::before,.drawer-nav-btn::before,.drawer-close::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(70px circle at var(--bx,50%) var(--by,50%),#d2fa6938,transparent 72%);transition:opacity .2s ease}
-.inspect-btn:hover::before,.mini-pill:hover::before,.drawer-nav-btn:hover::before,.drawer-close:hover::before{opacity:1}
-.inspect-btn:hover{box-shadow:0 0 22px #d2fa6938}
-.mini-pill:hover{border-color:#d2fa6988;color:var(--lime);box-shadow:0 0 16px #d2fa6920}
+.inspect-btn:hover{box-shadow:0 0 24px #d2fa6940}
+.mini-pill:hover{border-color:#d2fa6988;color:var(--lime);box-shadow:0 0 18px #d2fa6926}
 .mini-pill.active{box-shadow:0 0 16px #d2fa6934}
 .mini-pill.active:hover{color:var(--bg)}
-.drawer-nav-btn:hover{border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px #d2fa6922}
+.drawer-nav-btn:hover{border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px #d2fa6926}
 .drawer-close:hover{box-shadow:0 0 20px #d2fa6940}
+.button,.flagship-badge,.filter,.td-role-btn,.contact-arrow{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,translate .26s cubic-bezier(.22,1.25,.36,1)}
 
 /* Interactive demo buttons: crisp hover highlights & smooth magnetic settle */
-.td-nav,.td-chip,.td-slot,.td-action-btn,.td-ghost-btn,.td-seg-btn,.lh-tab,.lh-btn,.lh-invite-btn,.cs-mode,.cs-preset,.serin-view,.serin-day,.serin-snooze,.shop-tab,.shop-cat,.shop-add,.shop-buy-btn,.shop-status-btn{transition:background .18s,border-color .18s,color .18s,box-shadow .18s,filter .15s,translate .16s cubic-bezier(.2,.8,.2,1)}
+.td-nav,.td-chip,.td-slot,.td-action-btn,.td-ghost-btn,.td-seg-btn,.if-tab,.if-btn,.if-tax-btn,.lh-tab,.lh-btn,.lh-invite-btn,.cs-mode,.cs-preset,.serin-view,.serin-day,.serin-snooze,.shop-tab,.shop-cat,.shop-add,.shop-buy-btn,.shop-status-btn{transition:background .18s,border-color .18s,color .18s,box-shadow .18s,filter .15s,translate .22s cubic-bezier(.22,1.25,.36,1)}
 .td-chip:hover,.td-slot:hover,.td-ghost-btn:hover{border-color:#2f6841;box-shadow:0 4px 12px rgba(31,60,48,.12)}
 .td-action-btn:hover{box-shadow:0 6px 16px rgba(33,77,48,.28)}
 .lh-btn:hover,.lh-invite-btn:hover{box-shadow:0 5px 14px rgba(107,67,142,.18)}
@@ -461,9 +531,9 @@ body.drawer-open{overflow:hidden}
 .serin-day:hover,.serin-snooze:hover{box-shadow:0 0 14px #d2fa6924}
 .shop-cat:hover,.shop-add:hover,.shop-buy-btn:hover,.shop-status-btn:hover{box-shadow:0 4px 12px rgba(55,43,34,.18)}
 
-html[data-motion=off] button,html[data-motion=off] .flagship-badge{translate:none!important}
-@media(prefers-reduced-motion:reduce){button,.flagship-badge{translate:none!important}}
-@media(hover:none){.pill-track::before,.pill-slider{display:none!important}button,.flagship-badge{translate:none!important}}
+html[data-motion=off] button,html[data-motion=off] .flagship-badge,html[data-motion=off] .project-links>a,html[data-motion=off] .drawer-links>a,html[data-motion=off] .text-link{translate:none!important}
+@media(prefers-reduced-motion:reduce){button,.flagship-badge,.project-links>a,.drawer-links>a,.text-link{translate:none!important}}
+@media(hover:none){.pill-track::before,.pill-slider{display:none!important}button,.flagship-badge,.project-links>a,.drawer-links>a,.text-link{translate:none!important}}
 @media(max-width:640px){.filters{border-radius:16px;padding:6px}}
 
 /* --- Responsive Adjustments for Interactive Showcases --- */

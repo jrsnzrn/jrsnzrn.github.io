@@ -21,7 +21,7 @@
     motionButton.querySelector('.motion-icon').textContent = motionEnabled ? 'Ⅱ' : '▷';
     if (!motionEnabled) {
       document.querySelectorAll('.will-reveal').forEach(el => el.classList.add('is-visible'));
-      document.querySelectorAll('.magnetic, button, .flagship-badge').forEach(el => el.style.removeProperty('translate'));
+      document.querySelectorAll('.magnetic, button, .flagship-badge, .project-links>a, .drawer-links>a, .text-link').forEach(el => el.style.removeProperty('translate'));
       document.querySelectorAll('[data-tilt]').forEach(el => {
         el.style.removeProperty('--rx');
         el.style.removeProperty('--ry');
@@ -130,9 +130,9 @@
       card.style.setProperty('--ry', '0deg');
     });
   });
-  // Unified magnetic follow & cursor-sheen across all interactive buttons.
-  const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
-  const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .lh-tab, .lh-btn, .lh-invite-btn, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
+  // Unified magnetic follow & cursor-sheen across all interactive buttons & links.
+  const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .project-links > a, .drawer-links > a, .text-link, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
+  const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .if-tab, .if-btn, .if-tax-btn, .if-swatch, .lh-tab, .lh-btn, .lh-invite-btn, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
   const anyMagneticSelector = `${strongMagneticSelector}, ${subtleMagneticSelector}`;
   let activeMagneticEl = null;
 
@@ -147,9 +147,12 @@
     const rect = target.getBoundingClientRect();
     const relX = e.clientX - rect.left;
     const relY = e.clientY - rect.top;
-    const strength = target.matches(strongMagneticSelector) ? 0.13 : 0.07;
-    const dx = Math.max(-8, Math.min(8, (relX - rect.width / 2) * strength));
-    const dy = Math.max(-6, Math.min(6, (relY - rect.height / 2) * strength));
+    const isStrong = target.matches(strongMagneticSelector);
+    const strength = isStrong ? 0.30 : 0.18;
+    const maxX = isStrong ? 16 : 9;
+    const maxY = isStrong ? 11 : 6;
+    const dx = Math.max(-maxX, Math.min(maxX, (relX - rect.width / 2) * strength));
+    const dy = Math.max(-maxY, Math.min(maxY, (relY - rect.height / 2) * strength));
     target.style.translate = `${dx}px ${dy}px`;
     target.style.setProperty('--bx', `${relX}px`);
     target.style.setProperty('--by', `${relY}px`);
@@ -203,6 +206,7 @@
   initPillTrack(document.querySelector('.filters'), '.filter');
   initPillTrack(document.querySelector('.td-role-bar'), '.td-role-btn');
   initPillTrack(document.querySelector('.td-seg'), '.td-seg-btn');
+  initPillTrack(document.querySelector('.if-tabs'), '.if-tab');
   initPillTrack(document.querySelector('.lh-tabs'), '.lh-tab');
   initPillTrack(document.querySelector('.cs-modes'), '.cs-mode');
   initPillTrack(document.querySelector('.serin-view-tabs'), '.serin-view');
@@ -596,7 +600,118 @@
     renderTopDentView();
   }
 
-  // --- 02 / Little Hours Interactive Baby Care Demo ---
+  // --- 02 / InvoiceFlow Interactive Billing & Client Portal Demo ---
+  const ifDemo = document.querySelector('#if-demo');
+  if (ifDemo) {
+    const ifLinesEl = document.querySelector('#if-lines');
+    const ifSubLine = document.querySelector('#if-sub-line');
+    const ifTotalVal = document.querySelector('#if-total-val');
+    const ifBuilderStatus = document.querySelector('#if-builder-status');
+    const ifPortalStatus = document.querySelector('#if-portal-status');
+    const ifPortalAmount = document.querySelector('#if-portal-amount');
+    const ifPortalNote = document.querySelector('#if-portal-note');
+    const ifPayBtn = document.querySelector('#if-pay-btn');
+    const ifResetPay = document.querySelector('#if-reset-pay');
+    const ifTaxBtn = document.querySelector('#if-tax-btn');
+    const ifAddBtn = document.querySelector('#if-add-item');
+    const ifKpiCol = document.querySelector('#if-kpi-col');
+    const ifKpiOut = document.querySelector('#if-kpi-out');
+    const ifKpiRate = document.querySelector('#if-kpi-rate');
+    const ifDecBar = document.querySelector('#if-dec-bar');
+    const ifDecOpen = document.querySelector('#if-dec-open');
+
+    const baseItems = [
+      { label: 'Design System & UI Audit', cents: 180000 },
+      { label: 'Next.js Frontend Sprint', cents: 100000 }
+    ];
+    const extraItems = [
+      { label: 'QA & Production Deploy', cents: 45000 },
+      { label: 'Analytics Instrumentation', cents: 35000 }
+    ];
+    let items = baseItems.map(i => ({ ...i }));
+    let extraIdx = 0;
+    let taxRate = 12;
+    let isPaid = false;
+
+    const fmtUSD = cents => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    function renderInvoiceFlow() {
+      const subtotalCents = items.reduce((sum, item) => sum + item.cents, 0);
+      const taxCents = Math.round(subtotalCents * (taxRate / 100));
+      const totalCents = subtotalCents + taxCents;
+
+      ifLinesEl.innerHTML = items.map(item => `
+        <div class="if-line-row"><span>${item.label}</span><span>${fmtUSD(item.cents)}</span></div>`).join('');
+      ifSubLine.textContent = `Subtotal ${fmtUSD(subtotalCents)} · Tax ${fmtUSD(taxCents)}`;
+      ifTotalVal.textContent = fmtUSD(totalCents);
+      ifPortalAmount.textContent = fmtUSD(totalCents);
+      ifTaxBtn.textContent = `Tax: ${taxRate}%`;
+
+      ifBuilderStatus.textContent = isPaid ? 'PAID' : 'DRAFT';
+      ifBuilderStatus.className = `if-badge ${isPaid ? 'is-paid' : ''}`;
+      ifPortalStatus.textContent = isPaid ? 'PAID ✓' : 'VIEWED';
+      ifPortalStatus.className = `if-badge ${isPaid ? 'is-paid' : 'is-viewed'}`;
+      ifPayBtn.hidden = isPaid;
+      ifResetPay.hidden = !isPaid;
+      ifPortalNote.textContent = isPaid
+        ? 'Payment reconciled via Prisma $transaction — receipt #RCP-8041 issued and activity log recorded.'
+        : 'First-view detected automatically (SENT → VIEWED). Pay via simulated Card / ACH checkout.';
+
+      const baseCollected = 2460000;
+      const baseOpen = 520000;
+      const col = isPaid ? baseCollected + totalCents : baseCollected;
+      const out = isPaid ? Math.max(0, baseOpen - totalCents) : baseOpen;
+      const rate = Math.round((col / (col + out)) * 100);
+      ifKpiCol.textContent = `$${(col / 100000).toFixed(1)}k`;
+      ifKpiOut.textContent = `$${(out / 100000).toFixed(1)}k`;
+      ifKpiRate.textContent = `${rate}%`;
+      ifDecBar.style.height = isPaid ? '90%' : '72%';
+      ifDecOpen.style.height = isPaid ? '4%' : '22%';
+    }
+
+    ifDemo.querySelectorAll('.if-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.ifTab;
+        ifDemo.querySelectorAll('.if-tab').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        ifDemo.querySelectorAll('.if-panel').forEach(p => { p.hidden = p.dataset.ifPanel !== tab; });
+      });
+    });
+
+    ifDemo.querySelectorAll('.if-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        ifDemo.querySelectorAll('.if-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        ifDemo.style.setProperty('--if-accent', sw.dataset.ifColor);
+      });
+    });
+
+    ifTaxBtn.addEventListener('click', () => {
+      taxRate = taxRate === 12 ? 0 : 12;
+      renderInvoiceFlow();
+    });
+
+    ifAddBtn.addEventListener('click', () => {
+      if (extraIdx < extraItems.length) {
+        items.push({ ...extraItems[extraIdx++] });
+        ifAddBtn.textContent = extraIdx >= extraItems.length ? 'Reset items' : '+ Line item';
+      } else {
+        items = baseItems.map(i => ({ ...i }));
+        extraIdx = 0;
+        ifAddBtn.textContent = '+ Line item';
+      }
+      renderInvoiceFlow();
+    });
+
+    ifPayBtn.addEventListener('click', () => { isPaid = true; renderInvoiceFlow(); });
+    ifResetPay.addEventListener('click', () => { isPaid = false; renderInvoiceFlow(); });
+    renderInvoiceFlow();
+  }
+
+  // --- 03 / Little Hours Interactive Baby Care Demo ---
   const lhDemo = document.querySelector('#lh-demo');
   if (lhDemo) {
     const lhTimerEl = document.querySelector('#lh-timer');
@@ -999,8 +1114,36 @@
         { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/dental-clinic-system-group' }
       ]
     },
+    invoiceflow: {
+      eyebrow: '02 / FULL STACK · BILLING & CLIENT PORTAL SAAS',
+      title: 'InvoiceFlow',
+      lead: 'A production-styled freelance billing, invoicing, and client payment portal built with Next.js 15, TypeScript, Tailwind CSS v4, and Prisma. Unifies a live split-screen invoice builder, tokenized public payment portals, PDF export, and 6-month cash-flow analytics.',
+      meta: [
+        ['LIVE DEMO', 'invoiceflow.jrsnzrn.tech'],
+        ['STACK', 'Next.js 15 + Prisma'],
+        ['ACCOUNTING', 'Integer-Cent Math']
+      ],
+      features: [
+        ['01', 'Split-Screen WYSIWYG Builder', 'Dynamic line items, tax rates, discounts, Net-15/30/45 terms, and live preview tinted with your studio brand color.'],
+        ['02', 'Tokenized Public Client Portal', 'Login-free /p/[token] share links with automatic first-view detection (SENT → VIEWED) and print-ready PDF stylesheets.'],
+        ['03', 'Simulated Online Checkout', 'Interactive Card & ACH payment modal that reconciles balances atomically, marks invoices PAID, and issues receipts.'],
+        ['04', 'Real-Time Cash-Flow Dashboard', 'Tracks Collected, Outstanding, Overdue, Collection Rate, and a 6-month stacked Recharts cash-flow breakdown.'],
+        ['05', 'Client CRM & Ledger', 'Full client CRUD with aggregated lifetime billed, paid, and outstanding balances plus one-click pre-filled invoicing.'],
+        ['06', 'Studio Branding & Recruiter Demo', 'Customizable studio accent color, wire details, and a one-click seeded workspace (Northstar Digital Studio) with instant reset.']
+      ],
+      arch: [
+        'Integer-cent accounting stores and calculates all monetary values in cents to eliminate floating-point rounding drift.',
+        'Prisma $transaction blocks atomically write payment records, transition PARTIAL/PAID invoice states, and append immutable ActivityLog entries.',
+        'Secured with Node crypto.scryptSync password hashing, timingSafeEqual comparison, HTTP-only revocable sessions, and strict Zod API validation.'
+      ],
+      tags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Prisma', 'Zod', 'Recharts'],
+      links: [
+        { label: 'Visit InvoiceFlow ↗', href: 'https://invoiceflow.jrsnzrn.tech/' },
+        { label: 'Explore source ↗', href: 'https://github.com/jrsnzrn/invoiceflow' }
+      ]
+    },
     cybersafe: {
-      eyebrow: '03 / CYBERSECURITY · SCAM AWARENESS MVP',
+      eyebrow: '04 / CYBERSECURITY · SCAM AWARENESS MVP',
       title: 'CyberSafe PH',
       lead: 'A scam and phishing defense web app tailored for Filipino internet users — combining explainable message/link risk checks with localized awareness lessons, interactive quizzes, community scam reporting, and admin moderation tools.',
       meta: [
@@ -1027,7 +1170,7 @@
       ]
     },
     serin: {
-      eyebrow: '04 / WEB + ANDROID · PERSONAL BUILD',
+      eyebrow: '05 / WEB + ANDROID · PERSONAL BUILD',
       title: 'Serin Calendar',
       lead: 'A thoughtful personal scheduling app I built for my wife — designed to feel calm and reliable across web and Android, with recurring events, custom category colors, snoozable reminders, and private on-device storage.',
       meta: [
@@ -1049,7 +1192,7 @@
       links: []
     },
     ecommerce: {
-      eyebrow: '05 / FULL STACK · ASP.NET CORE + VANILLA JS',
+      eyebrow: '06 / FULL STACK · ASP.NET CORE + VANILLA JS',
       title: 'E-Commerce Shop',
       lead: 'A full-stack e-commerce application pairing a responsive Vanilla JavaScript storefront with a structured ASP.NET Core Web API, Entity Framework Core, SQLite persistence, and JWT role-based security.',
       meta: [
@@ -1073,7 +1216,7 @@
       ]
     },
     library: {
-      eyebrow: '06 / ACADEMIC · FULL STACK WEB FORMS',
+      eyebrow: '07 / ACADEMIC · FULL STACK WEB FORMS',
       title: 'Library Web System',
       lead: 'An academic ASP.NET Web Forms library management system built with C# to digitize book cataloging, borrowing workflows, and student member records.',
       meta: [
@@ -1096,7 +1239,7 @@
       ]
     },
     portfolio: {
-      eyebrow: '07 / DESIGN & ENGINEERING · PERSONAL SITE',
+      eyebrow: '08 / DESIGN & ENGINEERING · PERSONAL SITE',
       title: 'This little corner of the internet.',
       lead: 'My custom portfolio crafted with pure HTML, CSS, and vanilla JavaScript — zero frameworks, zero build steps, fast load times, and tactile interactive previews for every project.',
       meta: [
@@ -1120,7 +1263,7 @@
       ]
     },
     littlehours: {
-      eyebrow: '02 / PERSONAL PROJECT · LIVE APP',
+      eyebrow: '03 / PERSONAL PROJECT · LIVE APP',
       title: 'Little Hours',
       lead: 'Built after becoming a father to make everyday baby care calmer and clearer — helping parents log feedings, diaper changes, and sleep while spotting patterns and staying aligned across family caregivers.',
       meta: [
@@ -1144,7 +1287,7 @@
     }
   };
 
-  const drawerOrder = ['topdent', 'littlehours', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio'];
+  const drawerOrder = ['topdent', 'invoiceflow', 'littlehours', 'cybersafe', 'serin', 'ecommerce', 'library', 'portfolio'];
   const drawerEl = document.querySelector('#project-drawer');
   const drawerClose = document.querySelector('#drawer-close');
   const drawerEyebrow = document.querySelector('#drawer-eyebrow');
