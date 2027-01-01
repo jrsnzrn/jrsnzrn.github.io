@@ -21,7 +21,7 @@
     motionButton.querySelector('.motion-icon').textContent = motionEnabled ? 'Ⅱ' : '▷';
     if (!motionEnabled) {
       document.querySelectorAll('.will-reveal').forEach(el => el.classList.add('is-visible'));
-      document.querySelectorAll('.magnetic').forEach(el => el.style.removeProperty('translate'));
+      document.querySelectorAll('.magnetic, button, .flagship-badge').forEach(el => el.style.removeProperty('translate'));
       document.querySelectorAll('[data-tilt]').forEach(el => {
         el.style.removeProperty('--rx');
         el.style.removeProperty('--ry');
@@ -130,14 +130,83 @@
       card.style.setProperty('--ry', '0deg');
     });
   });
-  document.querySelectorAll('.magnetic').forEach(button => {
-    button.addEventListener('pointermove', e => {
-      if (!motionEnabled || !finePointer.matches) return;
-      const rect = button.getBoundingClientRect();
-      button.style.translate = `${(e.clientX - rect.left - rect.width / 2) * 0.12}px ${(e.clientY - rect.top - rect.height / 2) * 0.12}px`;
-    });
-    button.addEventListener('pointerleave', () => { button.style.translate = '0px 0px'; });
+  // Unified magnetic follow & cursor-sheen across all interactive buttons.
+  const strongMagneticSelector = '.magnetic, .button, .filter, .flagship-badge, .td-role-btn, .inspect-btn, .mini-pill, .drawer-nav-btn, .drawer-close, .motion-toggle, .contact-arrow';
+  const subtleMagneticSelector = '.td-nav, .td-chip, .td-slot, .td-action-btn, .td-ghost-btn, .td-seg-btn, .lh-tab, .lh-btn, .lh-invite-btn, .cs-mode, .cs-preset, .serin-view, .serin-day, .serin-snooze, .shop-tab, .shop-cat, .shop-add, .shop-buy-btn, .shop-status-btn';
+  const anyMagneticSelector = `${strongMagneticSelector}, ${subtleMagneticSelector}`;
+  let activeMagneticEl = null;
+
+  document.addEventListener('pointermove', e => {
+    const target = e.target instanceof Element ? e.target.closest(anyMagneticSelector) : null;
+    if (activeMagneticEl && activeMagneticEl !== target) {
+      activeMagneticEl.style.translate = '0px 0px';
+      activeMagneticEl = null;
+    }
+    if (!target || target.disabled || !motionEnabled || !finePointer.matches) return;
+    activeMagneticEl = target;
+    const rect = target.getBoundingClientRect();
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
+    const strength = target.matches(strongMagneticSelector) ? 0.13 : 0.07;
+    const dx = Math.max(-8, Math.min(8, (relX - rect.width / 2) * strength));
+    const dy = Math.max(-6, Math.min(6, (relY - rect.height / 2) * strength));
+    target.style.translate = `${dx}px ${dy}px`;
+    target.style.setProperty('--bx', `${relX}px`);
+    target.style.setProperty('--by', `${relY}px`);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    if (activeMagneticEl) { activeMagneticEl.style.translate = '0px 0px'; activeMagneticEl = null; }
   });
+  window.addEventListener('blur', () => {
+    if (activeMagneticEl) { activeMagneticEl.style.translate = '0px 0px'; activeMagneticEl = null; }
+  });
+
+  // Reusable sliding hover pill + pointer spotlight for all pill/tab groups.
+  function initPillTrack(track, btnSelector) {
+    if (!track) return;
+    track.classList.add('pill-track');
+    let slider = track.querySelector('.pill-slider, .td-role-slider');
+    if (!slider) {
+      slider = document.createElement('span');
+      slider.className = 'pill-slider';
+      slider.setAttribute('aria-hidden', 'true');
+      track.prepend(slider);
+    } else {
+      slider.classList.add('pill-slider');
+    }
+    const moveSlider = btn => {
+      if (!btn || btn.disabled) return;
+      slider.style.width = `${btn.offsetWidth}px`;
+      slider.style.height = `${btn.offsetHeight}px`;
+      slider.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
+      slider.classList.add('is-visible');
+    };
+    track.addEventListener('pointermove', e => {
+      if (!finePointer.matches) return;
+      const rect = track.getBoundingClientRect();
+      track.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      track.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      const btn = e.target instanceof Element ? e.target.closest(btnSelector) : null;
+      if (btn && track.contains(btn)) moveSlider(btn);
+    }, { passive: true });
+    track.addEventListener('focusin', e => {
+      const btn = e.target instanceof Element ? e.target.closest(btnSelector) : null;
+      if (btn && track.contains(btn)) moveSlider(btn);
+    });
+    track.addEventListener('pointerleave', () => slider.classList.remove('is-visible'));
+    track.addEventListener('focusout', () => {
+      queueMicrotask(() => { if (!track.contains(document.activeElement)) slider.classList.remove('is-visible'); });
+    });
+  }
+
+  initPillTrack(document.querySelector('.filters'), '.filter');
+  initPillTrack(document.querySelector('.td-role-bar'), '.td-role-btn');
+  initPillTrack(document.querySelector('.td-seg'), '.td-seg-btn');
+  initPillTrack(document.querySelector('.lh-tabs'), '.lh-tab');
+  initPillTrack(document.querySelector('.cs-modes'), '.cs-mode');
+  initPillTrack(document.querySelector('.serin-view-tabs'), '.serin-view');
+  initPillTrack(document.querySelector('.shop-tabs'), '.shop-tab');
   let pointerFrame = 0;
   let pointerX = -900, pointerY = -900;
   window.addEventListener('pointermove', e => {
@@ -330,33 +399,6 @@
     jumpPills.forEach(pill => pill.addEventListener('click', () => { tdTab = pill.dataset.tdJump; renderTopDentView(); }));
     roleBtns.forEach(btn => btn.addEventListener('click', () => { tdRole = btn.dataset.tdRole; renderTopDentView(); }));
     guardSwitchBtn.addEventListener('click', () => { tdRole = 'admin'; renderTopDentView(); });
-
-    // Mouse-following glow & sliding hover highlight on the VIEW AS role bar
-    const roleBar = document.querySelector('.td-role-bar');
-    const roleSlider = roleBar ? roleBar.querySelector('.td-role-slider') : null;
-    if (roleBar && roleSlider) {
-      const moveSliderTo = btn => {
-        roleSlider.style.width = `${btn.offsetWidth}px`;
-        roleSlider.style.transform = `translateX(${btn.offsetLeft}px)`;
-        roleSlider.classList.add('is-visible');
-      };
-      roleBar.addEventListener('pointermove', e => {
-        if (!finePointer.matches) return;
-        const rect = roleBar.getBoundingClientRect();
-        roleBar.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        roleBar.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-      roleBtns.forEach(btn => {
-        btn.addEventListener('pointerenter', () => moveSliderTo(btn));
-        btn.addEventListener('focus', () => moveSliderTo(btn));
-      });
-      roleBar.addEventListener('pointerleave', () => {
-        roleSlider.classList.remove('is-visible');
-      });
-      roleBar.addEventListener('focusout', () => {
-        queueMicrotask(() => { if (!roleBar.contains(document.activeElement)) roleSlider.classList.remove('is-visible'); });
-      });
-    }
 
     // TopDent Tab 1: Booking
     let selectedService = 'Oral Prophylaxis';

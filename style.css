@@ -414,6 +414,58 @@ body.drawer-open{overflow:hidden}
 .credential-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--lime);border-bottom:1px solid #d2fa6966;padding-bottom:2px;transition:border-color .2s,color .2s}
 .credential-link:hover{border-color:var(--lime);color:#e6ff9e}
 
+/* --- Universal Magnetic & Hover Highlight System --- */
+.filters{position:relative;isolation:isolate;overflow:hidden;background:#141611;border:1px solid #353b2d;border-radius:999px;padding:5px;gap:4px;transition:border-color .22s,box-shadow .22s}
+.filters:hover,.filters:focus-within{border-color:#d2fa6978;box-shadow:0 0 26px #d2fa691e}
+.filter{position:relative;z-index:1;padding:8px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;transition:background .2s,color .2s,box-shadow .2s,translate .18s cubic-bezier(.2,.8,.2,1)}
+.filter:hover{background:transparent;color:var(--lime)}
+.filter.active{background:var(--lime);color:var(--bg);font-weight:600;box-shadow:0 0 18px #d2fa6938}
+.filter.active:hover{background:var(--lime);color:var(--bg)}
+
+.pill-track{position:relative;isolation:isolate;overflow:hidden}
+.pill-track::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),#d2fa6930,transparent 72%);transition:opacity .2s ease}
+.pill-track:hover::before{opacity:1}
+.pill-slider{position:absolute;top:0;left:0;bottom:auto;z-index:0;width:0;height:0;border-radius:999px;background:#d2fa6924;border:1px solid #d2fa6966;box-shadow:0 0 14px #d2fa6922;opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.2,.8,.2,1),width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+.pill-slider.is-visible{opacity:1}
+.pill-track>button{position:relative;z-index:1}
+
+/* Light-surface pill tracks (Little Hours, E-Commerce, TopDent analytics) */
+.lh-tabs.pill-track::before{background:radial-gradient(72px circle at var(--mx,50%) var(--my,50%),rgba(243,159,107,.35),transparent 72%)}
+.lh-tabs .pill-slider{background:rgba(243,159,107,.24);border-color:rgba(216,137,89,.55);box-shadow:none}
+.shop-tabs.pill-track::before{background:radial-gradient(72px circle at var(--mx,50%) var(--my,50%),rgba(55,43,34,.18),transparent 72%)}
+.shop-tabs .pill-slider{background:rgba(55,43,34,.12);border-color:rgba(55,43,34,.32);box-shadow:none}
+.td-seg.pill-track::before{background:radial-gradient(72px circle at var(--mx,50%) var(--my,50%),rgba(31,60,48,.18),transparent 72%)}
+.td-seg .pill-slider{background:rgba(31,60,48,.12);border-color:rgba(31,60,48,.32);box-shadow:none;border-radius:4px}
+.cs-modes .pill-slider{border-radius:4px}
+
+/* Dark portfolio buttons: cursor sheen + crisp lime hover highlight + magnetic transition */
+.motion-toggle,.inspect-btn,.mini-pill,.drawer-nav-btn,.drawer-close{position:relative;overflow:hidden;isolation:isolate;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,translate .18s cubic-bezier(.2,.8,.2,1)}
+.motion-toggle{padding:6px 12px 6px 6px;border-radius:999px;border:1px solid transparent}
+.motion-toggle:hover{color:var(--lime);border-color:#d2fa694d;background:#1a1e15;box-shadow:0 0 18px #d2fa691a}
+.motion-toggle:hover .motion-icon{border-color:var(--lime);color:var(--lime)}
+.inspect-btn::before,.mini-pill::before,.drawer-nav-btn::before,.drawer-close::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(70px circle at var(--bx,50%) var(--by,50%),#d2fa6938,transparent 72%);transition:opacity .2s ease}
+.inspect-btn:hover::before,.mini-pill:hover::before,.drawer-nav-btn:hover::before,.drawer-close:hover::before{opacity:1}
+.inspect-btn:hover{box-shadow:0 0 22px #d2fa6938}
+.mini-pill:hover{border-color:#d2fa6988;color:var(--lime);box-shadow:0 0 16px #d2fa6920}
+.mini-pill.active{box-shadow:0 0 16px #d2fa6934}
+.mini-pill.active:hover{color:var(--bg)}
+.drawer-nav-btn:hover{border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px #d2fa6922}
+.drawer-close:hover{box-shadow:0 0 20px #d2fa6940}
+
+/* Interactive demo buttons: crisp hover highlights & smooth magnetic settle */
+.td-nav,.td-chip,.td-slot,.td-action-btn,.td-ghost-btn,.td-seg-btn,.lh-tab,.lh-btn,.lh-invite-btn,.cs-mode,.cs-preset,.serin-view,.serin-day,.serin-snooze,.shop-tab,.shop-cat,.shop-add,.shop-buy-btn,.shop-status-btn{transition:background .18s,border-color .18s,color .18s,box-shadow .18s,filter .15s,translate .16s cubic-bezier(.2,.8,.2,1)}
+.td-chip:hover,.td-slot:hover,.td-ghost-btn:hover{border-color:#2f6841;box-shadow:0 4px 12px rgba(31,60,48,.12)}
+.td-action-btn:hover{box-shadow:0 6px 16px rgba(33,77,48,.28)}
+.lh-btn:hover,.lh-invite-btn:hover{box-shadow:0 5px 14px rgba(107,67,142,.18)}
+.cs-preset:hover{box-shadow:0 0 14px #d2fa692a;color:var(--lime)}
+.serin-day:hover,.serin-snooze:hover{box-shadow:0 0 14px #d2fa6924}
+.shop-cat:hover,.shop-add:hover,.shop-buy-btn:hover,.shop-status-btn:hover{box-shadow:0 4px 12px rgba(55,43,34,.18)}
+
+html[data-motion=off] button,html[data-motion=off] .flagship-badge{translate:none!important}
+@media(prefers-reduced-motion:reduce){button,.flagship-badge{translate:none!important}}
+@media(hover:none){.pill-track::before,.pill-slider{display:none!important}button,.flagship-badge{translate:none!important}}
+@media(max-width:640px){.filters{border-radius:16px;padding:6px}}
+
 /* --- Responsive Adjustments for Interactive Showcases --- */
 @media(max-width:1050px){
   .flagship-body,.showcase-split{grid-template-columns:1fr;gap:24px}
